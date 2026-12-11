@@ -41,7 +41,7 @@ let rows=[],markers=[],catOn=new Set(),allOn=true,statusMode='all',found=new Set
 try{found=new Set(JSON.parse(localStorage.getItem('leonida-found-v1')||'[]'))}catch(e){}
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function category(r){return r._cat||r.categoryName||r.category_name||r.kind||r.type||r.category||'Sonstiges'}
-function categoryKey(r){return String(category(r)).normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('de-DE')}
+function categoryKey(r){return String(category(r)).normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('de-DE').split(' ').map(w=>{if(w.length>4&&/ies$/.test(w))return w.slice(0,-3)+'y';if(w.length>3&&/s$/.test(w)&&!/(ss|us|is)$/.test(w)&&!['news','series','species'].includes(w))return w.slice(0,-1);return w}).join(' ')}
 function label(r){return r.name||r.title||r.label||category(r)}
 function area(r){return r.district||r.area||r.region||r.near||''}
 function id(r,i){return String(r._key??r.id??r.key??r.slug??category(r)+'-'+i)}
