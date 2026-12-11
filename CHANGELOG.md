@@ -25,3 +25,6 @@
 ## 2026-12-11 – ATM-Piktogramm
 
 - Geldautomaten (ATM, Cash Machine, Cashpoint, Geldautomat und Bankomat) erhalten jetzt das eigene ATM-Symbol 🏧.
+
+
+- Korrektur: ATM-Erkennung vereinfacht, damit auch Datensätze mit der Bezeichnung „ATM“ zuverlässig das 🏧-Piktogramm erhalten.
