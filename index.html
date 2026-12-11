@@ -41,6 +41,7 @@ let rows=[],markers=[],catOn=new Set(),allOn=true,statusMode='all',found=new Set
 try{found=new Set(JSON.parse(localStorage.getItem('leonida-found-v1')||'[]'))}catch(e){}
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function category(r){return r._cat||r.categoryName||r.category_name||r.kind||r.type||r.category||'Sonstiges'}
+function categoryKey(r){return String(category(r)).normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('de-DE')}
 function label(r){return r.name||r.title||r.label||category(r)}
 function area(r){return r.district||r.area||r.region||r.near||''}
 function id(r,i){return String(r._key??r.id??r.key??r.slug??category(r)+'-'+i)}
@@ -80,12 +81,12 @@ function pictogram(r){
 }
 function popup(r,i){let key=id(r,i);return '<div class="popup-title">'+esc(label(r))+'</div><div class="popup-meta">'+esc(category(r))+(area(r)?' · '+esc(area(r)):'')+'<br>'+(uncertain(r)?'Community-Fund · unbestätigt':'Community-Datensatz')+(r.description?'<br>'+esc(r.description):'')+'</div><div class="popup-actions"><button onclick="window.toggleFound(&quot;'+esc(key)+'&quot;)">'+(found.has(key)?'✓ Gefunden':'Als gefunden markieren')+'</button></div>'}
 window.toggleFound=key=>{found.has(key)?found.delete(key):found.add(key);localStorage.setItem('leonida-found-v1',JSON.stringify([...found]));draw()};
-function renderCats(){let counts={};rows.forEach(r=>{let c=category(r);counts[c]=(counts[c]||0)+1});let names=Object.keys(counts).sort();if(catOn.size===0&&allOn)names.forEach(n=>catOn.add(n));$('#cats').innerHTML=names.map(n=>'<button class="cat '+(catOn.has(n)?'':'off')+'" data-cat="'+esc(n)+'"><i></i><span>'+esc(n)+'</span><small>'+counts[n].toLocaleString('de-DE')+'</small></button>').join('')}
-function draw(){let q=$('#q').value.trim().toLowerCase(),visible=0,shown=[];markers.forEach(m=>{let r=m.row,cat=category(r),ok=catOn.has(cat)&&(!q||(label(r)+' '+area(r)+' '+cat+' '+(r.description||'')).toLowerCase().includes(q))&&(statusMode==='all'||(statusMode==='unconfirmed'?uncertain(r):statusMode==='found'?found.has(m.key):statusMode==='trackable'?trackable(r):true));if(ok){if(!cluster.hasLayer(m.marker))cluster.addLayer(m.marker);visible++;if(shown.length<60)shown.push(m)}else if(cluster.hasLayer(m.marker))cluster.removeLayer(m.marker)});$('#visible').textContent=visible.toLocaleString('de-DE');$('#results').innerHTML=shown.slice(0,30).map(m=>'<div class="result"><button data-go="'+esc(m.key)+'">Auf Karte</button><strong>'+esc(label(m.row))+'</strong><small>'+esc(category(m.row))+(area(m.row)?' · '+esc(area(m.row)):'')+(uncertain(m.row)?' · unbestätigt':'')+(found.has(m.key)?' · ✓ gefunden':'')+'</small></div>').join('')+(visible>30?'<small style="color:#9aadb0">'+(visible-30)+' weitere Treffer auf der Karte</small>':'')}
+function renderCats(){let counts={},labels={};rows.forEach(r=>{let k=categoryKey(r);counts[k]=(counts[k]||0)+1;if(!labels[k])labels[k]=category(r)});let names=Object.keys(counts).sort((a,b)=>labels[a].localeCompare(labels[b],'de'));if(catOn.size===0&&allOn)names.forEach(n=>catOn.add(n));$('#cats').innerHTML=names.map(n=>'<button class="cat '+(catOn.has(n)?'':'off')+'" data-cat="'+esc(n)+'"><i></i><span>'+esc(labels[n])+'</span><small>'+counts[n].toLocaleString('de-DE')+'</small></button>').join('')}
+function draw(){let q=$('#q').value.trim().toLowerCase(),visible=0,shown=[];markers.forEach(m=>{let r=m.row,cat=category(r),ok=catOn.has(categoryKey(r))&&(!q||(label(r)+' '+area(r)+' '+cat+' '+(r.description||'')).toLowerCase().includes(q))&&(statusMode==='all'||(statusMode==='unconfirmed'?uncertain(r):statusMode==='found'?found.has(m.key):statusMode==='trackable'?trackable(r):true));if(ok){if(!cluster.hasLayer(m.marker))cluster.addLayer(m.marker);visible++;if(shown.length<60)shown.push(m)}else if(cluster.hasLayer(m.marker))cluster.removeLayer(m.marker)});$('#visible').textContent=visible.toLocaleString('de-DE');$('#results').innerHTML=shown.slice(0,30).map(m=>'<div class="result"><button data-go="'+esc(m.key)+'">Auf Karte</button><strong>'+esc(label(m.row))+'</strong><small>'+esc(category(m.row))+(area(m.row)?' · '+esc(area(m.row)):'')+(uncertain(m.row)?' · unbestätigt':'')+(found.has(m.key)?' · ✓ gefunden':'')+'</small></div>').join('')+(visible>30?'<small style="color:#9aadb0">'+(visible-30)+' weitere Treffer auf der Karte</small>':'')}
 $('#cats').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b)return;catOn.has(b.dataset.cat)?catOn.delete(b.dataset.cat):catOn.add(b.dataset.cat);allOn=false;renderCats();draw()});
 $('#results').addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(!b)return;let m=markers.find(x=>x.key===b.dataset.go);if(m){map.setView(m.marker.getLatLng(),Math.max(map.getZoom(),3));m.marker.openPopup()}});
 $('#q').addEventListener('input',draw);$('#clear').onclick=()=>{$('#q').value='';draw()};$('#reset').onclick=()=>map.fitBounds(world);
-$('#toggleAll').onclick=()=>{if(allOn){catOn.clear();allOn=false}else{catOn.clear();rows.forEach(r=>catOn.add(category(r)));allOn=true}renderCats();draw()};
+$('#toggleAll').onclick=()=>{if(allOn){catOn.clear();allOn=false}else{catOn.clear();rows.forEach(r=>catOn.add(categoryKey(r)));allOn=true}renderCats();draw()};
 document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-status]').forEach(x=>x.classList.remove('active'));b.classList.add('active');statusMode=b.dataset.status;draw()});
 const day=L.tileLayer(tileUrl('day'),{tileSize:256,maxNativeZoom:5,noWrap:true});let dayMode=false;
 $('#dayNight').onclick=()=>{dayMode=!dayMode;if(dayMode){map.removeLayer(night);day.addTo(map);$('#dayNight').textContent='Nachtkarte'}else{map.removeLayer(day);night.addTo(map);$('#dayNight').textContent='Tagkarte'}};
@@ -103,7 +104,22 @@ const catMap=new Map(catRows.map(x=>[x.kind||x.id||x.key,x]));
 const baseRows=[...loc,...places].map((r,i)=>{const k=r.kind||r.category||r.type,meta=catMap.get(k)||{};return {...r,_key:String(r.id??r.key??(k||'place')+'-'+i),_cat:meta.name||meta.label||r.type||r.kind||r.category||'Sonstiges',_trackable:meta.trackable??r.trackable??r.collectible??false,_color:meta.colour||meta.color||'#f26c9b',_source:'Open GTA 6 Map'}});
 const ext=Array.isArray(extra)?extra:(extra.places||extra.items||extra.results||[]);
 const helpRows=ext.map((r,i)=>{const gx=Number(r.x),gy=Number(r.y),valid=Number.isFinite(gx)&&Number.isFinite(gy),v=String(r.verification||r.verificationLevel||r.status||r.sourceBadge||'').toLowerCase();return {...r,_key:'gta6help:'+String(r.key||r.id||i),_cat:r.categoryName||r.category_name||r.category||'Community-Fund',_trackable:!!(r.trackable||r.collectible),_source:'GTA6Help',x:valid?(gx+16384)/32:NaN,y:valid?(16384-gy)/32:NaN,_unconfirmed:/(unconfirm|unverified|speculat|reported|rumou?r)/.test(v)}});
-const seen=new Set();rows=[...baseRows,...helpRows].filter(r=>{const k=r._key+'|'+label(r);if(seen.has(k))return false;seen.add(k);return true});
+function normName(v){return String(v??'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ')}
+function duplicatePlace(a,b){
+ const pa=coords(a),pb=coords(b);if(!pa||!pb)return false;
+ const d=Math.hypot(pa[0]-pb[0],pa[1]-pb[1]),na=normName(label(a)),nb=normName(label(b)),ca=categoryKey(a),cb=categoryKey(b);
+ if(na&&na===nb&&d<=1)return true;
+ if(ca===cb&&d===0)return true;
+ if(ca===cb&&d<=.5){const wa=new Set(na.split(' ').filter(w=>w.length>2));if(nb.split(' ').some(w=>w.length>2&&wa.has(w)))return true}
+ return false
+}
+const merged=[];
+for(const r of [...baseRows,...helpRows]){
+ const match=merged.find(x=>duplicatePlace(x,r));
+ if(!match)merged.push(r);
+ else if(match._source==='GTA6Help'&&r._source==='Open GTA 6 Map'){Object.assign(match,r)}
+}
+rows=merged;
 renderCats();markers=rows.map((r,i)=>{const p=coords(r);if(!p||p[0]<0||p[0]>1024||p[1]<0||p[1]>1024)return null;const key=id(r,i),color=uncertain(r)||r._unconfirmed?'#e7c56e':r._color||'#f26c9b',glyph=pictogram(r),icon=L.divIcon({className:'',html:'<div title="'+esc(category(r))+'" style="width:29px;height:29px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#17242bf2;border:2px solid '+color+';box-shadow:0 2px 7px #0009;font-size:16px;line-height:1">'+glyph+'</div>',iconSize:[29,29],iconAnchor:[14,14],popupAnchor:[0,-12]});return{row:r,key,marker:L.marker([-p[0],p[1]],{icon}).bindPopup(popup(r,i))}}).filter(Boolean);
 $('#load').textContent=rows.length.toLocaleString('de-DE')+' Datensätze · '+markers.length.toLocaleString('de-DE')+' mit Kartenposition · '+helpRows.length.toLocaleString('de-DE')+' GTA6Help-Einträge';draw()
 }catch(e){$('#load').textContent='Datenquelle nicht erreichbar';$('#results').innerHTML='<small style="color:#e7c56e">Standortdaten konnten nicht vollständig geladen werden ('+esc(e.message)+'). Bitte Internetverbindung prüfen.</small>'}}
