@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111a20"><title>Leonida Map · GTA VI</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<style>
+:root{--bg:#10191e;--panel:#17242b;--panel2:#203039;--line:#34464e;--text:#edf3f1;--muted:#9aadb0;--pink:#f26c9b;--cyan:#68d5cf;--gold:#e7c56e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:relative;z-index:1000;background:#111b21f5;padding:11px 13px;border-bottom:1px solid var(--line)}
+.brand{display:flex;justify-content:space-between;align-items:center}.logo{font-weight:950;letter-spacing:.13em;font-size:13px}.logo span{color:var(--pink)}.sub{font-size:10px;color:var(--muted);letter-spacing:.13em}
+.search{display:flex;gap:7px;margin-top:10px}.search input{min-width:0;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text);font:inherit}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 11px;font-weight:650}
+#map{height:48vh;min-height:300px;background:#1a3037;border-bottom:1px solid var(--line)}.leaflet-container{background:#1a3037;font:inherit}.leaflet-control-zoom a{background:#17242b!important;color:#fff!important;border-color:#34464e!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#17242b;color:#edf3f1}.leaflet-popup-content{margin:10px 12px}.popup-title{font-weight:800}.popup-meta{color:#9aadb0;font-size:11px;margin-top:4px}.popup-actions{display:flex;gap:6px;margin-top:8px}.popup-actions button{background:#29433f;color:#c5f1e5;border:0;border-radius:6px;padding:5px 8px}
+.panel{padding:10px 12px}.status{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:8px}.status b{color:var(--cyan)}
+.filters{display:flex;gap:6px;overflow:auto;padding-bottom:9px}.pill{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:7px 10px}.pill.active{background:#30464b;border-color:var(--cyan);color:#fff}
+.catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:185px;overflow:auto}.cat{display:flex;align-items:center;gap:7px;min-width:0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px;color:var(--text)}.cat.off{opacity:.38}.cat i{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none}.cat span{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.cat small{font-size:10px;color:var(--muted)}
+.results{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}.result{padding:9px 1px;border-bottom:1px solid #2a3940}.result strong{font-size:12px}.result small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.result button{float:right;background:none;border:0;color:var(--cyan);font-size:11px}
+.note{padding:10px 13px 20px;color:var(--muted);font-size:10px;line-height:1.5}
+@media(min-width:720px){body{max-width:1100px;margin:auto}#map{height:62vh}.catgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="brand"><div><div class="logo">LEONIDA <span>MAP</span></div><div class="sub">COMMUNITY EXPLORER · GTA VI</div></div><div style="display:flex;gap:6px"><button class="btn" id="share">Fortschritt teilen</button><button class="btn" id="reset">Karte ↺</button></div></div><div class="search"><input id="q" placeholder="Standort, Gebiet oder Kategorie suchen …"><button class="btn" id="clear">×</button></div></header>
+<div id="map"></div>
+<div class="panel"><div class="status"><span id="load">Lade Standortdaten …</span><span><b id="visible">0</b> sichtbar</span></div>
+<div class="filters"><button class="pill active" data-status="all">Alle</button><button class="pill" data-status="trackable">Sammelbares</button><button class="pill" data-status="unconfirmed">Unbestätigte</button><button class="pill" data-status="found">Bereits gefunden</button><button class="pill" id="dayNight">Tagkarte</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:3px 0 8px"><b style="font-size:12px">Kategorien</b><button class="btn" id="toggleAll" style="padding:5px 8px;font-size:10px">Alle aus</button></div>
+<div class="catgrid" id="cats"></div><div class="results"><b style="font-size:12px">Treffer</b><div id="results"></div></div></div>
+<div class="note">Kartendaten: Open GTA 6 Map von fbritoferreira und Mitwirkenden, CC BY 4.0; ergänzend GTA6Help.com, soweit die jeweilige Datenquelle eine entsprechende Nutzungslizenz ausweist. Standortdaten können Community-Schätzungen enthalten und sind keine offizielle Rockstar-Karte. Unbestätigte Angaben werden nur markiert, wenn die Quelle diesen Status ausdrücklich liefert. GTA VI ist Eigentum der jeweiligen Rechteinhaber. Dieses unabhängige Fanprojekt ist nicht mit Rockstar Games oder Take-Two Interactive verbunden. Internetverbindung erforderlich. <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Datenquelle und Lizenz</a>.</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+'use strict';
+const BASE='https://fbritoferreira.github.io/gta6';
+const map=L.map('map',{crs:L.CRS.Simple,minZoom:0,maxZoom:7,zoomControl:true,attributionControl:true});
+const tileUrl=mode=>BASE+'/tiles/'+mode+'/{z}/{z},{y},{x}.webp';
+const night=L.tileLayer(tileUrl('night'),{tileSize:256,maxNativeZoom:5,noWrap:true,attribution:'© Open GTA 6 Map contributors'}).addTo(map);
+const world=[[-1024,0],[0,1024]];map.fitBounds(world);
+const cluster=L.markerClusterGroup({maxClusterRadius:42,disableClusteringAtZoom:5,spiderfyOnMaxZoom:true}).addTo(map);
+let rows=[],markers=[],catOn=new Set(),allOn=true,statusMode='all',found=new Set();
+try{found=new Set(JSON.parse(localStorage.getItem('leonida-found-v1')||'[]'))}catch(e){}
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function category(r){return r._cat||r.categoryName||r.category_name||r.kind||r.type||r.category||'Sonstiges'}
+function label(r){return r.name||r.title||r.label||category(r)}
+function area(r){return r.district||r.area||r.region||r.near||''}
+function id(r,i){return String(r._key??r.id??r.key??r.slug??category(r)+'-'+i)}
+function coords(r){let x=Number(r.x??r.position?.x),y=Number(r.y??r.position?.y);return Number.isFinite(x)&&Number.isFinite(y)?[y,x]:null}
+function uncertain(r){return !!(r._unconfirmed||r.unconfirmed||r.confirmed===false||r.verification==='unconfirmed'||r.status==='unconfirmed'||(Array.isArray(r.tags)&&r.tags.includes('unconfirmed')))}
+function trackable(r){return !!(r._trackable??r.trackable??r.collectible??r.canFind??r.can_find??r.foundTrackable)}
+function popup(r,i){let key=id(r,i);return '<div class="popup-title">'+esc(label(r))+'</div><div class="popup-meta">'+esc(category(r))+(area(r)?' · '+esc(area(r)):'')+'<br>'+(uncertain(r)?'Community-Fund · unbestätigt':'Community-Datensatz')+(r.description?'<br>'+esc(r.description):'')+'</div><div class="popup-actions"><button onclick="window.toggleFound('+JSON.stringify(key)+')">'+(found.has(key)?'✓ Gefunden':'Als gefunden markieren')+'</button></div>'}
+window.toggleFound=key=>{found.has(key)?found.delete(key):found.add(key);localStorage.setItem('leonida-found-v1',JSON.stringify([...found]));draw()};
+function renderCats(){let counts={};rows.forEach(r=>{let c=category(r);counts[c]=(counts[c]||0)+1});let names=Object.keys(counts).sort();if(catOn.size===0&&allOn)names.forEach(n=>catOn.add(n));$('#cats').innerHTML=names.map(n=>'<button class="cat '+(catOn.has(n)?'':'off')+'" data-cat="'+esc(n)+'"><i></i><span>'+esc(n)+'</span><small>'+counts[n].toLocaleString('de-DE')+'</small></button>').join('')}
+function draw(){let q=$('#q').value.trim().toLowerCase(),visible=0,shown=[];markers.forEach(m=>{let r=m.row,cat=category(r),ok=catOn.has(cat)&&(!q||(label(r)+' '+area(r)+' '+cat+' '+(r.description||'')).toLowerCase().includes(q))&&(statusMode==='all'||(statusMode==='unconfirmed'?uncertain(r):statusMode==='found'?found.has(m.key):statusMode==='trackable'?trackable(r):true));if(ok){if(!cluster.hasLayer(m.marker))cluster.addLayer(m.marker);visible++;if(shown.length<60)shown.push(m)}else if(cluster.hasLayer(m.marker))cluster.removeLayer(m.marker)});$('#visible').textContent=visible.toLocaleString('de-DE');$('#results').innerHTML=shown.slice(0,30).map(m=>'<div class="result"><button data-go="'+esc(m.key)+'">Auf Karte</button><strong>'+esc(label(m.row))+'</strong><small>'+esc(category(m.row))+(area(m.row)?' · '+esc(area(m.row)):'')+(uncertain(m.row)?' · unbestätigt':'')+(found.has(m.key)?' · ✓ gefunden':'')+'</small></div>').join('')+(visible>30?'<small style="color:#9aadb0">'+(visible-30)+' weitere Treffer auf der Karte</small>':'')}
+$('#cats').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b)return;catOn.has(b.dataset.cat)?catOn.delete(b.dataset.cat):catOn.add(b.dataset.cat);allOn=false;renderCats();draw()});
+$('#results').addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(!b)return;let m=markers.find(x=>x.key===b.dataset.go);if(m){map.setView(m.marker.getLatLng(),Math.max(map.getZoom(),3));m.marker.openPopup()}});
+$('#q').addEventListener('input',draw);$('#clear').onclick=()=>{$('#q').value='';draw()};$('#reset').onclick=()=>map.fitBounds(world);
+$('#toggleAll').onclick=()=>{if(allOn){catOn.clear();allOn=false}else{catOn.clear();rows.forEach(r=>catOn.add(category(r)));allOn=true}renderCats();draw()};
+document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-status]').forEach(x=>x.classList.remove('active'));b.classList.add('active');statusMode=b.dataset.status;draw()});
+const day=L.tileLayer(tileUrl('day'),{tileSize:256,maxNativeZoom:5,noWrap:true});let dayMode=false;
+$('#dayNight').onclick=()=>{dayMode=!dayMode;if(dayMode){map.removeLayer(night);day.addTo(map);$('#dayNight').textContent='Nachtkarte'}else{map.removeLayer(day);night.addTo(map);$('#dayNight').textContent='Tagkarte'}};
+$('#share').onclick=()=>{const url=new URL(location.href);url.searchParams.set('found',encodeURIComponent(JSON.stringify([...found])));if(navigator.share)navigator.share({title:'Leonida Map – Fundfortschritt',url:url.toString()}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url.toString()).then(()=>alert('Fortschrittslink kopiert.'));else prompt('Fortschrittslink kopieren:',url.toString())};
+try{const p=new URL(location.href).searchParams.get('found');if(p){const a=JSON.parse(decodeURIComponent(p));if(Array.isArray(a)){found=new Set([...found,...a.map(String)]);localStorage.setItem('leonida-found-v1',JSON.stringify([...found]))}}}catch(e){}
+async function load(){try{
+const [a,b,c,extra]=await Promise.all([
+fetch(BASE+'/data/locations.json').then(r=>{if(!r.ok)throw Error('Standortdaten '+r.status);return r.json()}),
+fetch(BASE+'/data/places.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
+fetch(BASE+'/data/categories.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
+fetch('https://gta6help.com/map/data/places.json').then(r=>r.ok?r.json():[]).catch(()=>[])
+]);
+const loc=Array.isArray(a)?a:(a.items||a.locations||[]),places=Array.isArray(b)?b:(b.items||b.places||[]),catRows=Array.isArray(c)?c:(c.categories||c.items||[]);
+const catMap=new Map(catRows.map(x=>[x.kind||x.id||x.key,x]));
+const baseRows=[...loc,...places].map((r,i)=>{const k=r.kind||r.category||r.type,meta=catMap.get(k)||{};return {...r,_key:String(r.id??r.key??(k||'place')+'-'+i),_cat:meta.name||meta.label||r.type||r.kind||r.category||'Sonstiges',_trackable:meta.trackable??r.trackable??r.collectible??false,_color:meta.colour||meta.color||'#f26c9b',_source:'Open GTA 6 Map'}});
+const ext=Array.isArray(extra)?extra:(extra.places||extra.items||extra.results||[]);
+const helpRows=ext.map((r,i)=>{const gx=Number(r.x),gy=Number(r.y),valid=Number.isFinite(gx)&&Number.isFinite(gy),v=String(r.verification||r.verificationLevel||r.status||r.sourceBadge||'').toLowerCase();return {...r,_key:'gta6help:'+String(r.key||r.id||i),_cat:r.categoryName||r.category_name||r.category||'Community-Fund',_trackable:!!(r.trackable||r.collectible),_source:'GTA6Help',x:valid?(gx+16384)/32:NaN,y:valid?(16384-gy)/32:NaN,_unconfirmed:/(unconfirm|unverified|speculat|reported|rumou?r)/.test(v)}});
+const seen=new Set();rows=[...baseRows,...helpRows].filter(r=>{const k=r._key+'|'+label(r);if(seen.has(k))return false;seen.add(k);return true});
+renderCats();markers=rows.map((r,i)=>{const p=coords(r);if(!p||p[0]<0||p[0]>1024||p[1]<0||p[1]>1024)return null;const key=id(r,i),color=uncertain(r)||r._unconfirmed?'#e7c56e':r._color||'#f26c9b',icon=L.divIcon({className:'',html:'<div style="width:12px;height:12px;border-radius:50%;background:'+color+';border:2px solid #fff;box-shadow:0 1px 5px #000"></div>',iconSize:[12,12],iconAnchor:[6,6]});return{row:r,key,marker:L.marker([-p[0],p[1]],{icon}).bindPopup(popup(r,i))}}).filter(Boolean);
+$('#load').textContent=rows.length.toLocaleString('de-DE')+' Datensätze · '+markers.length.toLocaleString('de-DE')+' mit Kartenposition · '+helpRows.length.toLocaleString('de-DE')+' GTA6Help-Einträge';draw()
+}catch(e){$('#load').textContent='Datenquelle nicht erreichbar';$('#results').innerHTML='<small style="color:#e7c56e">Standortdaten konnten nicht vollständig geladen werden ('+esc(e.message)+'). Bitte Internetverbindung prüfen.</small>'}}
+load();
+</script></body></html>
