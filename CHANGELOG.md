@@ -32,3 +32,7 @@
 
 - ATM-Erkennung erweitert: Neben Anzeigenamen werden jetzt auch technische IDs, Slugs, Kategorien und Typfelder ausgewertet.
 - Regressionstest mit `towable-atm-001`, `atm-002` und `Cash Machine` erfolgreich.
+
+
+- Zusätzliche Korrektur des Suchmusters: ATM wird als eigenständiger Begriff bzw. Bestandteil einer ID wie `towable-atm-001` erkannt; ähnliche Wörter werden nicht fälschlich zugeordnet.
+- Lokaler Regressionstest für ATM-ID, ATM-Typ, Cash Machine und den Negativfall „Atmosphere“ erfolgreich.
