@@ -20,3 +20,8 @@
 - Kartenmarker zeigen jetzt passende Piktogramme statt einheitlicher Punkte, zum Beispiel Autos, Motorräder, Fahrräder, Flugzeuge, Boote, Polizei, Geschäfte, Restaurants, Missionen und Sammelobjekte.
 - Die Zuordnung berücksichtigt Kategorie, Standortname, Beschreibung und Tags; unbekannte Typen erhalten ein neutrales Karten-Piktogramm.
 - Die bisherige farbliche Kennzeichnung bleibt erhalten: unbestätigte Einträge werden weiterhin gelb hervorgehoben.
+
+
+## 2026-12-11 – ATM-Piktogramm
+
+- Geldautomaten (ATM, Cash Machine, Cashpoint, Geldautomat und Bankomat) erhalten jetzt das eigene ATM-Symbol 🏧.
