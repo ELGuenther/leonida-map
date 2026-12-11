@@ -48,8 +48,9 @@ function coords(r){let x=Number(r.x??r.position?.x),y=Number(r.y??r.position?.y)
 function uncertain(r){return !!(r._unconfirmed||r.unconfirmed||r.confirmed===false||r.verification==='unconfirmed'||r.status==='unconfirmed'||(Array.isArray(r.tags)&&r.tags.includes('unconfirmed')))}
 function trackable(r){return !!(r._trackable??r.trackable??r.collectible??r.canFind??r.can_find??r.foundTrackable)}
 function pictogram(r){
- const s=(category(r)+' '+label(r)+' '+(r.description||'')+' '+(Array.isArray(r.tags)?r.tags.join(' '):'')).toLowerCase();
+ const s=[category(r),label(r),r.kind,r.id,r.type,r.category,r.categoryName,r.category_name,r.slug,r.key,r.description,Array.isArray(r.tags)?r.tags.join(' '):''].filter(Boolean).join(' ').toLowerCase();
  const has=(re)=>re.test(s);
+ if(has(/\\batms?\\b|cash.?machine|cash.?point|cashpoint|geldautomat|bankomat/))return '🏧';
  if(has(/motorcycle|motorbike|bike|motorrad|motocross|scooter/))return '🏍️';
  if(has(/bicycle|bikes|cycling|fahrrad|mountain.?bike/))return '🚲';
  if(has(/helicopter|heli|hubschrauber/))return '🚁';
@@ -59,7 +60,6 @@ function pictogram(r){
  if(has(/car|vehicle|automobile|auto|fahrzeug|garage|showroom/))return '🚗';
  if(has(/train|rail|tram|zug|eisenbahn/))return '🚆';
  if(has(/bus/))return '🚌';
- if(has(/atm|cash.?machine|cashpoint|cash.?point|geldautomat|bankomat/))return '🏧';
  if(has(/weapon|gun|rifle|pistol|ammo|waffe|munition|shooting range/))return '🔫';
  if(has(/clothing|clothes|apparel|fashion|outfit|kleidung|shop|store|laden/))return '🛍️';
  if(has(/food|restaurant|cafe|pizza|burger|diner|essen|imbiss/))return '🍔';
