@@ -36,3 +36,12 @@
 
 - Zusätzliche Korrektur des Suchmusters: ATM wird als eigenständiger Begriff bzw. Bestandteil einer ID wie `towable-atm-001` erkannt; ähnliche Wörter werden nicht fälschlich zugeordnet.
 - Lokaler Regressionstest für ATM-ID, ATM-Typ, Cash Machine und den Negativfall „Atmosphere“ erfolgreich.
+
+
+## 2026-12-11 – Dublettenabgleich und Kategorienbereinigung
+
+- Kategoriebezeichnungen werden vor dem Gruppieren vereinheitlicht (Unicode-Normalisierung, Groß-/Kleinschreibung und Leerzeichen). Dadurch werden gleichlautende Kategorien nicht doppelt angezeigt.
+- Datensätze aus Open GTA 6 Map und GTA6Help werden vor dem Anzeigen räumlich abgeglichen: identische normalisierte Namen in unmittelbarer Nähe, gleiche Kategorien am identischen Punkt sowie nahe Einträge mit übereinstimmendem Namensbestandteil werden zusammengeführt.
+- Bei Zusammenführungen bleibt ein Datensatz erhalten; abweichende Fundorte bleiben separat.
+- Technischer Syntaxcheck des eingebundenen JavaScript: bestanden.
+- Ein Live-Abgleich der externen JSON-Antworten und ein Test im iPhone-Browser waren in dieser Änderung nicht möglich; die Regeln wurden anhand der dokumentierten Datenfelder und Koordinatenformate umgesetzt.
