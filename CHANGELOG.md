@@ -45,3 +45,5 @@
 - Bei Zusammenführungen bleibt ein Datensatz erhalten; abweichende Fundorte bleiben separat.
 - Technischer Syntaxcheck des eingebundenen JavaScript: bestanden.
 - Ein Live-Abgleich der externen JSON-Antworten und ein Test im iPhone-Browser waren in dieser Änderung nicht möglich; die Regeln wurden anhand der dokumentierten Datenfelder und Koordinatenformate umgesetzt.
+
+- Ergänzend werden gängige englische Singular-/Pluralformen in Kategorien vereinheitlicht (z. B. „ATM“/„ATMs“, „Safe“/„Safes“, „Stunt jump“/„Stunt jumps“); Ausnahmen wie „news“ und „series“ bleiben unverändert.
