@@ -50,7 +50,7 @@ function trackable(r){return !!(r._trackable??r.trackable??r.collectible??r.canF
 function pictogram(r){
  const s=[category(r),label(r),r.kind,r.id,r.type,r.category,r.categoryName,r.category_name,r.slug,r.key,r.description,Array.isArray(r.tags)?r.tags.join(' '):''].filter(Boolean).join(' ').toLowerCase();
  const has=(re)=>re.test(s);
- if(has(/\\batms?\\b|cash.?machine|cash.?point|cashpoint|geldautomat|bankomat/))return '🏧';
+ if(has(/(^|[^a-z])atms?([^a-z]|$)|cash.?machine|cash.?point|cashpoint|geldautomat|bankomat/))return '🏧';
  if(has(/motorcycle|motorbike|bike|motorrad|motocross|scooter/))return '🏍️';
  if(has(/bicycle|bikes|cycling|fahrrad|mountain.?bike/))return '🚲';
  if(has(/helicopter|heli|hubschrauber/))return '🚁';
