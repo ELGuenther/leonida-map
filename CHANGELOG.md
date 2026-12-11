@@ -28,3 +28,7 @@
 
 
 - Korrektur: ATM-Erkennung vereinfacht, damit auch Datensätze mit der Bezeichnung „ATM“ zuverlässig das 🏧-Piktogramm erhalten.
+
+
+- ATM-Erkennung erweitert: Neben Anzeigenamen werden jetzt auch technische IDs, Slugs, Kategorien und Typfelder ausgewertet.
+- Regressionstest mit `towable-atm-001`, `atm-002` und `Cash Machine` erfolgreich.
