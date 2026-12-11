@@ -13,3 +13,10 @@
 - GTA6Help-Daten werden nur geladen, wenn Endpunkt, CORS-Freigabe und Datenformat passen.
 - Die Projektion der ergänzenden GTA6Help-Koordinaten muss anhand realer Datensätze validiert werden.
 - Ein erfolgreicher Upload bedeutet noch keinen vollständigen Browser-/Live-Datentest.
+
+
+## 2026-12-11 – Kategoriebezogene Karten-Piktogramme
+
+- Kartenmarker zeigen jetzt passende Piktogramme statt einheitlicher Punkte, zum Beispiel Autos, Motorräder, Fahrräder, Flugzeuge, Boote, Polizei, Geschäfte, Restaurants, Missionen und Sammelobjekte.
+- Die Zuordnung berücksichtigt Kategorie, Standortname, Beschreibung und Tags; unbekannte Typen erhalten ein neutrales Karten-Piktogramm.
+- Die bisherige farbliche Kennzeichnung bleibt erhalten: unbestätigte Einträge werden weiterhin gelb hervorgehoben.
