@@ -47,6 +47,36 @@ function id(r,i){return String(r._key??r.id??r.key??r.slug??category(r)+'-'+i)}
 function coords(r){let x=Number(r.x??r.position?.x),y=Number(r.y??r.position?.y);return Number.isFinite(x)&&Number.isFinite(y)?[y,x]:null}
 function uncertain(r){return !!(r._unconfirmed||r.unconfirmed||r.confirmed===false||r.verification==='unconfirmed'||r.status==='unconfirmed'||(Array.isArray(r.tags)&&r.tags.includes('unconfirmed')))}
 function trackable(r){return !!(r._trackable??r.trackable??r.collectible??r.canFind??r.can_find??r.foundTrackable)}
+function pictogram(r){
+ const s=(category(r)+' '+label(r)+' '+(r.description||'')+' '+(Array.isArray(r.tags)?r.tags.join(' '):'')).toLowerCase();
+ const has=(re)=>re.test(s);
+ if(has(/motorcycle|motorbike|bike|motorrad|motocross|scooter/))return '🏍️';
+ if(has(/bicycle|bikes|cycling|fahrrad|mountain.?bike/))return '🚲';
+ if(has(/helicopter|heli|hubschrauber/))return '🚁';
+ if(has(/aircraft|airplane|plane|jet|flugzeug|airport|flughafen/))return '✈️';
+ if(has(/boat|ship|yacht|submarine|boot|schiff|hafen|marina/))return '🚤';
+ if(has(/truck|van|lkw|lieferwagen/))return '🚚';
+ if(has(/car|vehicle|automobile|auto|fahrzeug|garage|showroom/))return '🚗';
+ if(has(/train|rail|tram|zug|eisenbahn/))return '🚆';
+ if(has(/bus/))return '🚌';
+ if(has(/weapon|gun|rifle|pistol|ammo|waffe|munition|shooting range/))return '🔫';
+ if(has(/clothing|clothes|apparel|fashion|outfit|kleidung|shop|store|laden/))return '🛍️';
+ if(has(/food|restaurant|cafe|pizza|burger|diner|essen|imbiss/))return '🍔';
+ if(has(/barber|hair|salon|friseur/))return '💈';
+ if(has(/tattoo/))return '💉';
+ if(has(/hospital|medical|clinic|doctor|krankenhaus|klinik/))return '🏥';
+ if(has(/police|sheriff|law enforcement|polizei/))return '🚓';
+ if(has(/fire station|fire department|feuerwehr/))return '🚒';
+ if(has(/safehouse|safe house|hideout|versteck|unterschlupf/))return '🏠';
+ if(has(/property|house|home|apartment|immobil|wohnung|haus/))return '🏡';
+ if(has(/mission|quest|story|auftrag/))return '🎯';
+ if(has(/stunt|jump|ramp|sprung|stunt.?jump/))return '🛹';
+ if(has(/collectible|collectable|hidden|find|sammel|fundort|pickup/))return '💎';
+ if(has(/animal|wildlife|tier/))return '🐾';
+ if(has(/viewpoint|scenic|landmark|monument|sight|aussicht|sehenswürdigkeit/))return '📍';
+ if(has(/activity|sport|golf|tennis|race|rennen/))return '🏁';
+ return '📌';
+}
 function popup(r,i){let key=id(r,i);return '<div class="popup-title">'+esc(label(r))+'</div><div class="popup-meta">'+esc(category(r))+(area(r)?' · '+esc(area(r)):'')+'<br>'+(uncertain(r)?'Community-Fund · unbestätigt':'Community-Datensatz')+(r.description?'<br>'+esc(r.description):'')+'</div><div class="popup-actions"><button onclick="window.toggleFound(&quot;'+esc(key)+'&quot;)">'+(found.has(key)?'✓ Gefunden':'Als gefunden markieren')+'</button></div>'}
 window.toggleFound=key=>{found.has(key)?found.delete(key):found.add(key);localStorage.setItem('leonida-found-v1',JSON.stringify([...found]));draw()};
 function renderCats(){let counts={};rows.forEach(r=>{let c=category(r);counts[c]=(counts[c]||0)+1});let names=Object.keys(counts).sort();if(catOn.size===0&&allOn)names.forEach(n=>catOn.add(n));$('#cats').innerHTML=names.map(n=>'<button class="cat '+(catOn.has(n)?'':'off')+'" data-cat="'+esc(n)+'"><i></i><span>'+esc(n)+'</span><small>'+counts[n].toLocaleString('de-DE')+'</small></button>').join('')}
@@ -73,7 +103,7 @@ const baseRows=[...loc,...places].map((r,i)=>{const k=r.kind||r.category||r.type
 const ext=Array.isArray(extra)?extra:(extra.places||extra.items||extra.results||[]);
 const helpRows=ext.map((r,i)=>{const gx=Number(r.x),gy=Number(r.y),valid=Number.isFinite(gx)&&Number.isFinite(gy),v=String(r.verification||r.verificationLevel||r.status||r.sourceBadge||'').toLowerCase();return {...r,_key:'gta6help:'+String(r.key||r.id||i),_cat:r.categoryName||r.category_name||r.category||'Community-Fund',_trackable:!!(r.trackable||r.collectible),_source:'GTA6Help',x:valid?(gx+16384)/32:NaN,y:valid?(16384-gy)/32:NaN,_unconfirmed:/(unconfirm|unverified|speculat|reported|rumou?r)/.test(v)}});
 const seen=new Set();rows=[...baseRows,...helpRows].filter(r=>{const k=r._key+'|'+label(r);if(seen.has(k))return false;seen.add(k);return true});
-renderCats();markers=rows.map((r,i)=>{const p=coords(r);if(!p||p[0]<0||p[0]>1024||p[1]<0||p[1]>1024)return null;const key=id(r,i),color=uncertain(r)||r._unconfirmed?'#e7c56e':r._color||'#f26c9b',icon=L.divIcon({className:'',html:'<div style="width:12px;height:12px;border-radius:50%;background:'+color+';border:2px solid #fff;box-shadow:0 1px 5px #000"></div>',iconSize:[12,12],iconAnchor:[6,6]});return{row:r,key,marker:L.marker([-p[0],p[1]],{icon}).bindPopup(popup(r,i))}}).filter(Boolean);
+renderCats();markers=rows.map((r,i)=>{const p=coords(r);if(!p||p[0]<0||p[0]>1024||p[1]<0||p[1]>1024)return null;const key=id(r,i),color=uncertain(r)||r._unconfirmed?'#e7c56e':r._color||'#f26c9b',glyph=pictogram(r),icon=L.divIcon({className:'',html:'<div title="'+esc(category(r))+'" style="width:29px;height:29px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#17242bf2;border:2px solid '+color+';box-shadow:0 2px 7px #0009;font-size:16px;line-height:1">'+glyph+'</div>',iconSize:[29,29],iconAnchor:[14,14],popupAnchor:[0,-12]});return{row:r,key,marker:L.marker([-p[0],p[1]],{icon}).bindPopup(popup(r,i))}}).filter(Boolean);
 $('#load').textContent=rows.length.toLocaleString('de-DE')+' Datensätze · '+markers.length.toLocaleString('de-DE')+' mit Kartenposition · '+helpRows.length.toLocaleString('de-DE')+' GTA6Help-Einträge';draw()
 }catch(e){$('#load').textContent='Datenquelle nicht erreichbar';$('#results').innerHTML='<small style="color:#e7c56e">Standortdaten konnten nicht vollständig geladen werden ('+esc(e.message)+'). Bitte Internetverbindung prüfen.</small>'}}
 load();
