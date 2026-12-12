@@ -24,8 +24,8 @@ Die Anwendung ist eine statische Website. Öffne [index.html](./index.html) übe
 ## iPhone-Offline-Nutzung
 1. Die GitHub-Pages-Adresse in **Safari** öffnen.
 2. Über **Teilen → Zum Home-Bildschirm** installieren.
-3. Die installierte Leonida Map öffnen und **Offline speichern** wählen.
-4. **Download starten / fortsetzen** antippen und warten, bis alle 17.986 Kacheln geladen sind.
+3. Die installierte Leonida Map öffnen. Falls die App meldet, dass der Service Worker noch nicht aktiv ist, die App einmal neu laden.
+4. **Offline speichern** wählen und **Download starten / fortsetzen** antippen und warten, bis alle 17.986 Kacheln geladen sind.
 5. Danach Flugmodus aktivieren und App erneut öffnen. Erst dieser Test bestätigt den Offline-Betrieb auf dem konkreten iPhone.
 
 Der Download kann nach einer Unterbrechung erneut gestartet werden; bereits gespeicherte Kacheln werden übersprungen. iOS kann Website-Speicher bei knappem Gerätespeicher verwalten oder entfernen. Die Browser-Speicherfreigabe wird deshalb angefragt, kann aber nicht garantiert werden.
