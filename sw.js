@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='leonida-offline-v10';
+const VERSION='leonida-offline-v11';
 // Keep caches stable across app releases so offline tiles survive service-worker updates.
 const SHELL='leonida-offline-shell',TILES='leonida-offline-tiles',TILE_META='leonida-offline-tile-meta',DATA='leonida-offline-data',VENDOR='leonida-offline-vendor';
 const ROOT=new URL(self.registration.scope);
@@ -14,7 +14,8 @@ const vendor={
 const data={
  '/__data/locations.json':SOURCE+'/data/locations.json',
  '/__data/places.json':SOURCE+'/data/places.json',
- '/__data/categories.json':SOURCE+'/data/categories.json'
+ '/__data/categories.json':SOURCE+'/data/categories.json',
+ '/data/achievements.json':new URL('data/achievements.json',ROOT).href
 };
 let stopRequested=false;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
