@@ -66,3 +66,12 @@
 - Angezeigte Pin-Zahlen werden nach dem Laden der Kartendaten aktualisiert.
 - Datenlücken und Unterschiede zwischen Standortzahlen und Trophäenbedingungen werden direkt beim jeweiligen Achievement erläutert; es werden keine fehlenden Fundorte erfunden.
 - Technischer JavaScript-Syntaxcheck nach der Änderung bestanden.
+
+## 2026-12-12 – Chronologische 100%-Checkliste
+
+- Eigenständigen Menüpunkt „100% Checkliste“ mit allen 35 Anforderungen ergänzt.
+- Anforderungen nach sinnvoller Spielreihenfolge und Freischaltungsphasen gruppiert; Zielwerte und Kurz-Anleitungen ergänzt.
+- Fortschrittsfelder mit Suche, Filtern und lokaler Speicherung unter `leonida-100checklist-v1` integriert.
+- Online- und Offline-Version verwenden denselben Fortschrittsschlüssel; Checkliste in der Offline-Datei vollständig eingebettet.
+- Service Worker auf Version 13 aktualisiert und neue JSON-Datenquelle in den Offline-Daten-Cache aufgenommen.
+- Anforderungen und Zielwerte anhand des PowerPyx-100%-Guides abgeglichen; Ingame-Checkliste wird erst nach Storyabschluss angezeigt, früherer Fortschritt zählt.
