@@ -200,29 +200,49 @@ async function load(){
 load();
 </script>
 <script>
-(async()=>{
+(()=>{
  const $=s=>document.querySelector(s),box=$('#offlineBox'),start=$('#offlineStart'),status=$('#offlineStatus'),bar=$('#offlineBar');
- let worker=null,manifest=null;
- if('serviceWorker' in navigator){try{const reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;worker=navigator.serviceWorker.controller||reg.active;}catch(e){status.textContent='Offline-Speicherung nicht verfügbar: '+e.message;}}
- start.onclick=()=>{box.style.display=box.style.display==='none'?'block':'none';};
- $('#offlineClose').onclick=()=>box.style.display='none';
- $('#offlineStop').onclick=()=>{worker?.postMessage({type:'STOP_DOWNLOAD'});status.textContent='Pausiere …';};
- $('#offlineDownload').onclick=async()=>{
-  if(!navigator.serviceWorker?.controller){status.textContent='Service Worker ist installiert, kontrolliert diese Seite aber noch nicht. Bitte die App einmal neu laden und den Download danach starten.';return;}if(!worker){status.textContent='Service Worker noch nicht bereit. Seite einmal neu laden.';return;}
+ let worker=null,manifest=null,registration=null;
+ const setStatus=message=>{if(status)status.textContent=message;};
+ // Bind all controls immediately; never wait for service-worker startup before enabling the UI.
+ start.addEventListener('click',()=>{box.style.display=box.style.display==='none'?'block':'none';});
+ $('#offlineClose').addEventListener('click',()=>box.style.display='none');
+ $('#offlineStop').addEventListener('click',()=>{if(worker)worker.postMessage({type:'STOP_DOWNLOAD'});setStatus('Pausiere …');});
+ $('#offlineDownload').addEventListener('click',async()=>{
+  if(!('serviceWorker' in navigator)){setStatus('Offline-Speicherung wird von diesem Browser nicht unterstützt. Bitte Safari verwenden.');return;}
+  if(!worker){
+   setStatus('Offline-Funktion wird noch vorbereitet. Bitte gleich erneut starten.');
+   try{
+    registration=registration||await navigator.serviceWorker.register('./sw.js');
+    worker=navigator.serviceWorker.controller||registration.active||registration.waiting;
+   }catch(e){setStatus('Service Worker konnte nicht gestartet werden: '+e.message);return;}
+   if(!worker){setStatus('Service Worker wird installiert. Bitte die Seite neu laden und danach erneut starten.');return;}
+  }
   try{
-   if(!manifest){const r=await fetch('./tile-manifest.json');if(!r.ok)throw Error('Kachelverzeichnis nicht erreichbar');manifest=await r.json();}
-   if(navigator.storage?.persist){const p=await navigator.storage.persist();status.textContent=p?'Dauerhafte Speicherung vom iPhone-Browser bestätigt.':'iOS kann den Speicher bei Platzmangel später bereinigen.';}
-   status.textContent='Starte Download von '+manifest.tileCount.toLocaleString('de-DE')+' Kacheln …';
+   if(!manifest){setStatus('Lade Kachelverzeichnis …');const r=await fetch('./tile-manifest.json',{cache:'no-store'});if(!r.ok)throw Error('Kachelverzeichnis nicht erreichbar (HTTP '+r.status+')');manifest=await r.json();}
+   if(!manifest||!Array.isArray(manifest.tiles)){throw Error('Das Kachelverzeichnis hat ein ungültiges Format.');}
+   if(navigator.storage?.persist){const p=await navigator.storage.persist();setStatus(p?'Dauerhafte Speicherung bestätigt.':'iOS kann den Speicher bei Platzmangel später bereinigen.');}
+   setStatus('Starte Download von '+manifest.tileCount.toLocaleString('de-DE')+' Kacheln …');
    worker.postMessage({type:'DOWNLOAD_ALL',tiles:manifest.tiles});
-  }catch(e){status.textContent='Fehler: '+e.message;}
- };
+  }catch(e){setStatus('Fehler: '+e.message);}
+ });
  navigator.serviceWorker?.addEventListener('message',e=>{
-  const d=e.data||{};if(d.type==='DOWNLOAD_PROGRESS'||d.type==='DOWNLOAD_COMPLETE'){
-   const pct=d.total?Math.round((d.done+d.failed)/d.total*100):0;bar.style.width=pct+'%';
-   status.textContent=(d.type==='DOWNLOAD_COMPLETE'?(d.stopped?'Pausiert':'Abgeschlossen'):'Lädt …')+' '+d.done.toLocaleString('de-DE')+'/'+d.total.toLocaleString('de-DE')+' Kacheln · '+d.failed+' Fehler · '+(d.bytes/1048576).toFixed(1)+' MiB';
+  const d=e.data||{};
+  if(d.type==='DOWNLOAD_PROGRESS'||d.type==='DOWNLOAD_COMPLETE'){
+   const pct=d.total?Math.round((d.done+d.failed)/d.total*100):0;
+   if(bar)bar.style.width=pct+'%';
+   setStatus((d.type==='DOWNLOAD_COMPLETE'?(d.stopped?'Pausiert':'Abgeschlossen'):'Lädt …')+' '+d.done.toLocaleString('de-DE')+'/'+d.total.toLocaleString('de-DE')+' Kacheln · '+d.failed+' Fehler · '+(d.bytes/1048576).toFixed(1)+' MiB');
   }
  });
- if(!navigator.serviceWorker?.controller&&'serviceWorker' in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{worker=navigator.serviceWorker.controller;});}
+ if('serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{worker=navigator.serviceWorker.controller;});
+  // Prepare in the background without blocking button interaction.
+  navigator.serviceWorker.register('./sw.js').then(reg=>{
+   registration=reg;worker=navigator.serviceWorker.controller||reg.active||reg.waiting;
+   if(!worker)setStatus('Offline-Funktion wird installiert. Bitte die Seite nach Abschluss einmal neu laden.');
+  }).catch(e=>setStatus('Offline-Speicherung nicht verfügbar: '+e.message));
+ }else{
+  setStatus('Offline-Speicherung wird von diesem Browser nicht unterstützt. Bitte Safari verwenden.');
+ }
 })();
-
 </script></body></html>
