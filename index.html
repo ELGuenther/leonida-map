@@ -60,7 +60,7 @@ const tileUrl=mode=>(navigator.serviceWorker&&navigator.serviceWorker.controller
 const night=L.tileLayer(tileUrl('night'),{tileSize:256,maxNativeZoom:5,noWrap:true,attribution:'<a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">© Open GTA 6 Map contributors · CC BY 4.0</a>'}).addTo(map);
 const world=[[-1024,0],[0,1024]];map.fitBounds(world);
 const cluster=L.markerClusterGroup({maxClusterRadius:42,disableClusteringAtZoom:5,spiderfyOnMaxZoom:true}).addTo(map);
-let rows=[],markers=[],catOn=new Set(),allOn=true,statusMode='all',found=new Set();
+let rows=[],markers=[],catOn=new Set(),allOn=true,statusMode='all',found=new Set(),mapFocusKinds=null;
 try{found=new Set(JSON.parse(localStorage.getItem('leonida-found-v1')||'[]'))}catch(e){}
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function category(r){return r._cat||r.categoryName||r.category_name||r.kind||r.type||r.category||'Sonstiges'}
@@ -105,7 +105,7 @@ function pictogram(r){
 function popup(r,i){let key=id(r,i);return '<div class="popup-title">'+esc(label(r))+'</div><div class="popup-meta">'+esc(category(r))+(area(r)?' · '+esc(area(r)):'')+'<br>'+(uncertain(r)?'Community-Fund · unbestätigt':'Community-Datensatz')+(r.description?'<br>'+esc(r.description):'')+'</div><div class="popup-actions"><button onclick="window.toggleFound(&quot;'+esc(key)+'&quot;)">'+(found.has(key)?'✓ Gefunden':'Als gefunden markieren')+'</button></div>'}
 window.toggleFound=key=>{found.has(key)?found.delete(key):found.add(key);localStorage.setItem('leonida-found-v1',JSON.stringify([...found]));draw()};
 function renderCats(){let counts={},labels={};rows.forEach(r=>{let k=categoryKey(r);counts[k]=(counts[k]||0)+1;if(!labels[k])labels[k]=category(r)});let names=Object.keys(counts).sort((a,b)=>labels[a].localeCompare(labels[b],'de'));if(catOn.size===0&&allOn)names.forEach(n=>catOn.add(n));$('#cats').innerHTML=names.map(n=>'<button class="cat '+(catOn.has(n)?'':'off')+'" data-cat="'+esc(n)+'"><i></i><span>'+esc(labels[n])+'</span><small>'+counts[n].toLocaleString('de-DE')+'</small></button>').join('')}
-function draw(){if(catOn.size===0)cluster.clearLayers();let q=$('#q').value.trim().toLowerCase(),visible=0,shown=[];markers.forEach(m=>{let r=m.row,cat=category(r),ok=catOn.has(categoryKey(r))&&(!q||(label(r)+' '+area(r)+' '+cat+' '+(r.description||'')).toLowerCase().includes(q))&&(statusMode==='all'||(statusMode==='unconfirmed'?uncertain(r):statusMode==='found'?found.has(m.key):statusMode==='trackable'?trackable(r):true));if(ok){if(!cluster.hasLayer(m.marker))cluster.addLayer(m.marker);visible++;if(shown.length<60)shown.push(m)}else if(cluster.hasLayer(m.marker))cluster.removeLayer(m.marker)});$('#visible').textContent=visible.toLocaleString('de-DE');$('#results').innerHTML=shown.slice(0,30).map(m=>'<div class="result"><button data-go="'+esc(m.key)+'">Auf Karte</button><strong>'+esc(label(m.row))+'</strong><small>'+esc(category(m.row))+(area(m.row)?' · '+esc(area(m.row)):'')+(uncertain(m.row)?' · unbestätigt':'')+(found.has(m.key)?' · ✓ gefunden':'')+'</small></div>').join('')+(visible>30?'<small style="color:#9aadb0">'+(visible-30)+' weitere Treffer auf der Karte</small>':'')}
+function draw(){if(catOn.size===0)cluster.clearLayers();let q=$('#q').value.trim().toLowerCase(),visible=0,shown=[];markers.forEach(m=>{let r=m.row,cat=category(r),ok=catOn.has(categoryKey(r))&&(!mapFocusKinds||mapFocusKinds.has(String(r.kind||'')))&&(!q||(label(r)+' '+area(r)+' '+cat+' '+(r.description||'')).toLowerCase().includes(q))&&(statusMode==='all'||(statusMode==='unconfirmed'?uncertain(r):statusMode==='found'?found.has(m.key):statusMode==='trackable'?trackable(r):true));if(ok){if(!cluster.hasLayer(m.marker))cluster.addLayer(m.marker);visible++;if(shown.length<60)shown.push(m)}else if(cluster.hasLayer(m.marker))cluster.removeLayer(m.marker)});$('#visible').textContent=visible.toLocaleString('de-DE');$('#results').innerHTML=shown.slice(0,30).map(m=>'<div class="result"><button data-go="'+esc(m.key)+'">Auf Karte</button><strong>'+esc(label(m.row))+'</strong><small>'+esc(category(m.row))+(area(m.row)?' · '+esc(area(m.row)):'')+(uncertain(m.row)?' · unbestätigt':'')+(found.has(m.key)?' · ✓ gefunden':'')+'</small></div>').join('')+(visible>30?'<small style="color:#9aadb0">'+(visible-30)+' weitere Treffer auf der Karte</small>':'')}
 $('#cats').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b)return;catOn.has(b.dataset.cat)?catOn.delete(b.dataset.cat):catOn.add(b.dataset.cat);allOn=false;renderCats();draw()});
 $('#results').addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(!b)return;let m=markers.find(x=>x.key===b.dataset.go);if(m){map.setView(m.marker.getLatLng(),Math.max(map.getZoom(),3));m.marker.openPopup()}});
 $('#q').addEventListener('input',draw);$('#clear').onclick=()=>{$('#q').value='';draw()};$('#reset').onclick=()=>map.fitBounds(world);
@@ -214,6 +214,16 @@ async function load(){
 
 let achievementData=null,achievementFilter='all',achievementProgress=new Set();
 try{achievementProgress=new Set(JSON.parse(localStorage.getItem('leonida-achievements-v1')||'[]'))}catch(e){}
+function showAchievementOnMap(achievementId){
+ const a=achievementData?.achievements?.find(x=>x.id===achievementId);if(!a?.mapKinds?.length)return;
+ mapFocusKinds=new Set(a.mapKinds.map(String));
+ $('#q').value='';statusMode='all';document.querySelectorAll('[data-status]').forEach(x=>x.classList.toggle('active',x.dataset.status==='all'));
+ catOn.clear();rows.forEach(r=>{if(mapFocusKinds.has(String(r.kind||'')))catOn.add(categoryKey(r));});
+ allOn=false;renderCats();$('#toggleAll').textContent='Alle an';showAppView('map');draw();
+ const selected=markers.filter(m=>mapFocusKinds.has(String(m.row.kind||''))&&catOn.has(categoryKey(m.row)));
+ if(selected.length){const bounds=L.latLngBounds(selected.map(m=>m.marker.getLatLng()));map.fitBounds(bounds.pad(.15),{maxZoom:5});}
+ $('#load').textContent=a.name+': '+selected.length.toLocaleString('de-DE')+' passende Karteneinträge';
+}
 function renderAchievements(){
  if(!achievementData)return;
  const list=achievementData.achievements||[],done=list.filter(a=>achievementProgress.has(a.id)).length,pct=Math.round(done/list.length*100);
@@ -225,7 +235,10 @@ function renderAchievements(){
  });
  $('#achList').innerHTML=visible.map(a=>{
   const isDone=achievementProgress.has(a.id),status=a.guideStatus==='known'?'Anleitung vorhanden':a.guideStatus==='partial'?'Anleitung teilweise offen':'Anleitung noch offen';
-  return '<article class="ach-card '+(isDone?'done':'')+'"><div class="ach-head"><input class="ach-check" type="checkbox" data-ach-id="'+esc(a.id)+'" '+(isDone?'checked':'')+' aria-label="'+(isDone?'Als offen markieren: ':'Als erledigt markieren: ')+esc(a.name)+'"><div class="ach-main"><div class="ach-title">'+esc(a.name)+'</div><div class="ach-meta">'+esc(a.tier)+' · '+a.gamerscore+' G · '+esc(a.category)+' · '+status+'</div></div></div><div class="ach-guide">'+esc(a.guide.de)+'</div><div class="ach-source">Ingame-Beschreibung: '+esc(a.officialDescription)+'</div></article>';
+  const mapCount=a.mapKinds?.length?rows.filter(r=>a.mapKinds.includes(String(r.kind||''))).length:0;
+  const mapButton=a.mapKinds?.length?'<button class="btn ach-map-button" data-ach-map="'+esc(a.id)+'">Auf Karte anzeigen · '+mapCount.toLocaleString('de-DE')+'</button>':'';
+  const mapNote=a.mapLinkNote?'<div class="ach-source">'+esc(a.mapLinkNote)+'</div>':'';
+  return '<article class="ach-card '+(isDone?'done':'')+'"><div class="ach-head"><input class="ach-check" type="checkbox" data-ach-id="'+esc(a.id)+'" '+(isDone?'checked':'')+' aria-label="'+(isDone?'Als offen markieren: ':'Als erledigt markieren: ')+esc(a.name)+'"><div class="ach-main"><div class="ach-title">'+esc(a.name)+'</div><div class="ach-meta">'+esc(a.tier)+' · '+a.gamerscore+' G · '+esc(a.category)+' · '+status+'</div></div></div><div class="ach-guide">'+esc(a.guide.de)+'</div>'+mapButton+mapNote+'<div class="ach-source">Ingame-Beschreibung: '+esc(a.officialDescription)+'</div></article>';
  }).join('')||'<div class="ach-empty">Keine passenden Achievements gefunden.</div>';
 }
 async function loadAchievements(){
@@ -237,6 +250,9 @@ async function loadAchievements(){
   renderAchievements();
  }catch(e){$('#achList').textContent='Achievement-Daten konnten nicht geladen werden: '+e.message;}
 }
+$('#achList').addEventListener('click',e=>{
+ const button=e.target.closest('[data-ach-map]');if(!button)return;showAchievementOnMap(button.dataset.achMap);
+});
 $('#achList').addEventListener('change',e=>{
  const input=e.target.closest('[data-ach-id]');if(!input)return;
  if(input.checked)achievementProgress.add(input.dataset.achId);else achievementProgress.delete(input.dataset.achId);
@@ -248,6 +264,7 @@ $('#achFilters').addEventListener('click',e=>{
  achievementFilter=b.dataset.achFilter;$('#achFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderAchievements();
 });
 function showAppView(view){
+ if(view!=='map')mapFocusKinds=null;
  const achievements=view==='achievements';
  $('#map').style.display=achievements?'none':'block';$('#mapPanel').style.display=achievements?'none':'block';$('#achievementsView').style.display=achievements?'block':'none';$('#mapSearch').style.display=achievements?'none':'flex';
  $('#navMap').classList.toggle('active',!achievements);$('#navAchievements').classList.toggle('active',achievements);
