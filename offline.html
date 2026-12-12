@@ -45,7 +45,7 @@ $('#results').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#q').addEventListener('input',e=>{query=e.target.value.toLocaleLowerCase('de').trim();selected=-1;draw()});
 $('#clear').onclick=()=>{$('#q').value='';query='';draw()};
 $('#category').onchange=e=>{category=e.target.value;draw()};
-function setMode(m){mode=m;['all','collect','unconfirmed','found'].forEach(id=>$('#'+id).classList.toggle('on',id===m));draw()}
+function setMode(m){document.body.classList.remove('ach-active','miss-active','completion-active');$('#achToggle').classList.remove('on');$('#missToggle').classList.remove('on');$('#completionToggle').classList.remove('on');mode=m;['all','collect','unconfirmed','found'].forEach(id=>$('#'+id).classList.toggle('on',id===m));draw()}
 $('#all').onclick=()=>setMode('all');$('#collect').onclick=()=>setMode('collect');$('#unconfirmed').onclick=()=>setMode('unconfirmed');$('#found').onclick=()=>setMode('found');
 $('#reset').onclick=()=>{zoom=1;panX=0;panY=0;selected=-1;draw()};
 let pointers=new Map(),last=null;
