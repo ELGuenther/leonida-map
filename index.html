@@ -106,38 +106,80 @@ async function fetchJson(url,timeout=10000){
  finally{clearTimeout(timer)}
 }
 async function fetchMain(path){try{return await fetchJson(path,10000)}catch(localError){const sourcePath=path.replace(/^\.\/__data\//,'/data/');try{return await fetchJson(BASE+sourcePath,10000)}catch(primaryError){return await fetchJson('https://raw.githubusercontent.com/fbritoferreira/gta6/main/public'+sourcePath,10000)}}}
-async function load(){try{
-$('#load').textContent='Lade Standortdaten …';
-const [a,b,c,extra]=await Promise.all([
-fetchMain('./__data/locations.json'),
-fetchMain('./__data/places.json').catch(()=>[]),
-fetchMain('./__data/categories.json').catch(()=>[]),
-fetchJson('https://gta6help.com/map/data/places.json',8000).catch(()=>[])
-]);
-const loc=Array.isArray(a)?a:(a.items||a.locations||[]),places=Array.isArray(b)?b:(b.items||b.places||[]),catRows=Array.isArray(c)?c:(c.kinds||c.categories||c.items||[]);
-const catMap=new Map(catRows.map(x=>[x.kind||x.id||x.key,x]));
-const baseRows=[...loc,...places].map((r,i)=>{const k=r.kind||r.category||r.type,meta=catMap.get(k)||{};return {...r,_key:String(r.id??r.key??(k||'place')+'-'+i),_cat:meta.name||meta.label||r.type||r.kind||r.category||'Sonstiges',_trackable:meta.pinnable??meta.trackable??r.trackable??r.collectible??false,_color:meta.colour||meta.color||'#f26c9b',_source:'Open GTA 6 Map'}});
-const ext=Array.isArray(extra)?extra:(extra.places||extra.items||extra.results||[]);
-const helpRows=ext.map((r,i)=>{const gx=Number(r.x),gy=Number(r.y),valid=Number.isFinite(gx)&&Number.isFinite(gy),v=String(r.verification||r.verificationLevel||r.status||r.sourceBadge||'').toLowerCase();return {...r,_key:'gta6help:'+String(r.key||r.id||i),_cat:r.categoryName||r.category_name||r.category||'Community-Fund',_trackable:!!(r.trackable||r.collectible),_source:'GTA6Help',x:valid?(gx+16384)/32:NaN,y:valid?(16384-gy)/32:NaN,_unconfirmed:/(unconfirm|unverified|speculat|reported|rumou?r)/.test(v)}});
-function normName(v){return String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
-function duplicatePlace(a,b){
- const pa=coords(a),pb=coords(b);if(!pa||!pb)return false;
- const d=Math.hypot(pa[0]-pb[0],pa[1]-pb[1]),na=normName(label(a)),nb=normName(label(b)),ca=categoryKey(a),cb=categoryKey(b);
- if(na&&na===nb&&d<=1)return true;
- if(ca===cb&&d===0)return true;
- if(ca===cb&&d<=.5){const wa=new Set(na.split(' ').filter(w=>w.length>2));if(nb.split(' ').some(w=>w.length>2&&wa.has(w)))return true}
- return false
+function buildMarkers(){
+ markers=rows.map((r,i)=>{
+  const p=coords(r);
+  if(!p||p[0]<0||p[0]>1024||p[1]<0||p[1]>1024)return null;
+  const key=id(r,i),color=uncertain(r)||r._unconfirmed?'#e7c56e':r._color||'#f26c9b',glyph=pictogram(r);
+  const icon=L.divIcon({className:'',html:'<div title="'+esc(category(r))+'" style="width:29px;height:29px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#17242bf2;border:2px solid '+color+';box-shadow:0 2px 7px #0009;font-size:16px;line-height:1">'+glyph+'</div>',iconSize:[29,29],iconAnchor:[14,14],popupAnchor:[0,-12]});
+  return{row:r,key,marker:L.marker([-p[0],p[1]],{icon}).bindPopup(popup(r,i))};
+ }).filter(Boolean);
 }
-const merged=[];
-for(const r of [...baseRows,...helpRows]){
- const match=merged.find(x=>duplicatePlace(x,r));
- if(!match)merged.push(r);
- else if(match._source==='GTA6Help'&&r._source==='Open GTA 6 Map'){Object.assign(match,r)}
+async function load(){
+ try{
+  $('#load').textContent='Lade Hauptdaten …';
+  const [a,b,c]=await Promise.all([
+   fetchMain('./__data/locations.json'),
+   fetchMain('./__data/places.json').catch(()=>[]),
+   fetchMain('./__data/categories.json').catch(()=>[])
+  ]);
+  const loc=Array.isArray(a)?a:(a.items||a.locations||[]),places=Array.isArray(b)?b:(b.items||b.places||[]),catRows=Array.isArray(c)?c:(c.kinds||c.categories||c.items||[]);
+  const catMap=new Map(catRows.map(x=>[x.kind||x.id||x.key,x]));
+  rows=[...loc,...places].map((r,i)=>{
+   const k=r.kind||r.category||r.type,meta=catMap.get(k)||{};
+   return {...r,_key:String(r.id??r.key??(k||'place')+'-'+i),_cat:meta.name||meta.label||r.type||r.kind||r.category||'Sonstiges',_trackable:meta.pinnable??meta.trackable??r.trackable??r.collectible??false,_color:meta.colour||meta.color||'#f26c9b',_source:'Open GTA 6 Map'};
+  });
+  renderCats();buildMarkers();draw();
+  $('#load').textContent=rows.length.toLocaleString('de-DE')+' Hauptdatensätze · GTA6Help lädt im Hintergrund';
+
+  // Die optionale Zusatzquelle darf den ersten Kartenaufbau nicht mehr blockieren.
+  try{
+   const extra=await fetchJson('https://gta6help.com/map/data/places.json',8000);
+   const ext=Array.isArray(extra)?extra:(extra.places||extra.items||extra.results||[]);
+   const helpRows=ext.map((r,i)=>{
+    const gx=Number(r.x),gy=Number(r.y),valid=Number.isFinite(gx)&&Number.isFinite(gy),v=String(r.verification||r.verificationLevel||r.status||r.sourceBadge||'').toLowerCase();
+    return {...r,_key:'gta6help:'+String(r.key||r.id||i),_cat:r.categoryName||r.category_name||r.category||'Community-Fund',_trackable:!!(r.trackable||r.collectible),_source:'GTA6Help',x:valid?(gx+16384)/32:NaN,y:valid?(16384-gy)/32:NaN,_unconfirmed:/(unconfirm|unverified|speculat|reported|rumou?r)/.test(v)};
+   });
+   function normName(v){return String(v??'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ')}
+   function duplicatePlace(a,b){
+    const pa=coords(a),pb=coords(b);if(!pa||!pb)return false;
+    const d=Math.hypot(pa[0]-pb[0],pa[1]-pb[1]),na=normName(label(a)),nb=normName(label(b)),ca=categoryKey(a),cb=categoryKey(b);
+    if(na&&na===nb&&d<=1)return true;
+    if(ca===cb&&d===0)return true;
+    if(ca===cb&&d<=.5){const wa=new Set(na.split(' ').filter(w=>w.length>2));if(nb.split(' ').some(w=>w.length>2&&wa.has(w)))return true}
+    return false;
+   }
+   // Räumlicher Index statt wiederholter Vollsuche durch alle bisherigen Einträge.
+   const merged=rows.slice(),buckets=new Map(),cell=1;
+   function addToIndex(r){
+    const p=coords(r);if(!p)return;
+    const key=Math.floor(p[0]/cell)+','+Math.floor(p[1]/cell);
+    if(!buckets.has(key))buckets.set(key,[]);
+    buckets.get(key).push(r);
+   }
+   merged.forEach(addToIndex);
+   for(const r of helpRows){
+    const p=coords(r);let match=null;
+    if(p){
+     const cx=Math.floor(p[0]/cell),cy=Math.floor(p[1]/cell);
+     for(let dx=-1;dx<=1&&!match;dx++)for(let dy=-1;dy<=1&&!match;dy++){
+      for(const candidate of buckets.get((cx+dx)+','+(cy+dy))||[]){
+       if(duplicatePlace(candidate,r)){match=candidate;break;}
+      }
+     }
+    }
+    if(!match){merged.push(r);addToIndex(r);}
+   }
+   rows=merged;renderCats();buildMarkers();draw();
+   $('#load').textContent=rows.length.toLocaleString('de-DE')+' Datensätze · '+markers.length.toLocaleString('de-DE')+' mit Kartenposition · '+helpRows.length.toLocaleString('de-DE')+' GTA6Help-Einträge';
+  }catch(extraError){
+   $('#load').textContent=rows.length.toLocaleString('de-DE')+' Hauptdatensätze · GTA6Help derzeit nicht erreichbar';
+  }
+ }catch(e){
+  $('#load').textContent='Datenquelle nicht erreichbar';
+  $('#results').innerHTML='<small style="color:#e7c56e">Standortdaten konnten nicht vollständig geladen werden ('+esc(e.message)+'). Bitte Internetverbindung prüfen.</small>';
+ }
 }
-rows=merged;
-renderCats();markers=rows.map((r,i)=>{const p=coords(r);if(!p||p[0]<0||p[0]>1024||p[1]<0||p[1]>1024)return null;const key=id(r,i),color=uncertain(r)||r._unconfirmed?'#e7c56e':r._color||'#f26c9b',glyph=pictogram(r),icon=L.divIcon({className:'',html:'<div title="'+esc(category(r))+'" style="width:29px;height:29px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#17242bf2;border:2px solid '+color+';box-shadow:0 2px 7px #0009;font-size:16px;line-height:1">'+glyph+'</div>',iconSize:[29,29],iconAnchor:[14,14],popupAnchor:[0,-12]});return{row:r,key,marker:L.marker([-p[0],p[1]],{icon}).bindPopup(popup(r,i))}}).filter(Boolean);
-$('#load').textContent=rows.length.toLocaleString('de-DE')+' Datensätze · '+markers.length.toLocaleString('de-DE')+' mit Kartenposition · '+helpRows.length.toLocaleString('de-DE')+' GTA6Help-Einträge';draw()
-}catch(e){$('#load').textContent='Datenquelle nicht erreichbar';$('#results').innerHTML='<small style="color:#e7c56e">Standortdaten konnten nicht vollständig geladen werden ('+esc(e.message)+'). Bitte Internetverbindung prüfen.</small>'}}
 load();
 </script>
 <script>
