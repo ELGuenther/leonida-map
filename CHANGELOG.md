@@ -47,3 +47,13 @@
 - Ein Live-Abgleich der externen JSON-Antworten und ein Test im iPhone-Browser waren in dieser Änderung nicht möglich; die Regeln wurden anhand der dokumentierten Datenfelder und Koordinatenformate umgesetzt.
 
 - Ergänzend werden gängige englische Singular-/Pluralformen in Kategorien vereinheitlicht (z. B. „ATM“/„ATMs“, „Safe“/„Safes“, „Stunt jump“/„Stunt jumps“); Ausnahmen wie „news“ und „series“ bleiben unverändert.
+
+
+## 2026-12-12 – Achievement-Bereich
+
+- 55 GTA-VI-Trophäen/Achievements als strukturierte Datensätze unter `data/achievements.json` ergänzt.
+- Eigenständige Achievement-Ansicht mit Suche, Filtern (alle/offen/erledigt/Anleitung offen) und Fortschrittsanzeige integriert.
+- Erledigt-Status wird lokal im Browser gespeichert.
+- Achievement-Daten werden über den Service Worker offline zwischengespeichert.
+- Anforderungen und Gamerscore anhand veröffentlichter Trophäenlisten abgeglichen; unklare geheime Auslösebedingungen sind ausdrücklich als teilweise/offen markiert.
+- Hinweis: Der Fortschritt wird lokal je Browser/Endgerät gespeichert und ist nicht automatisch zwischen Geräten synchronisiert.
