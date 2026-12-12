@@ -1,6 +1,7 @@
 'use strict';
-const VERSION='leonida-offline-v9';
-const SHELL=VERSION+'-shell',TILES=VERSION+'-tiles',DATA=VERSION+'-data',VENDOR=VERSION+'-vendor';
+const VERSION='leonida-offline-v10';
+// Keep caches stable across app releases so offline tiles survive service-worker updates.
+const SHELL='leonida-offline-shell',TILES='leonida-offline-tiles',DATA='leonida-offline-data',VENDOR='leonida-offline-vendor';
 const ROOT=new URL(self.registration.scope);
 const SOURCE='https://fbritoferreira.github.io/gta6';
 const vendor={
@@ -17,9 +18,11 @@ const data={
 };
 let stopRequested=false;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- const c=await caches.open(SHELL);await c.addAll(['./','./index.html','./manifest.webmanifest','./icon-180-opt.png','./icon-192-opt.png','./icon-512-opt.png']);
- await Promise.all(Object.entries(vendor).map(([p,url])=>assetRequest(new Request(new URL('.'+p,self.registration.scope)),url,VENDOR).catch(()=>null)));
- await Promise.all(Object.entries(data).map(([p,url])=>assetRequest(new Request(new URL('.'+p,self.registration.scope)),url,DATA).catch(()=>null)));
+ await migrateLegacyTiles();
+ const shellFiles=['./','./index.html','./manifest.webmanifest','./icon-180-opt.png','./icon-192-opt.png','./icon-512-opt.png'];
+ await Promise.all(shellFiles.map(path=>refreshAsset(new Request(new URL(path,self.registration.scope)),path,SHELL).catch(()=>null)));
+ await Promise.all(Object.entries(vendor).map(([p,url])=>refreshAsset(new Request(new URL('.'+p,self.registration.scope)),url,VENDOR).catch(()=>null)));
+ await Promise.all(Object.entries(data).map(([p,url])=>refreshAsset(new Request(new URL('.'+p,self.registration.scope)),url,DATA).catch(()=>null)));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();})()));
@@ -38,7 +41,9 @@ self.addEventListener('fetch',e=>{
  if(data[relPath]){e.respondWith(assetRequest(e.request,data[relPath],DATA));return;}
  if(e.request.mode==='navigate'){e.respondWith((async()=>{try{const r=await fetch(e.request);if(r.ok)(await caches.open(SHELL)).put('./index.html',r.clone());return r;}catch(_){return (await caches.match('./index.html'))||(await caches.match('./'));}})());return;}
 });
-async function assetRequest(req,url,cacheName){const c=await caches.open(cacheName);const hit=await c.match(req);if(hit)return hit;const r=await fetch(url,{mode:'cors'});if(r.ok)await c.put(req,r.clone());return r;}
+async function refreshAsset(req,url,cacheName){const c=await caches.open(cacheName);try{const r=await fetch(url,{mode:'cors',cache:'no-cache'});if(r.ok)await c.put(req,r.clone());const hit=await c.match(req);return r.ok?r:(hit||r);}catch(err){const hit=await c.match(req);if(hit)return hit;throw err;}}
+async function assetRequest(req,url,cacheName){const c=await caches.open(cacheName);const hit=await c.match(req);if(hit)return hit;return refreshAsset(req,url,cacheName);}
+async function migrateLegacyTiles(){const target=await caches.open(TILES);const names=await caches.keys();for(const name of names){if(!/-tiles$/.test(name)||name===TILES)continue;const source=await caches.open(name);for(const request of await source.keys()){if(!(await target.match(request))){const response=await source.match(request);if(response)await target.put(request,response);}}}}
 async function tileRequest(req,u){const c=await caches.open(TILES);const hit=await c.match(req);if(hit)return hit;const rel=u.pathname.split('/__tiles/')[1];const r=await fetch(SOURCE+'/tiles/'+rel,{mode:'cors'});if(r.ok)await c.put(req,r.clone());return r;}
 async function notify(payload){const clients=await self.clients.matchAll({includeUncontrolled:true});clients.forEach(c=>c.postMessage(payload));}
 async function downloadAll(tiles){
