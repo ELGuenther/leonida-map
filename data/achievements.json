@@ -1,0 +1,855 @@
+{
+  "schemaVersion": 1,
+  "title": "GTA VI – Achievements & Trophäen",
+  "updatedAt": "2026-12-12",
+  "total": 55,
+  "sourceNote": "Die öffentlichen Beschreibungen und Wertungen basieren auf der veröffentlichten Trophäenliste. Anleitungstexte sind redaktionelle Hilfen; bei partial/unknown ist die konkrete Auslösung noch nicht ausreichend verifiziert.",
+  "sources": [
+    {
+      "name": "GamesRadar+",
+      "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-trophy-achievement-list/",
+      "accessedAt": "2026-12-12"
+    },
+    {
+      "name": "PC Gamer",
+      "url": "https://www.pcgamer.com/games/grand-theft-auto/gta-6-achievements-list/",
+      "accessedAt": "2026-12-12"
+    },
+    {
+      "name": "GTAVI Vice",
+      "url": "https://gtavi-vice.com/guides/gta-6-trophies-achievements",
+      "accessedAt": "2026-12-12"
+    }
+  ],
+  "platform": [
+    "PlayStation 5",
+    "Xbox Series X|S"
+  ],
+  "achievements": [
+    {
+      "id": "vice-got-a-price",
+      "name": "Vice Got a Price!",
+      "tier": "Platin",
+      "gamerscore": 0,
+      "officialDescription": "Congratulations! You're a Leonida Legend.",
+      "guide": {
+        "de": "Congratulations! You're a Leonida Legend."
+      },
+      "category": "Platin",
+      "guideStatus": "known",
+      "sortOrder": 1,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "just-like-paradise",
+      "name": "Just Like Paradise",
+      "tier": "Bronze",
+      "gamerscore": 5,
+      "officialDescription": "Complete Gone Fishing.",
+      "guide": {
+        "de": "Schließe die Storymission „Gone Fishing“ vollständig ab."
+      },
+      "category": "Story",
+      "guideStatus": "known",
+      "sortOrder": 2,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "paradise-lost",
+      "name": "Paradise Lost",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Complete Chapter 1.",
+      "guide": {
+        "de": "Schließe Kapitel 1 der Hauptgeschichte ab."
+      },
+      "category": "Story",
+      "guideStatus": "known",
+      "sortOrder": 3,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "tss-ass-drug-money",
+      "name": "T**s Ass Drug Money",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Complete Chapter 2.",
+      "guide": {
+        "de": "Schließe Kapitel 2 der Hauptgeschichte ab."
+      },
+      "category": "Story",
+      "guideStatus": "known",
+      "sortOrder": 4,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "vice-city-baby",
+      "name": "Vice City, Baby!",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Complete Chapter 3.",
+      "guide": {
+        "de": "Schließe Kapitel 3 der Hauptgeschichte ab."
+      },
+      "category": "Story",
+      "guideStatus": "known",
+      "sortOrder": 5,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "top-of-the-world-ma",
+      "name": "Top Of The World, Ma",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Complete Chapter 4.",
+      "guide": {
+        "de": "Schließe Kapitel 4 der Hauptgeschichte ab."
+      },
+      "category": "Story",
+      "guideStatus": "known",
+      "sortOrder": 6,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "you-gotta-know-when-to-get-off",
+      "name": "You Gotta Know When to Get Off",
+      "tier": "Gold",
+      "gamerscore": 50,
+      "officialDescription": "Complete the final mission.",
+      "guide": {
+        "de": "Schließe die finale Hauptmission ab. Die Auszeichnung ist storygebunden."
+      },
+      "category": "Story",
+      "guideStatus": "known",
+      "sortOrder": 7,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "trust",
+      "name": "Trust",
+      "tier": "Bronze",
+      "gamerscore": 10,
+      "officialDescription": "Complete Breakfast Run.",
+      "guide": {
+        "de": "Schließe die Mission „Breakfast Run“ ab."
+      },
+      "category": "Story",
+      "guideStatus": "known",
+      "sortOrder": 8,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "break-the-bank",
+      "name": "Break the Bank",
+      "tier": "Bronze",
+      "gamerscore": 25,
+      "officialDescription": "Complete The Cartel Heist.",
+      "guide": {
+        "de": "Schließe „The Cartel Heist“ ab."
+      },
+      "category": "Story",
+      "guideStatus": "known",
+      "sortOrder": 9,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "family-matters",
+      "name": "Family Matters",
+      "tier": "Bronze",
+      "gamerscore": 15,
+      "officialDescription": "Complete Child's Play.",
+      "guide": {
+        "de": "Schließe „Child's Play“ ab."
+      },
+      "category": "Story",
+      "guideStatus": "known",
+      "sortOrder": 10,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "dwnfall",
+      "name": "DWNFALL",
+      "tier": "Bronze",
+      "gamerscore": 15,
+      "officialDescription": "Complete Headliners.",
+      "guide": {
+        "de": "Schließe „Headliners“ ab."
+      },
+      "category": "Story",
+      "guideStatus": "known",
+      "sortOrder": 11,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "hi-jacked",
+      "name": "Hi-Jacked",
+      "tier": "Bronze",
+      "gamerscore": 25,
+      "officialDescription": "Complete VCIA Takedown.",
+      "guide": {
+        "de": "Schließe „VCIA Takedown“ ab."
+      },
+      "category": "Story",
+      "guideStatus": "known",
+      "sortOrder": 12,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "snow-storm",
+      "name": "Snow Storm",
+      "tier": "Bronze",
+      "gamerscore": 25,
+      "officialDescription": "Complete Operation Savage Glory.",
+      "guide": {
+        "de": "Schließe „Operation Savage Glory“ ab."
+      },
+      "category": "Story",
+      "guideStatus": "known",
+      "sortOrder": 13,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "a-long-road",
+      "name": "A Long Road",
+      "tier": "Gold",
+      "gamerscore": 100,
+      "officialDescription": "Attain 100% Completion.",
+      "guide": {
+        "de": "Erreiche 100 % Spielfortschritt. Nutze die Fortschrittsübersicht im Spiel, um fehlende Pflichtaktivitäten zu finden."
+      },
+      "category": "Completion",
+      "guideStatus": "known",
+      "sortOrder": 14,
+      "completed": false,
+      "hidden": true
+    },
+    {
+      "id": "cunning-stunts",
+      "name": "Cunning Stunts",
+      "tier": "Silber",
+      "gamerscore": 40,
+      "officialDescription": "Complete 250 Stunts.",
+      "guide": {
+        "de": "Absolviere insgesamt 250 als Stunt gewertete Aktionen. Prüfe nach Sprüngen, ob der Zähler steigt."
+      },
+      "category": "Aktivitäten",
+      "guideStatus": "known",
+      "sortOrder": 15,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "master-of-none",
+      "name": "Master of None",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Try each type of activity once. [9 in total]",
+      "guide": {
+        "de": "Probiere jede der neun unterschiedlichen Aktivitätsarten mindestens einmal aus. Achte darauf, jede Aktivität wirklich abzuschließen bzw. zu starten, wie vom Spiel gefordert."
+      },
+      "category": "Aktivitäten",
+      "guideStatus": "known",
+      "sortOrder": 16,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "the-shootist",
+      "name": "The Shootist",
+      "tier": "Silber",
+      "gamerscore": 40,
+      "officialDescription": "Earn a gold medal in all Shooting Range challenges. [42 in total]",
+      "guide": {
+        "de": "Erreiche Gold in allen 42 Schießstand-Herausforderungen. Arbeite die Prüfungen einzeln ab und wiederhole fehlgeschlagene Versuche."
+      },
+      "category": "Aktivitäten",
+      "guideStatus": "known",
+      "sortOrder": 17,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "top-fun",
+      "name": "Top Fun",
+      "tier": "Bronze",
+      "gamerscore": 15,
+      "officialDescription": "Win a Top Fun Drone Race at every location. [14 in total]",
+      "guide": {
+        "de": "Gewinne ein Top-Fun-Drohnenrennen an jedem der 14 Standorte. Ein Sieg am selben Standort zählt nicht als Ersatz für einen anderen."
+      },
+      "category": "Aktivitäten",
+      "guideStatus": "known",
+      "sortOrder": 18,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "earn-cash-not-kudos",
+      "name": "Earn Cash, Not Kudos",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Win 20 different races.",
+      "guide": {
+        "de": "Gewinne 20 unterschiedliche Rennen. Wiederholungen desselben Rennens ersetzen keine neuen Rennveranstaltungen."
+      },
+      "category": "Aktivitäten",
+      "guideStatus": "known",
+      "sortOrder": 19,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "baited-my-tackle",
+      "name": "Baited My Tackle",
+      "tier": "Bronze",
+      "gamerscore": 10,
+      "officialDescription": "Beat Cal in a fishing challenge.",
+      "guide": {
+        "de": "Besiege Cal in einer Angelherausforderung. Die genaue Wertungsregel richtet sich nach der gestarteten Herausforderung."
+      },
+      "category": "Aktivitäten",
+      "guideStatus": "known",
+      "sortOrder": 20,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "stick-fiddler",
+      "name": "Stick Fiddler",
+      "tier": "Bronze",
+      "gamerscore": 10,
+      "officialDescription": "Complete an arcade game.",
+      "guide": {
+        "de": "Schließe ein Arcade-Spiel vollständig ab."
+      },
+      "category": "Aktivitäten",
+      "guideStatus": "known",
+      "sortOrder": 21,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "road-to-rehabilitation",
+      "name": "Road to Rehabilitation",
+      "tier": "Bronze",
+      "gamerscore": 15,
+      "officialDescription": "Complete the final mission for Andy.",
+      "guide": {
+        "de": "Schließe die letzte Mission von Andy ab. Folge dafür seiner Nebenmissionen-Reihe."
+      },
+      "category": "Nebenmissionen",
+      "guideStatus": "known",
+      "sortOrder": 22,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "this-was-no-boat-accident",
+      "name": "This Was No Boat Accident",
+      "tier": "Bronze",
+      "gamerscore": 15,
+      "officialDescription": "Complete the final mission for Kenton.",
+      "guide": {
+        "de": "Schließe die letzte Mission von Kenton ab. Folge dafür seiner Nebenmissionen-Reihe."
+      },
+      "category": "Nebenmissionen",
+      "guideStatus": "known",
+      "sortOrder": 23,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "the-lone-rider",
+      "name": "The Lone Rider",
+      "tier": "Bronze",
+      "gamerscore": 15,
+      "officialDescription": "Complete the final mission for Billy.",
+      "guide": {
+        "de": "Schließe die letzte Mission von Billy ab. Folge dafür seiner Nebenmissionen-Reihe."
+      },
+      "category": "Nebenmissionen",
+      "guideStatus": "known",
+      "sortOrder": 24,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "strangers-and-freaks",
+      "name": "Strangers & Freaks",
+      "tier": "Silber",
+      "gamerscore": 30,
+      "officialDescription": "Complete 8 mission strands for strangers across the state of Leonida.",
+      "guide": {
+        "de": "Schließe acht Missionsreihen von Fremden in Leonida ab. Einzelne Aufträge zählen nur, wenn die jeweilige Reihe abgeschlossen ist."
+      },
+      "category": "Nebenmissionen",
+      "guideStatus": "known",
+      "sortOrder": 25,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "supply-and-demand",
+      "name": "Supply & Demand",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Complete the final mission for Randy.",
+      "guide": {
+        "de": "Schließe die letzte Mission von Randy ab. Folge dafür seiner Nebenmissionen-Reihe."
+      },
+      "category": "Nebenmissionen",
+      "guideStatus": "known",
+      "sortOrder": 26,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "spin-on-this",
+      "name": "Spin On This!",
+      "tier": "Bronze",
+      "gamerscore": 15,
+      "officialDescription": "Complete the final mission for Tyrone.",
+      "guide": {
+        "de": "Schließe die letzte Mission von Tyrone ab. Folge dafür seiner Nebenmissionen-Reihe."
+      },
+      "category": "Nebenmissionen",
+      "guideStatus": "known",
+      "sortOrder": 27,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "positive-mental-attitude",
+      "name": "Positive Mental Attitude",
+      "tier": "Bronze",
+      "gamerscore": 10,
+      "officialDescription": "Meditate at every spot across Leonida. [18 in total]",
+      "guide": {
+        "de": "Meditiere an allen 18 vorgesehenen Orten. Laut Guide zählen die erste Meditation, acht weitere Orte jeweils mit Jason und Lucia sowie ein abschließender Ort. Wird die frühe Gelegenheit verpasst, erscheint später eine Nachholmöglichkeit."
+      },
+      "category": "Erkundung",
+      "guideStatus": "known",
+      "sortOrder": 28,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "fair-game",
+      "name": "Fair Game",
+      "tier": "Bronze",
+      "gamerscore": 15,
+      "officialDescription": "Hunt a unique GTA 6 animal for Bret.",
+      "guide": {
+        "de": "Jage für Bret ein besonderes, einzigartiges Tier. Folge seiner Jagdaufgabe und erfülle das geforderte Jagdziel."
+      },
+      "category": "Erkundung",
+      "guideStatus": "known",
+      "sortOrder": 29,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "dont-touch-my-deck",
+      "name": "Don't Touch My Deck",
+      "tier": "Silber",
+      "gamerscore": 30,
+      "officialDescription": "Complete 3 Collectible Card sets.",
+      "guide": {
+        "de": "Vervollständige drei Sammelkartensets. Sammle dafür jeweils alle zu einem Set gehörenden Karten."
+      },
+      "category": "Sammelobjekte",
+      "guideStatus": "known",
+      "sortOrder": 30,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "you-wainker",
+      "name": "You WAiNKer!",
+      "tier": "Silber",
+      "gamerscore": 30,
+      "officialDescription": "WAiNK It at 100 locations.",
+      "guide": {
+        "de": "Nutze WAiNK an 100 unterschiedlichen Orten. Achte auf verschiedene Standorte statt wiederholter Nutzung am selben Ort."
+      },
+      "category": "Erkundung",
+      "guideStatus": "known",
+      "sortOrder": 31,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "one-last-thing",
+      "name": "One Last Thing",
+      "tier": "Bronze",
+      "gamerscore": 5,
+      "officialDescription": "Complete 50 Challenges.",
+      "guide": {
+        "de": "Schließe 50 Herausforderungen ab. Verfolge den Zähler in der Fortschrittsübersicht."
+      },
+      "category": "Herausforderungen",
+      "guideStatus": "known",
+      "sortOrder": 32,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "hot-together",
+      "name": "Hot Together",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Lose a 4 star Wanted Level with your partner and escape the heat.",
+      "guide": {
+        "de": "Erreiche gemeinsam mit deinem Partner vier Fahndungssterne und entkomme anschließend der Polizei, bis die Fahndung beendet ist."
+      },
+      "category": "Verbrechen",
+      "guideStatus": "known",
+      "sortOrder": 33,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "retail-therapy",
+      "name": "Retail Therapy",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Rob 3 shops back-to-back with your partner without losing your Wanted Level.",
+      "guide": {
+        "de": "Überfalle mit deinem Partner drei Geschäfte direkt hintereinander, ohne die Fahndung zwischen den Überfällen zu verlieren."
+      },
+      "category": "Verbrechen",
+      "guideStatus": "known",
+      "sortOrder": 34,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "whip-it-good",
+      "name": "Whip It Good",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Discover 100 vehicles.",
+      "guide": {
+        "de": "Entdecke 100 unterschiedliche Fahrzeuge. Achte auf den Entdeckungsfortschritt und verwende nicht nur dasselbe Fahrzeugmodell wiederholt."
+      },
+      "category": "Fahrzeuge",
+      "guideStatus": "known",
+      "sortOrder": 35,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "gunslinger",
+      "name": "Gunslinger",
+      "tier": "Bronze",
+      "gamerscore": 10,
+      "officialDescription": "Take down 5 enemies in a single use of Combat Focus.",
+      "guide": {
+        "de": "Schalte fünf Gegner innerhalb einer einzigen Aktivierung von Combat Focus aus. Aktiviere die Fähigkeit erst, wenn mehrere Gegner in Reichweite sind."
+      },
+      "category": "Kampf",
+      "guideStatus": "known",
+      "sortOrder": 36,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "catch-me-if-you-can",
+      "name": "Catch Me If You Can",
+      "tier": "Bronze",
+      "gamerscore": 10,
+      "officialDescription": "Make an unscheduled departure at VCIA.",
+      "guide": {
+        "de": "Führe am Flughafen VCIA einen ungeplanten Abflug aus. Die konkrete Spielsituation muss am Flughafen ausgelöst werden; weitere Details sind noch nicht verifiziert."
+      },
+      "category": "Verbrechen",
+      "guideStatus": "partial",
+      "sortOrder": 37,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "challenging-tank",
+      "name": "Challenging Tank",
+      "tier": "Bronze",
+      "gamerscore": 10,
+      "officialDescription": "Kinda hot in these Rhinos.",
+      "guide": {
+        "de": "Erfülle die besondere Rhino-Panzer-Herausforderung. Die kurze Trophäenbeschreibung verrät die genaue Auslösebedingung nicht; Anleitung bleibt bis zur Bestätigung offen."
+      },
+      "category": "Kampf",
+      "guideStatus": "partial",
+      "sortOrder": 38,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "sneakthief",
+      "name": "Sneakthief",
+      "tier": "Bronze",
+      "gamerscore": 10,
+      "officialDescription": "Rob a jewelry store without being detected.",
+      "guide": {
+        "de": "Raube ein Juweliergeschäft, ohne entdeckt zu werden. Vermeide Sichtkontakt und Alarmierung; ein konkreter Ablauf ist noch nicht ausreichend bestätigt."
+      },
+      "category": "Verbrechen",
+      "guideStatus": "known",
+      "sortOrder": 39,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "maximum-withdrawal",
+      "name": "Maximum Withdrawal",
+      "tier": "Silber",
+      "gamerscore": 40,
+      "officialDescription": "Rob 5 Bank Vaults and escape.",
+      "guide": {
+        "de": "Raube fünf Banktresore aus und entkomme jeweils erfolgreich. Zähle unterschiedliche erfolgreiche Tresorüberfälle."
+      },
+      "category": "Verbrechen",
+      "guideStatus": "known",
+      "sortOrder": 40,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "a-classic-blitz-play",
+      "name": "A Classic Blitz Play",
+      "tier": "Bronze",
+      "gamerscore": 10,
+      "officialDescription": "Rob an Armored Truck and escape.",
+      "guide": {
+        "de": "Überfalle einen gepanzerten Geldtransporter und entkomme mit erfolgreichem Abschluss des Überfalls."
+      },
+      "category": "Verbrechen",
+      "guideStatus": "known",
+      "sortOrder": 41,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "the-goodtime-state",
+      "name": "The Goodtime State",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Explore all of Leonida.",
+      "guide": {
+        "de": "Erkunde die gesamte Spielwelt Leonida. Decke die Karte systematisch auf und kontrolliere den Erkundungsfortschritt."
+      },
+      "category": "Erkundung",
+      "guideStatus": "known",
+      "sortOrder": 42,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "pest-control",
+      "name": "Pest Control",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Rob an Illegal Operation belonging to each gang. [9 in total]",
+      "guide": {
+        "de": "Überfalle je eine illegale Operation jeder Gang. Insgesamt sind neun unterschiedliche Gang-Operationen erforderlich."
+      },
+      "category": "Verbrechen",
+      "guideStatus": "known",
+      "sortOrder": 43,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "in-the-beginning",
+      "name": "In The Beginning…",
+      "tier": "Bronze",
+      "gamerscore": 5,
+      "officialDescription": "Enjoy a cocktail with a view on Ocean Beach.",
+      "guide": {
+        "de": "Genieße einen Cocktail mit Aussicht am Ocean Beach. Die genaue Bar bzw. der exakte Interaktionspunkt muss noch auf der Karte bestätigt werden."
+      },
+      "category": "Geheimaktionen",
+      "guideStatus": "partial",
+      "sortOrder": 44,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "capital-offense",
+      "name": "Capital Offense",
+      "tier": "Bronze",
+      "gamerscore": 5,
+      "officialDescription": "Smash your way out of a vehicle showroom in classic style.",
+      "guide": {
+        "de": "Brich dich auf klassische Weise aus einem Fahrzeug-Showroom heraus. Die genaue Stelle und erforderliche Aktion müssen noch verifiziert werden."
+      },
+      "category": "Geheimaktionen",
+      "guideStatus": "partial",
+      "sortOrder": 45,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "lets-go-bowling",
+      "name": "Let’s Go Bowling",
+      "tier": "Bronze",
+      "gamerscore": 5,
+      "officialDescription": "Follow-through at the Kolt & Associates' bowling alley.",
+      "guide": {
+        "de": "Führe die geforderte Bowling-Aktion in der Bowlingbahn von Kolt & Associates aus. Die präzise Bedingung ist noch offen."
+      },
+      "category": "Geheimaktionen",
+      "guideStatus": "partial",
+      "sortOrder": 46,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "personal-best",
+      "name": "Personal Best",
+      "tier": "Bronze",
+      "gamerscore": 5,
+      "officialDescription": "A partnership with mass appeal.",
+      "guide": {
+        "de": "Die Trophäenbeschreibung ist ein Hinweis, aber keine eindeutige Anleitung. Konkrete Auslösebedingung noch nicht bestätigt."
+      },
+      "category": "Geheimaktionen",
+      "guideStatus": "unknown",
+      "sortOrder": 47,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "actions-speak-louder",
+      "name": "Actions Speak Louder",
+      "tier": "Bronze",
+      "gamerscore": 5,
+      "officialDescription": "Choices made (for better or worse). [500 in total]",
+      "guide": {
+        "de": "Erreiche 500 registrierte Entscheidungen. Welche Spielhandlungen genau zum Zähler beitragen, muss noch anhand des Ingame-Trackers geprüft werden."
+      },
+      "category": "Geheimaktionen",
+      "guideStatus": "partial",
+      "sortOrder": 48,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "bad-luck-i-guess",
+      "name": "Bad Luck, I Guess",
+      "tier": "Bronze",
+      "gamerscore": 5,
+      "officialDescription": "Second time's the charm.",
+      "guide": {
+        "de": "Die Beschreibung deutet auf eine zweite Gelegenheit oder Wiederholung hin. Konkreter Auslöser derzeit nicht zuverlässig bestätigt."
+      },
+      "category": "Geheimaktionen",
+      "guideStatus": "unknown",
+      "sortOrder": 49,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "the-truth-is-out-there",
+      "name": "The Truth Is Out There",
+      "tier": "Bronze",
+      "gamerscore": 5,
+      "officialDescription": "What the hell just happened?",
+      "guide": {
+        "de": "Geheimnisbezogene Auszeichnung. Die genaue Begegnung bzw. Auslösebedingung ist noch nicht verifiziert."
+      },
+      "category": "Geheimaktionen",
+      "guideStatus": "unknown",
+      "sortOrder": 50,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "ten-pin",
+      "name": "Ten Pin",
+      "tier": "Bronze",
+      "gamerscore": 5,
+      "officialDescription": "Bowl 'em over with a melee drive-by.",
+      "guide": {
+        "de": "Führe die besondere Nahkampf-Drive-by-Aktion im Zusammenhang mit Bowling aus. Exakter Ablauf noch zu bestätigen."
+      },
+      "category": "Geheimaktionen",
+      "guideStatus": "partial",
+      "sortOrder": 51,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "dime-on-the-dollar",
+      "name": "Dime on the Dollar",
+      "tier": "Bronze",
+      "gamerscore": 20,
+      "officialDescription": "Earn $250,000 laundering Marked Bills through your contacts.",
+      "guide": {
+        "de": "Verdiene insgesamt 250.000 $ durch Geldwäsche markierter Geldscheine über deine Kontakte. Verfolge den gewaschenen Gesamtbetrag."
+      },
+      "category": "Geld",
+      "guideStatus": "known",
+      "sortOrder": 52,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "treat-yo-self",
+      "name": "Treat Yo Self",
+      "tier": "Bronze",
+      "gamerscore": 15,
+      "officialDescription": "Spend $100,000 across all shops.",
+      "guide": {
+        "de": "Gib über alle Geschäfte hinweg insgesamt 100.000 $ aus. Der Gesamtbetrag zählt über mehrere Einkäufe hinweg."
+      },
+      "category": "Geld",
+      "guideStatus": "known",
+      "sortOrder": 53,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "little-boxes",
+      "name": "Little Boxes",
+      "tier": "Bronze",
+      "gamerscore": 15,
+      "officialDescription": "Purchase all garage properties. [8 in total]",
+      "guide": {
+        "de": "Kaufe alle acht Garagen-Immobilien. Prüfe die Immobilienübersicht und stelle ausreichend Geld bereit."
+      },
+      "category": "Immobilien",
+      "guideStatus": "known",
+      "sortOrder": 54,
+      "completed": false,
+      "hidden": false
+    },
+    {
+      "id": "on-the-spot",
+      "name": "On the Spot",
+      "tier": "Bronze",
+      "gamerscore": 15,
+      "officialDescription": "Register 10 vehicles to the Scooter Bros app.",
+      "guide": {
+        "de": "Registriere zehn Fahrzeuge über die Scooter-Bros-App. Prüfe nach jeder Registrierung, ob das Fahrzeug akzeptiert und gezählt wurde."
+      },
+      "category": "Fahrzeuge",
+      "guideStatus": "known",
+      "sortOrder": 55,
+      "completed": false,
+      "hidden": false
+    }
+  ]
+}
