@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "title": "GTA VI – Verpassbare Inhalte",
+  "updatedAt": "2026-12-12",
+  "note": "Die Einträge sind optionale Inhalte, Fundstücke, Missionsgelegenheiten oder Belohnungen. Laut VI Field Guide ist keiner der gelisteten Inhalte für die 100-%-Checkliste erforderlich. Vor jedem Kapitelabschluss einen separaten manuellen Spielstand anlegen; Missionen lassen sich nicht wiederholen.",
+  "sources": [
+    {
+      "name": "VI Field Guide – Everything You Can Miss",
+      "url": "https://vifieldguide.com/guides/missables/",
+      "updatedAt": "2026-12-07"
+    },
+    {
+      "name": "GTAnswers – Missables",
+      "url": "https://gtanswers.com/guides/missables/",
+      "updatedAt": "2026-11-26"
+    }
+  ],
+  "items": [
+    {
+      "id": "c1-mag-ashes",
+      "chapter": 1,
+      "name": "Ashes of Glory (Magazin)",
+      "type": "Fundstück",
+      "lastSafe": "Vor dem Verlust von Jason’s Haus am Ende von Kapitel 1 (Recalibration / Kapitelabschluss).",
+      "detail": "Auf dem Tisch neben Jason’s Bett. Die Ausgabe ist später nochmals an einem Küchentisch in La Perle erhältlich; nur dieser Fundort geht verloren.",
+      "risk": "Fundort dauerhaft verloren; Ausgabe später ersetzbar.",
+      "status": "location"
+    },
+    {
+      "id": "c1-mag-lethal",
+      "chapter": 1,
+      "name": "Lethal By Design (Magazin)",
+      "type": "Fundstück",
+      "lastSafe": "Vor dem Verlust von Jason’s Haus am Ende von Kapitel 1.",
+      "detail": "Auf dem Wohnzimmertisch in Jason’s Haus. Eine weitere Ausgabe befindet sich später in einem Apartmentblock in Ocean Beach.",
+      "risk": "Fundort dauerhaft verloren; Ausgabe später ersetzbar.",
+      "status": "location"
+    },
+    {
+      "id": "c1-mag-orca",
+      "chapter": 1,
+      "name": "Orca: A Whole Different Animal (Magazin)",
+      "type": "Fundstück",
+      "lastSafe": "Vor dem Verlust von Jason’s Haus am Ende von Kapitel 1.",
+      "detail": "Im Wohnzimmer am Ostfenster. Eine weitere Ausgabe gibt es später in Chicky’s Tiki Bar in Southwind.",
+      "risk": "Fundort dauerhaft verloren; Ausgabe später ersetzbar.",
+      "status": "location"
+    },
+    {
+      "id": "c1-mag-offhook",
+      "chapter": 1,
+      "name": "Off the Hook (Magazin)",
+      "type": "Fundstück",
+      "lastSafe": "Vor dem Verlust von Jason’s Haus am Ende von Kapitel 1.",
+      "detail": "Im Geräteschuppen unter Jason’s Haus. Eine weitere Ausgabe liegt später im 247-Laden in Key Lento.",
+      "risk": "Fundort dauerhaft verloren; Ausgabe später ersetzbar.",
+      "status": "location"
+    },
+    {
+      "id": "c1-mag-bodycopy",
+      "chapter": 1,
+      "name": "Body Copy (Magazin)",
+      "type": "Fundstück",
+      "lastSafe": "Vor dem Verlust von Jason’s Haus am Ende von Kapitel 1.",
+      "detail": "Auf der hinteren Terrasse bei den Gewichten. Eine weitere Ausgabe liegt später im 247-Laden in Hamlet.",
+      "risk": "Fundort dauerhaft verloren; Ausgabe später ersetzbar.",
+      "status": "location"
+    },
+    {
+      "id": "c1-shirley-rum",
+      "chapter": 1,
+      "name": "Get Shirley’s Rum",
+      "type": "Nebenauftrag",
+      "lastSafe": "Vor Beginn von Tourist Trap.",
+      "detail": "Shirleys optionalen Rum-Auftrag abschließen. Er existiert nur in Kapitel 1.",
+      "risk": "Auftrag dauerhaft verpasst.",
+      "status": "missable"
+    },
+    {
+      "id": "c1-scooter",
+      "chapter": 1,
+      "name": "Steal the Scooter",
+      "type": "Nebenauftrag",
+      "lastSafe": "Vor Beginn von Tourist Trap.",
+      "detail": "Shirleys zweiten Auftrag erledigen, sobald sie sich nach dem Rum-Auftrag wieder meldet. Er wird nicht zwingend sofort freigeschaltet.",
+      "risk": "Auftrag dauerhaft verpasst.",
+      "status": "missable"
+    },
+    {
+      "id": "c1-sunglasses-lucia",
+      "chapter": 1,
+      "name": "Lucias Sonnenbrille (Day Release)",
+      "type": "Gegenstand",
+      "lastSafe": "Während Day Release, bevor Mattia gefunden wird.",
+      "detail": "Auf dem mittleren Yachtdeck die beiden Gäste am Geländer oben an der Treppe ansprechen.",
+      "risk": "Einmalige Gelegenheit; Gegenstand verpasst.",
+      "status": "missable"
+    },
+    {
+      "id": "c1-clockout",
+      "chapter": 1,
+      "name": "Clock Out",
+      "type": "Zeitkritischer Nebenauftrag",
+      "lastSafe": "Am Tag nach Day Release vor 16:00 Uhr; Lucias Anruf annehmen.",
+      "detail": "Als Jason Lucia nach ihrem Anruf mit dem Auto zum Key Lento Community Center bringen. Der Anruf erscheint nicht in jedem Durchlauf.",
+      "risk": "Zeitfenster verpasst; Auftrag kann scheitern.",
+      "status": "timed"
+    },
+    {
+      "id": "c1-ringbell",
+      "chapter": 1,
+      "name": "Ring the Bell!",
+      "type": "Zeitkritischer Nebenauftrag",
+      "lastSafe": "Auf der Fahrt zum Yachthafen in Swamped, bevor Brian getroffen wird.",
+      "detail": "Cal schreibt unterwegs. Zum Rusty Anchor fahren, mit ihm trinken, „Give Ride Home“ wählen und ihm die Treppe hinaufhelfen. Dadurch werden T-Shirt und Cap freigeschaltet.",
+      "risk": "Auftrag und freischaltbare Kleidung gehen verloren.",
+      "status": "timed"
+    },
+    {
+      "id": "c1-donnie-drop",
+      "chapter": 1,
+      "name": "Donnie’s Drogenverkaufsstelle",
+      "type": "Verkaufsgelegenheit",
+      "lastSafe": "Vor Abschluss von Swamped.",
+      "detail": "Drogen am Abgabepunkt hinter Donnies Trailer in Key Lento verkaufen. Donnie zahlt mehr als Brians Lockup und kauft nach Swamped nicht mehr an.",
+      "risk": "Diese Verkaufsstelle schließt; andere Verkaufsstellen bleiben.",
+      "status": "temporary"
+    },
+    {
+      "id": "c1-lostdrugs",
+      "chapter": 1,
+      "name": "Donnie’s Lost Drugs",
+      "type": "Nebenauftrag",
+      "lastSafe": "Vor Beginn von Tourist Trap.",
+      "detail": "Nach Swamped mit dem Boot zum rosa Suchgebiet vor Corsair Key fahren, Donnies gesunkenes Boot betauchen und die Tasche zu Brians Lockup bringen (1.200 $).",
+      "risk": "Auftrag dauerhaft verpasst.",
+      "status": "missable"
+    },
+    {
+      "id": "c1-revolver",
+      "chapter": 1,
+      "name": "Donnie’s H&L .38",
+      "type": "Einzigartige Waffe",
+      "lastSafe": "Während Don Gone, bevor Donnies Auto beseitigt wird.",
+      "detail": "Den Kofferraum von Donnies Auto öffnen und den einzigartigen Revolver mitnehmen.",
+      "risk": "Einzigartige Waffenvariante dauerhaft verpasst.",
+      "status": "missable"
+    },
+    {
+      "id": "c1-aviators",
+      "chapter": 1,
+      "name": "Donnie’s Aviator-Sonnenbrille",
+      "type": "Kleidungsstück",
+      "lastSafe": "Während Don Gone, bevor der Trailer verlassen wird.",
+      "detail": "Auf dem Regal neben der Schlafzimmertür aufnehmen, anziehen und bei nächster Gelegenheit in einem gespeicherten Outfit sichern.",
+      "risk": "Einmalige Gelegenheit; Gegenstand verpasst.",
+      "status": "missable"
+    },
+    {
+      "id": "c1-cash",
+      "chapter": 1,
+      "name": "Bargeld und BuckMe-Guthaben sichern",
+      "type": "Geld",
+      "lastSafe": "Vor Recalibration / Kapitelabschluss.",
+      "detail": "Bis zu 5.000 $ in Family Savings einzahlen. Bargeld, BuckMe-Checking und das Geld unter den Fußbodenbrettern gehen verloren. Übriges Geld kann in Waffen investiert werden, die behalten werden.",
+      "risk": "Nicht gesichertes Geld geht verloren.",
+      "status": "missable"
+    },
+    {
+      "id": "c1-andy-jacket",
+      "chapter": 1,
+      "name": "Andys Jacke (Home Sweet Home)",
+      "type": "Kleidungsstück",
+      "lastSafe": "Während Home Sweet Home, das direkt nach Tourist Trap beginnt.",
+      "detail": "Während der Flucht Andy anrufen und ihr Auto erreichen, ohne entdeckt zu werden. Die Jacke ist eine einmalige Belohnung.",
+      "risk": "Einmalige Missionsgelegenheit.",
+      "status": "missable"
+    },
+    {
+      "id": "c2-mag-help",
+      "chapter": 2,
+      "name": "Help Me Help You Help Me (Magazin)",
+      "type": "Fundstück",
+      "lastSafe": "Vor Beginn von Checking Out / Verlust des Starlet Motels.",
+      "detail": "Auf dem Tisch im Empfangsbereich des Starlet Motel. Eine weitere Ausgabe liegt später in einem Haus neben Andys Haus in Belville.",
+      "risk": "Fundort dauerhaft verloren; Ausgabe später ersetzbar.",
+      "status": "location"
+    },
+    {
+      "id": "c2-mag-wizard",
+      "chapter": 2,
+      "name": "The Wizard Wang (Buch)",
+      "type": "Fundstück",
+      "lastSafe": "Vor Beginn von Checking Out / Verlust des Starlet Motels.",
+      "detail": "Auf einem Tisch in der Cafeteria des Starlet Motel. Eine weitere Ausgabe liegt später im hinteren Bereich des Dr-Froogal-Ladens in Stockyard.",
+      "risk": "Fundort dauerhaft verloren; Ausgabe später ersetzbar.",
+      "status": "location"
+    },
+    {
+      "id": "c2-vicki-card",
+      "chapter": 2,
+      "name": "Vicki-Sammelkarte",
+      "type": "Sammelkarte",
+      "lastSafe": "Vor Beginn von Checking Out.",
+      "detail": "Im Badezimmer des Motelbüros auf dem Boden neben der Toilette.",
+      "risk": "Fundort dauerhaft verloren; Sammelkarte hat laut Guide keinen bestätigten Ersatzhinweis.",
+      "status": "location"
+    },
+    {
+      "id": "c2-victor-card",
+      "chapter": 2,
+      "name": "Victor-Maravilla-Sammelkarte",
+      "type": "Sammelkarte",
+      "lastSafe": "Vor Beginn von Checking Out.",
+      "detail": "Auf dem Kühlschrank in der Motel-Küche. Dieselbe Karte (Corkers 2) gibt es später auf einer Bank bei den Toiletten in Ambrosia.",
+      "risk": "Motel-Fundort verloren; Karte später ersetzbar.",
+      "status": "location"
+    },
+    {
+      "id": "c2-bryson-card",
+      "chapter": 2,
+      "name": "Bryson-Powers-Sammelkarte",
+      "type": "Sammelkarte",
+      "lastSafe": "Vor Beginn von Checking Out.",
+      "detail": "Auf einer Waschmaschine in der Motel-Wäscherei. Dieselbe Karte (Narcos 1) gibt es später in einer Rettungsschwimmerhütte am Strand von Vice Beach.",
+      "risk": "Motel-Fundort verloren; Karte später ersetzbar.",
+      "status": "location"
+    },
+    {
+      "id": "c2-vicki-dance",
+      "chapter": 2,
+      "name": "Vickis Tanz im Delights Cabaret",
+      "type": "Einmaliges Ereignis",
+      "lastSafe": "Direkt nach Girls’ Trip und vor der nächsten Storymission.",
+      "detail": "Zum Delights Cabaret in Port Gellhorn gehen und auf Vickis Auftritt warten. Das Abholen ihres Lohns während der Mission zählt nicht als Auftritt.",
+      "risk": "Auftritt dauerhaft verpasst.",
+      "status": "timed"
+    },
+    {
+      "id": "c2-alvan-glasses",
+      "chapter": 2,
+      "name": "Alvans Brille",
+      "type": "Einzigartiges Accessoire",
+      "lastSafe": "Während Missing Person, nach dem Treffen im Trophäenraum.",
+      "detail": "Als Jason mit Lucia beim Treffen sein. Danach die Leiche als Jason durchsuchen; Lucia kann die Brille nicht aufnehmen.",
+      "risk": "Einmaliger Gegenstand aus einer Mission.",
+      "status": "missable"
+    },
+    {
+      "id": "c2-necklace",
+      "chapter": 2,
+      "name": "Lucias Halskette von Linda zurückholen",
+      "type": "Gegenstand",
+      "lastSafe": "Vor dem Kapitelabschluss / bevor das Starlet Motel geschlossen wird.",
+      "detail": "Nur relevant, wenn Jason die Halskette in Kapitel 1 gekauft hat und Lucia sie Linda als Pfand überlassen musste. Am Motel-Empfang die offene Summe bezahlen.",
+      "risk": "Halskette bleibt zurück, wenn das Motel geschlossen wird.",
+      "status": "missable"
+    },
+    {
+      "id": "c3-mag-passion",
+      "chapter": 3,
+      "name": "Passion B.C. (Magazin)",
+      "type": "Fundstück",
+      "lastSafe": "Vor Abschluss von Kapitel 3 / Verlust des Bayside Apartments.",
+      "detail": "Neben der Badewanne im Bayside Apartment. Eine weitere Ausgabe liegt später in einem Motelzimmer östlich des Fast-Cash-Pfandhauses in Little Cuba.",
+      "risk": "Fundort dauerhaft verloren; Ausgabe später ersetzbar.",
+      "status": "location"
+    },
+    {
+      "id": "c3-mag-pricks",
+      "chapter": 3,
+      "name": "Two Pricks in the Bush (Magazin)",
+      "type": "Fundstück",
+      "lastSafe": "Vor Abschluss von Kapitel 3 / Verlust des Bayside Apartments.",
+      "detail": "Auf dem Tisch vor dem Fernseher im Bayside Apartment. Eine weitere Ausgabe liegt später in einem Haus an der nordwestlichen Straße in Capri.",
+      "risk": "Fundort dauerhaft verloren; Ausgabe später ersetzbar.",
+      "status": "location"
+    },
+    {
+      "id": "c3-growler",
+      "chapter": 3,
+      "name": "Vanessas pinker Pfister Growler und kostenlose Garage",
+      "type": "Fahrzeug / Garage",
+      "lastSafe": "Vor Ende von Kapitel 3.",
+      "detail": "Im Bayside Apartment den Laptop öffnen. Passwort: Muffins, Queen, 15. Die Nachricht liefert den Garagencode 92665 für die Garage neben Auntie’s Place in La Perle.",
+      "risk": "Fahrzeug und kostenlose Garage können verpasst werden.",
+      "status": "missable"
+    },
+    {
+      "id": "c3-yago",
+      "chapter": 3,
+      "name": "Race Against Yago",
+      "type": "Zeitkritischer Nebenauftrag",
+      "lastSafe": "Sofort erledigen, sobald das Sanduhr-Symbol erscheint.",
+      "detail": "Yagos zeitlich begrenztes Rennen nicht aufschieben. Die Gelegenheit kann nach Ablauf verschwinden.",
+      "risk": "Zeitlich begrenzter Auftrag; mögliche Folgen für die Nebenauftragsreihe.",
+      "status": "timed"
+    },
+    {
+      "id": "c3-halifax",
+      "chapter": 3,
+      "name": "Dubious Provenance – Halifax zustimmen",
+      "type": "Storyentscheidung",
+      "lastSafe": "In Teil 1 der Reihe; optionalen Anruf vor Ende von Kapitel 3 erledigen.",
+      "detail": "Halifax nicht ablehnen. Bei Ablehnung bleibt ein optionaler Anruf offen, der vor Kapitelende erfolgen muss, um die späteren Teile 2 und 3 samt Belohnungen freizuschalten.",
+      "risk": "Spätere Missionsabschnitte und Belohnungen können verloren gehen.",
+      "status": "missable"
+    },
+    {
+      "id": "c3-1010",
+      "chapter": 3,
+      "name": "1010 Snapmatic-Beitrag und fünf Murals",
+      "type": "Sammlungsstart / Aktivität",
+      "lastSafe": "Vor dem Aufbau zum Sinfrontera National Bank-Überfall.",
+      "detail": "Den frühen 1010-Beitrag über die Grotti-Kollaboration auf dem Handy öffnen und lesen, um 1010 Murals zu starten. Danach alle fünf Murals fotografieren.",
+      "risk": "Startbeitrag verschwindet; Aktivität kann nicht mehr gestartet werden.",
+      "status": "missable"
+    },
+    {
+      "id": "c3-monty",
+      "chapter": 3,
+      "name": "Montys goldene Pistole",
+      "type": "Einzigartige Waffe",
+      "lastSafe": "Während The Missing Link, bevor du mit Andrea den Fotoraum verlässt.",
+      "detail": "Die goldene Pistole liegt auf dem Boden des Fotoraums. Vor dem Verlassen aufnehmen.",
+      "risk": "Einzigartige Waffe dauerhaft verpasst.",
+      "status": "missable"
+    },
+    {
+      "id": "c3-kalinga",
+      "chapter": 3,
+      "name": "Gils Kalinga .50 und 1.500 $",
+      "type": "Waffe / Geld",
+      "lastSafe": "Während Safe Word, bevor du die Übung beendest.",
+      "detail": "Alle drei Stufen des Übungstresors abschließen und die Waffe sowie 1.500 $ aus dem Safe mitnehmen.",
+      "risk": "Waffe und Geld gehen bei Verlassen verloren.",
+      "status": "missable"
+    },
+    {
+      "id": "c3-bricks",
+      "chapter": 3,
+      "name": "Boobies Geldpaket – Bricked Up",
+      "type": "Geld / Missionsbonus",
+      "lastSafe": "Während Bricked Up, vor dem Verlassen des ersten Raums.",
+      "detail": "Die rote Tasche am Ende des Tisches im ersten Raum aufnehmen. Enthält 3.500 $ und den Professional-Bonus.",
+      "risk": "Geld und Bonus dauerhaft verpasst.",
+      "status": "missable"
+    },
+    {
+      "id": "c4-freecall",
+      "chapter": 4,
+      "name": "This Is a Free Call From… (Shayna abholen)",
+      "type": "Zeitkritischer Nebenauftrag",
+      "lastSafe": "Sofort annehmen, wenn Lucia den zeitlich begrenzten Anruf erhält.",
+      "detail": "Nur mit Lucia verfügbar. Den Anruf nicht ignorieren und die Abholung direkt erledigen.",
+      "risk": "Zeitlich begrenzter Auftrag dauerhaft verpasst.",
+      "status": "timed"
+    },
+    {
+      "id": "c4-abe",
+      "chapter": 4,
+      "name": "75.000 $ für Abes Gebühr bereithalten",
+      "type": "Geld / Storyfortschritt",
+      "lastSafe": "Nach Party Hard, sobald die Kanzlei die Zahlung anfordert.",
+      "detail": "75.000 $ bereithalten und über die BuckMe-App bezahlen. Laut Guide blockiert die Zahlung den weiteren Storyfortschritt, bis sie erledigt ist.",
+      "risk": "Keine optionale Belohnung; erforderliche Storyzahlung.",
+      "status": "temporary"
+    },
+    {
+      "id": "c4-baddriver",
+      "chapter": 4,
+      "name": "Bad Driver! (Felipe)",
+      "type": "Nebenauftrag",
+      "lastSafe": "Vor Beginn von Power Play.",
+      "detail": "Nach Party Hard Andreas Anruf annehmen und Felipe in einer Bar in Millport aufsuchen. Töten bringt 20.000 $; verschonen führt später zu Collect Felipe’s Gift.",
+      "risk": "Auftrag und alternative Belohnung dauerhaft verpasst.",
+      "status": "missable"
+    },
+    {
+      "id": "c4-lmg",
+      "chapter": 4,
+      "name": "Franciscos LMG-6",
+      "type": "Einzigartige Waffenvariante",
+      "lastSafe": "Während VCIA Takedown, vor dem Einsteigen in den Van.",
+      "detail": "Während des letzten Feuergefechts als Jason die auf dem Boden liegende LMG-6 aufnehmen.",
+      "risk": "Einzigartige Waffenvariante dauerhaft verpasst.",
+      "status": "missable"
+    }
+  ]
+}
