@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='leonida-offline-v2';
+const VERSION='leonida-offline-v3';
 const SHELL=VERSION+'-shell',TILES=VERSION+'-tiles',DATA=VERSION+'-data',VENDOR=VERSION+'-vendor';
 const ROOT=new URL(self.registration.scope);
 const SOURCE='https://fbritoferreira.github.io/gta6';
@@ -17,7 +17,7 @@ const data={
 };
 let stopRequested=false;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- const c=await caches.open(SHELL);await c.addAll(['./','./index.html','./manifest.webmanifest','./icon.svg']);
+ const c=await caches.open(SHELL);await c.addAll(['./','./index.html','./manifest.webmanifest','./icon-180-opt.png','./icon-192-opt.png','./icon-512-opt.png']);
  await Promise.all(Object.entries(vendor).map(([p,url])=>assetRequest(new Request(new URL('.'+p,self.registration.scope)),url,VENDOR).catch(()=>null)));
  await Promise.all(Object.entries(data).map(([p,url])=>assetRequest(new Request(new URL('.'+p,self.registration.scope)),url,DATA).catch(()=>null)));
  await self.skipWaiting();
