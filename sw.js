@@ -18,6 +18,8 @@ const data={
 let stopRequested=false;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(SHELL);await c.addAll(['./','./index.html','./manifest.webmanifest']);
+ await Promise.all(Object.entries(vendor).map(([p,url])=>assetRequest(new Request(new URL('.'+p,self.registration.scope)),url,VENDOR).catch(()=>null)));
+ await Promise.all(Object.entries(data).map(([p,url])=>assetRequest(new Request(new URL('.'+p,self.registration.scope)),url,DATA).catch(()=>null)));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();})()));
