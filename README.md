@@ -6,6 +6,9 @@ Eine mobile, deutschsprachige Community-Karte für Fundorte und Standortdaten au
 Die Anwendung ist eine statische Website. Öffne [index.html](./index.html) über GitHub Pages oder lokal in einem Browser. Für den ersten Aufruf ist eine Internetverbindung erforderlich. Die App kann anschließend als PWA installiert und mit dem Schalter **Offline speichern** vollständig vorbereitet werden. Das Offline-Paket enthält 17.986 originale Tag-/Nacht-Kartenkacheln der nativen Zoomstufen 0–5 (rund 141,3 MiB) sowie App-Bibliotheken und Standortdaten.
 
 ## Funktionen
+- Eigener Achievement-Bereich mit 55 strukturierten Trophäen-/Achievement-Datensätzen
+- Such- und Statusfilter, Schritt-für-Schritt-Hinweise und lokal gespeicherter Erledigt-Fortschritt
+- Achievement-Daten werden vom Service Worker für die Offline-Nutzung zwischengespeichert
 - Mobile-first Kartenoberfläche mit Suche und Kategorienfiltern
 - Filter für sammelbare, unbestätigte und bereits gefundene Einträge
 - Persönlicher Fundfortschritt im Browser (localStorage)
