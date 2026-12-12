@@ -13,22 +13,14 @@
   "source": "https://www.powerpyx.com/gta-6-100-completion-checklist-guide",
   "items": [
     {
-      "id": "story",
-      "name": "Nach dem Prolog – Story abschließen",
-      "guide": "Hauptstory vollständig bis zum Abspann beenden.",
-      "target": 1,
-      "unit": "Abschluss",
-      "timing": "Kapitel 1–4 · Hauptstory",
-      "order": 1
-    },
-    {
       "id": "optional",
       "name": "Ab Spielbeginn – optionale Aufgaben sammeln",
       "guide": "100 optionale Aufgaben erledigen. Nebenmissionen, Strangers & Freaks, Aufträge und optionale Aktivitäten zählen. Früh anfangen; der Überschuss an verfügbaren Aufgaben ist groß.",
       "target": 100,
       "unit": "Aufgaben",
       "timing": "Ab Spielbeginn fortlaufend",
-      "order": 2
+      "order": 1,
+      "phase": "Ab Spielbeginn – fortlaufend erledigen"
     },
     {
       "id": "vehicles",
@@ -37,7 +29,8 @@
       "target": 200,
       "unit": "Fahrzeuge",
       "timing": "Ab Spielbeginn fortlaufend",
-      "order": 3
+      "order": 2,
+      "phase": "Ab Spielbeginn – fortlaufend erledigen"
     },
     {
       "id": "animals",
@@ -46,7 +39,8 @@
       "target": 100,
       "unit": "Tiere",
       "timing": "Ab Spielbeginn fortlaufend",
-      "order": 4
+      "order": 3,
+      "phase": "Ab Spielbeginn – fortlaufend erledigen"
     },
     {
       "id": "weapons",
@@ -55,7 +49,8 @@
       "target": 50,
       "unit": "Waffen",
       "timing": "Ab Spielbeginn fortlaufend",
-      "order": 5
+      "order": 4,
+      "phase": "Ab Spielbeginn – fortlaufend erledigen"
     },
     {
       "id": "waink",
@@ -64,106 +59,8 @@
       "target": 100,
       "unit": "Orte",
       "timing": "Sobald die WAiNK-App verfügbar ist",
-      "order": 6
-    },
-    {
-      "id": "kenton",
-      "name": "Kapitel 1–3 – Kentons Tauch-Sets",
-      "guide": "5 von 7 Schatz-/Tauch-Sets für Kenton abschließen. Die Reihe in Kapitel 1 beginnen; Kenton kehrt später zurück.",
-      "target": 5,
-      "unit": "Sets",
-      "timing": "Start in Kapitel 1",
-      "order": 7
-    },
-    {
-      "id": "underwater",
-      "name": "Kapitel 1–3 – Unterwasser-Entdeckungen",
-      "guide": "Alle 33 Unterwasser-Entdeckungen finden. Dieser Zähler verlangt ausnahmslos alle Fundorte; mit Kentons Tauch-Aufträgen kombinieren.",
-      "target": 33,
-      "unit": "Funde",
-      "timing": "Früh mit Kenton beginnen",
-      "order": 8
-    },
-    {
-      "id": "meditation",
-      "name": "Kapitel 1–4 – Meditationsplätze",
-      "guide": "15 von 18 Meditationen abschließen. Jason und Lucia am selben Ort meditieren lassen, wenn möglich; beide zählen separat.",
-      "target": 15,
-      "unit": "Meditationen",
-      "timing": "Ab Freischaltung fortlaufend",
-      "order": 9
-    },
-    {
-      "id": "cards",
-      "name": "Kapitel 1–4 – Sammelkarten-Sets",
-      "guide": "15 von 18 vollständigen Sammelkarten-Sets finden. Für den Zähler muss jeweils ein Set vollständig sein.",
-      "target": 15,
-      "unit": "Sets",
-      "timing": "Nebenbei sammeln",
-      "order": 10
-    },
-    {
-      "id": "magazines",
-      "name": "Kapitel 1–4 – Magazine, Bücher und Comics",
-      "guide": "30 von 34 einzigartigen Magazinen, Büchern, Comics und Book Swaps finden. Doppelte Ausgaben zählen nicht mehrfach.",
-      "target": 30,
-      "unit": "Fundstücke",
-      "timing": "Nebenbei sammeln",
-      "order": 11
-    },
-    {
-      "id": "flamingos",
-      "name": "Kapitel 1–4 – Cocaine Flamingos",
-      "guide": "100 von 125 Flamingos zerstören. Auf die schwarz-weiße Schnabelzeichnung achten; dekorative Flamingos zählen nicht.",
-      "target": 100,
-      "unit": "Flamingos",
-      "timing": "Nebenbei sammeln",
-      "order": 12
-    },
-    {
-      "id": "playlists",
-      "name": "Kapitel 1–4 – Einzigartige Playlists",
-      "guide": "Beide einzigartigen Playlists freischalten. Dafür die entsprechenden Poster scannen.",
-      "target": 2,
-      "unit": "Playlists",
-      "timing": "Sobald Poster auffindbar sind",
-      "order": 13
-    },
-    {
-      "id": "styles",
-      "name": "Kapitel 1–4 – Entdeckte Styles",
-      "guide": "70 von 79 Styles entdecken: Magazin-Tattoos/-Styles und Luxusuhren. WAiNK-Magazine scannen und Uhren einsammeln.",
-      "target": 70,
-      "unit": "Styles",
-      "timing": "Nebenbei sammeln",
-      "order": 14
-    },
-    {
-      "id": "gangs",
-      "name": "Ab Kapitel 1 – Gang Operations",
-      "guide": "Alle 39 Gang Operations vollständig räumen und sämtliche wichtigen Wertgegenstände an jedem Ort mitnehmen.",
-      "target": 39,
-      "unit": "Operationen",
-      "timing": "Ab Freischaltung",
-      "order": 15
-    },
-    {
-      "id": "vehicles-fenced",
-      "name": "Ab Kapitel 2 – Fahrzeuge verkaufen",
-      "guide": "Fahrzeuge im Gesamtwert von 200.000 $ an Moses, Randy oder geeignete Abgabestellen verkaufen. Randys Wunschliste lohnt sich besonders.",
-      "target": 200000,
-      "unit": "$",
-      "timing": "Ab Moses-Auftrag in Kapitel 2",
-      "order": 16
-    },
-    {
-      "id": "smash",
-      "name": "Ab Kapitel 2–3 – Smash ’N’ Grabs",
-      "guide": "34 von 35 Pfand- und Juweliergeschäften ausrauben. Auch den Safe im Hinterzimmer plündern, damit der Ort als abgeschlossen zählt.",
-      "target": 34,
-      "unit": "Geschäfte",
-      "timing": "Pfandhäuser ab Kapitel 2; Juweliere ab Kapitel 3",
-      "order": 17
+      "order": 5,
+      "phase": "Ab Spielbeginn – fortlaufend erledigen"
     },
     {
       "id": "stickups",
@@ -172,7 +69,118 @@
       "target": 50,
       "unit": "Geschäfte",
       "timing": "Ab Spielbeginn möglich",
-      "order": 18
+      "order": 6,
+      "phase": "Ab Spielbeginn – fortlaufend erledigen"
+    },
+    {
+      "id": "kenton",
+      "name": "Kapitel 1–3 – Kentons Tauch-Sets",
+      "guide": "5 von 7 Schatz-/Tauch-Sets für Kenton abschließen. Die Reihe in Kapitel 1 beginnen; Kenton kehrt später zurück.",
+      "target": 5,
+      "unit": "Sets",
+      "timing": "Start in Kapitel 1",
+      "order": 7,
+      "phase": "Kapitel 1–2 – früh starten"
+    },
+    {
+      "id": "underwater",
+      "name": "Kapitel 1–3 – Unterwasser-Entdeckungen",
+      "guide": "Alle 33 Unterwasser-Entdeckungen finden. Dieser Zähler verlangt ausnahmslos alle Fundorte; mit Kentons Tauch-Aufträgen kombinieren.",
+      "target": 33,
+      "unit": "Funde",
+      "timing": "Früh mit Kenton beginnen",
+      "order": 8,
+      "phase": "Kapitel 1–2 – früh starten"
+    },
+    {
+      "id": "meditation",
+      "name": "Kapitel 1–4 – Meditationsplätze",
+      "guide": "15 von 18 Meditationen abschließen. Jason und Lucia am selben Ort meditieren lassen, wenn möglich; beide zählen separat.",
+      "target": 15,
+      "unit": "Meditationen",
+      "timing": "Ab Freischaltung fortlaufend",
+      "order": 9,
+      "phase": "Kapitel 1–2 – früh starten"
+    },
+    {
+      "id": "cards",
+      "name": "Kapitel 1–4 – Sammelkarten-Sets",
+      "guide": "15 von 18 vollständigen Sammelkarten-Sets finden. Für den Zähler muss jeweils ein Set vollständig sein.",
+      "target": 15,
+      "unit": "Sets",
+      "timing": "Nebenbei sammeln",
+      "order": 10,
+      "phase": "Kapitel 1–2 – früh starten"
+    },
+    {
+      "id": "magazines",
+      "name": "Kapitel 1–4 – Magazine, Bücher und Comics",
+      "guide": "30 von 34 einzigartigen Magazinen, Büchern, Comics und Book Swaps finden. Doppelte Ausgaben zählen nicht mehrfach.",
+      "target": 30,
+      "unit": "Fundstücke",
+      "timing": "Nebenbei sammeln",
+      "order": 11,
+      "phase": "Kapitel 1–2 – früh starten"
+    },
+    {
+      "id": "flamingos",
+      "name": "Kapitel 1–4 – Cocaine Flamingos",
+      "guide": "100 von 125 Flamingos zerstören. Auf die schwarz-weiße Schnabelzeichnung achten; dekorative Flamingos zählen nicht.",
+      "target": 100,
+      "unit": "Flamingos",
+      "timing": "Nebenbei sammeln",
+      "order": 12,
+      "phase": "Kapitel 1–2 – früh starten"
+    },
+    {
+      "id": "playlists",
+      "name": "Kapitel 1–4 – Einzigartige Playlists",
+      "guide": "Beide einzigartigen Playlists freischalten. Dafür die entsprechenden Poster scannen.",
+      "target": 2,
+      "unit": "Playlists",
+      "timing": "Sobald Poster auffindbar sind",
+      "order": 13,
+      "phase": "Kapitel 1–2 – früh starten"
+    },
+    {
+      "id": "styles",
+      "name": "Kapitel 1–4 – Entdeckte Styles",
+      "guide": "70 von 79 Styles entdecken: Magazin-Tattoos/-Styles und Luxusuhren. WAiNK-Magazine scannen und Uhren einsammeln.",
+      "target": 70,
+      "unit": "Styles",
+      "timing": "Nebenbei sammeln",
+      "order": 14,
+      "phase": "Kapitel 1–2 – früh starten"
+    },
+    {
+      "id": "vehicles-fenced",
+      "name": "Ab Kapitel 2 – Fahrzeuge verkaufen",
+      "guide": "Fahrzeuge im Gesamtwert von 200.000 $ an Moses, Randy oder geeignete Abgabestellen verkaufen. Randys Wunschliste lohnt sich besonders.",
+      "target": 200000,
+      "unit": "$",
+      "timing": "Ab Moses-Auftrag in Kapitel 2",
+      "order": 15,
+      "phase": "Kapitel 2–3 – Raubzüge und Hehler"
+    },
+    {
+      "id": "smash",
+      "name": "Ab Kapitel 2–3 – Smash ’N’ Grabs",
+      "guide": "34 von 35 Pfand- und Juweliergeschäften ausrauben. Auch den Safe im Hinterzimmer plündern, damit der Ort als abgeschlossen zählt.",
+      "target": 34,
+      "unit": "Geschäfte",
+      "timing": "Pfandhäuser ab Kapitel 2; Juweliere ab Kapitel 3",
+      "order": 16,
+      "phase": "Kapitel 2–3 – Raubzüge und Hehler"
+    },
+    {
+      "id": "gangs",
+      "name": "Ab Kapitel 1 – Gang Operations",
+      "guide": "Alle 39 Gang Operations vollständig räumen und sämtliche wichtigen Wertgegenstände an jedem Ort mitnehmen.",
+      "target": 39,
+      "unit": "Operationen",
+      "timing": "Ab Freischaltung",
+      "order": 17,
+      "phase": "Kapitel 2–3 – Raubzüge und Hehler"
     },
     {
       "id": "narcotics",
@@ -181,133 +189,8 @@
       "target": 100000,
       "unit": "$",
       "timing": "Fortlaufend ab erster Beute",
-      "order": 19
-    },
-    {
-      "id": "banks",
-      "name": "Ab Kapitel 3 – Bank Jobs",
-      "guide": "Alle 22 Banküberfälle vollständig abschließen. Bei kleinen Banken Kasse und Safe plündern; bei großen Banken zusätzlich den Tresor.",
-      "target": 22,
-      "unit": "Bankjobs",
-      "timing": "Freischaltung nach Credit Check",
-      "order": 20
-    },
-    {
-      "id": "payday",
-      "name": "Ab Kapitel 3 – Payday Loan Jobs",
-      "guide": "Alle 7 Payday-Loan-Aufträge vollständig abschließen: Bargeld am Tresen und Safe im Hinterzimmer mitnehmen.",
-      "target": 7,
-      "unit": "Aufträge",
-      "timing": "Freischaltung nach Credit Check",
-      "order": 21
-    },
-    {
-      "id": "jewelry",
-      "name": "Ab Kapitel 3 – Schmuck beim Hehler verkaufen",
-      "guide": "Schmuck im Gesamtwert von 100.000 $ verkaufen. Schmuck aus Juwelierüberfällen beim Hehler abgeben.",
-      "target": 100000,
-      "unit": "$",
-      "timing": "Nach Yasmanis Juwelier-Aufträgen",
-      "order": 22
-    },
-    {
-      "id": "marked",
-      "name": "Ab Kapitel 3 – Markierte Geldscheine verkaufen",
-      "guide": "Markierte Geldscheine im Gesamtwert von 250.000 $ verkaufen. Dafür den Dye Pack Jammer nutzen und Bank-/Payday-Beute abgeben.",
-      "target": 250000,
-      "unit": "$",
-      "timing": "Nach Credit Check / Jammer",
-      "order": 23
-    },
-    {
-      "id": "races",
-      "name": "Nach Freischaltung – Einzigartige Rennen",
-      "guide": "30 von 40 unterschiedlichen Rennen gewinnen. Wiederholungen desselben Rennens zählen nicht als neues Rennen.",
-      "target": 30,
-      "unit": "Rennen",
-      "timing": "Ab Freischaltung",
-      "order": 24
-    },
-    {
-      "id": "race-golds",
-      "name": "Nach Freischaltung – Renn-Herausforderungen",
-      "guide": "10 von 13 Goldmedaillen in Race Challenges erreichen. Die einfachsten Herausforderungen auswählen.",
-      "target": 10,
-      "unit": "Goldmedaillen",
-      "timing": "Ab Freischaltung",
-      "order": 25
-    },
-    {
-      "id": "ranges",
-      "name": "Nach Freischaltung – Schießstände",
-      "guide": "Alle 42 Goldmedaillen in den Schießstand-Herausforderungen erreichen. Beide Schießstände nutzen und vorher den Waiver Pass kaufen.",
-      "target": 42,
-      "unit": "Goldmedaillen",
-      "timing": "Ab Freischaltung",
-      "order": 26
-    },
-    {
-      "id": "games",
-      "name": "Bei Gelegenheit – Videospiele spielen",
-      "guide": "Alle 4 Videospiele mindestens einmal starten. Ein vollständiger Spieldurchlauf ist für die 100%-Anforderung nicht nötig.",
-      "target": 4,
-      "unit": "Spiele",
-      "timing": "Ab Spielbeginn / Home-Zugang",
-      "order": 27
-    },
-    {
-      "id": "pool",
-      "name": "Bei Gelegenheit – Pool-Gegner besiegen",
-      "guide": "5 von 7 unterschiedlichen Pool-Gegnern besiegen.",
-      "target": 5,
-      "unit": "Gegner",
-      "timing": "Ab Freischaltung",
-      "order": 28
-    },
-    {
-      "id": "minigolf",
-      "name": "Bei Gelegenheit – Minigolf spielen",
-      "guide": "2 von 3 Minigolf-Anlagen mindestens einmal spielen. Die großen Golfplätze zählen nicht.",
-      "target": 2,
-      "unit": "Anlagen",
-      "timing": "Ab Freischaltung",
-      "order": 29
-    },
-    {
-      "id": "basketball",
-      "name": "Beim Erkunden – Basketballkörbe",
-      "guide": "90 von 100 unterschiedlichen Basketballkörben treffen. Mehrfachwürfe am selben Korb zählen nicht mehrfach.",
-      "target": 90,
-      "unit": "Körbe",
-      "timing": "Beim Erkunden",
-      "order": 30
-    },
-    {
-      "id": "drones",
-      "name": "Nach Freischaltung – Top-Fun-Drohnenrennen",
-      "guide": "Alle 42 Drohnen-Zeitprüfungen abschließen. An jedem der 14 Standorte die drei Prüfungen erledigen; bei der dritten reicht das Beenden.",
-      "target": 42,
-      "unit": "Zeitprüfungen",
-      "timing": "Ab Freischaltung",
-      "order": 31
-    },
-    {
-      "id": "stunts",
-      "name": "Nach Freischaltung – Stunts",
-      "guide": "300 von 397 Stunts absolvieren. Sprünge, Unter-Brücken-Flüge, Knife Flights und Base Jumps beliebig kombinieren.",
-      "target": 300,
-      "unit": "Stunts",
-      "timing": "Freies Erkunden",
-      "order": 32
-    },
-    {
-      "id": "challenges",
-      "name": "Zum Schluss – Herausforderungen",
-      "guide": "70 von 80 Herausforderungen abschließen. Beim Spielen füllen sich viele automatisch; danach die einfachsten fehlenden Aufgaben wählen.",
-      "target": 70,
-      "unit": "Herausforderungen",
-      "timing": "Am besten zum Schluss",
-      "order": 33
+      "order": 18,
+      "phase": "Kapitel 2–3 – Raubzüge und Hehler"
     },
     {
       "id": "bret",
@@ -316,7 +199,138 @@
       "target": 15,
       "unit": "Decks",
       "timing": "Nach Coffee Break als Jason",
-      "order": 34
+      "order": 19,
+      "phase": "Kapitel 2–3 – Raubzüge und Hehler"
+    },
+    {
+      "id": "banks",
+      "name": "Ab Kapitel 3 – Bank Jobs",
+      "guide": "Alle 22 Banküberfälle vollständig abschließen. Bei kleinen Banken Kasse und Safe plündern; bei großen Banken zusätzlich den Tresor.",
+      "target": 22,
+      "unit": "Bankjobs",
+      "timing": "Freischaltung nach Credit Check",
+      "order": 20,
+      "phase": "Kapitel 3 – Bankjobs freischalten"
+    },
+    {
+      "id": "payday",
+      "name": "Ab Kapitel 3 – Payday Loan Jobs",
+      "guide": "Alle 7 Payday-Loan-Aufträge vollständig abschließen: Bargeld am Tresen und Safe im Hinterzimmer mitnehmen.",
+      "target": 7,
+      "unit": "Aufträge",
+      "timing": "Freischaltung nach Credit Check",
+      "order": 21,
+      "phase": "Kapitel 3 – Bankjobs freischalten"
+    },
+    {
+      "id": "jewelry",
+      "name": "Ab Kapitel 3 – Schmuck beim Hehler verkaufen",
+      "guide": "Schmuck im Gesamtwert von 100.000 $ verkaufen. Schmuck aus Juwelierüberfällen beim Hehler abgeben.",
+      "target": 100000,
+      "unit": "$",
+      "timing": "Nach Yasmanis Juwelier-Aufträgen",
+      "order": 22,
+      "phase": "Kapitel 3 – Bankjobs freischalten"
+    },
+    {
+      "id": "marked",
+      "name": "Ab Kapitel 3 – Markierte Geldscheine verkaufen",
+      "guide": "Markierte Geldscheine im Gesamtwert von 250.000 $ verkaufen. Dafür den Dye Pack Jammer nutzen und Bank-/Payday-Beute abgeben.",
+      "target": 250000,
+      "unit": "$",
+      "timing": "Nach Credit Check / Jammer",
+      "order": 23,
+      "phase": "Kapitel 3 – Bankjobs freischalten"
+    },
+    {
+      "id": "races",
+      "name": "Nach Freischaltung – Einzigartige Rennen",
+      "guide": "30 von 40 unterschiedlichen Rennen gewinnen. Wiederholungen desselben Rennens zählen nicht als neues Rennen.",
+      "target": 30,
+      "unit": "Rennen",
+      "timing": "Ab Freischaltung",
+      "order": 24,
+      "phase": "Ab Freischaltung – Aktivitäten bündeln"
+    },
+    {
+      "id": "race-golds",
+      "name": "Nach Freischaltung – Renn-Herausforderungen",
+      "guide": "10 von 13 Goldmedaillen in Race Challenges erreichen. Die einfachsten Herausforderungen auswählen.",
+      "target": 10,
+      "unit": "Goldmedaillen",
+      "timing": "Ab Freischaltung",
+      "order": 25,
+      "phase": "Ab Freischaltung – Aktivitäten bündeln"
+    },
+    {
+      "id": "ranges",
+      "name": "Nach Freischaltung – Schießstände",
+      "guide": "Alle 42 Goldmedaillen in den Schießstand-Herausforderungen erreichen. Beide Schießstände nutzen und vorher den Waiver Pass kaufen.",
+      "target": 42,
+      "unit": "Goldmedaillen",
+      "timing": "Ab Freischaltung",
+      "order": 26,
+      "phase": "Ab Freischaltung – Aktivitäten bündeln"
+    },
+    {
+      "id": "games",
+      "name": "Bei Gelegenheit – Videospiele spielen",
+      "guide": "Alle 4 Videospiele mindestens einmal starten. Ein vollständiger Spieldurchlauf ist für die 100%-Anforderung nicht nötig.",
+      "target": 4,
+      "unit": "Spiele",
+      "timing": "Ab Spielbeginn / Home-Zugang",
+      "order": 27,
+      "phase": "Ab Freischaltung – Aktivitäten bündeln"
+    },
+    {
+      "id": "pool",
+      "name": "Bei Gelegenheit – Pool-Gegner besiegen",
+      "guide": "5 von 7 unterschiedlichen Pool-Gegnern besiegen.",
+      "target": 5,
+      "unit": "Gegner",
+      "timing": "Ab Freischaltung",
+      "order": 28,
+      "phase": "Ab Freischaltung – Aktivitäten bündeln"
+    },
+    {
+      "id": "minigolf",
+      "name": "Bei Gelegenheit – Minigolf spielen",
+      "guide": "2 von 3 Minigolf-Anlagen mindestens einmal spielen. Die großen Golfplätze zählen nicht.",
+      "target": 2,
+      "unit": "Anlagen",
+      "timing": "Ab Freischaltung",
+      "order": 29,
+      "phase": "Ab Freischaltung – Aktivitäten bündeln"
+    },
+    {
+      "id": "basketball",
+      "name": "Beim Erkunden – Basketballkörbe",
+      "guide": "90 von 100 unterschiedlichen Basketballkörben treffen. Mehrfachwürfe am selben Korb zählen nicht mehrfach.",
+      "target": 90,
+      "unit": "Körbe",
+      "timing": "Beim Erkunden",
+      "order": 30,
+      "phase": "Ab Freischaltung – Aktivitäten bündeln"
+    },
+    {
+      "id": "drones",
+      "name": "Nach Freischaltung – Top-Fun-Drohnenrennen",
+      "guide": "Alle 42 Drohnen-Zeitprüfungen abschließen. An jedem der 14 Standorte die drei Prüfungen erledigen; bei der dritten reicht das Beenden.",
+      "target": 42,
+      "unit": "Zeitprüfungen",
+      "timing": "Ab Freischaltung",
+      "order": 31,
+      "phase": "Ab Freischaltung – Aktivitäten bündeln"
+    },
+    {
+      "id": "stunts",
+      "name": "Nach Freischaltung – Stunts",
+      "guide": "300 von 397 Stunts absolvieren. Sprünge, Unter-Brücken-Flüge, Knife Flights und Base Jumps beliebig kombinieren.",
+      "target": 300,
+      "unit": "Stunts",
+      "timing": "Freies Erkunden",
+      "order": 32,
+      "phase": "Ab Freischaltung – Aktivitäten bündeln"
     },
     {
       "id": "vaults",
@@ -325,7 +339,28 @@
       "target": 8,
       "unit": "Tresore",
       "timing": "Spätes Kapitel 4 / Endgame",
-      "order": 35
+      "order": 33,
+      "phase": "Endgame und freies Spiel"
+    },
+    {
+      "id": "challenges",
+      "name": "Zum Schluss – Herausforderungen",
+      "guide": "70 von 80 Herausforderungen abschließen. Beim Spielen füllen sich viele automatisch; danach die einfachsten fehlenden Aufgaben wählen.",
+      "target": 70,
+      "unit": "Herausforderungen",
+      "timing": "Am besten zum Schluss",
+      "order": 34,
+      "phase": "Endgame und freies Spiel"
+    },
+    {
+      "id": "story",
+      "name": "Nach dem Prolog – Story abschließen",
+      "guide": "Hauptstory vollständig bis zum Abspann beenden.",
+      "target": 1,
+      "unit": "Abschluss",
+      "timing": "Kapitel 1–4 · Hauptstory",
+      "order": 35,
+      "phase": "Endgame und freies Spiel"
     }
   ]
 }
