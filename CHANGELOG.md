@@ -57,3 +57,12 @@
 - Achievement-Daten werden über den Service Worker offline zwischengespeichert.
 - Anforderungen und Gamerscore anhand veröffentlichter Trophäenlisten abgeglichen; unklare geheime Auslösebedingungen sind ausdrücklich als teilweise/offen markiert.
 - Hinweis: Der Fortschritt wird lokal je Browser/Endgerät gespeichert und ist nicht automatisch zwischen Geräten synchronisiert.
+
+
+## 2026-12-12 – Achievement-Kartenverknüpfung
+
+- 19 Achievements mit passenden Kategorien der Open-GTA-6-Map-Daten verknüpft.
+- Schaltfläche „Auf Karte anzeigen“ filtert die Karte auf die zugehörigen Standorttypen und zoomt auf die vorhandenen Marker.
+- Angezeigte Pin-Zahlen werden nach dem Laden der Kartendaten aktualisiert.
+- Datenlücken und Unterschiede zwischen Standortzahlen und Trophäenbedingungen werden direkt beim jeweiligen Achievement erläutert; es werden keine fehlenden Fundorte erfunden.
+- Technischer JavaScript-Syntaxcheck nach der Änderung bestanden.
