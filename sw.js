@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='leonida-offline-v8';;;;
+const VERSION='leonida-offline-v9';
 const SHELL=VERSION+'-shell',TILES=VERSION+'-tiles',DATA=VERSION+'-data',VENDOR=VERSION+'-vendor';
 const ROOT=new URL(self.registration.scope);
 const SOURCE='https://fbritoferreira.github.io/gta6';
