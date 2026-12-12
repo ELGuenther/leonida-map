@@ -38,8 +38,7 @@
       "category": "Platin",
       "guideStatus": "known",
       "sortOrder": 1,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "just-like-paradise",
@@ -53,8 +52,7 @@
       "category": "Story",
       "guideStatus": "known",
       "sortOrder": 2,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "paradise-lost",
@@ -68,8 +66,7 @@
       "category": "Story",
       "guideStatus": "known",
       "sortOrder": 3,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "tss-ass-drug-money",
@@ -83,8 +80,7 @@
       "category": "Story",
       "guideStatus": "known",
       "sortOrder": 4,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "vice-city-baby",
@@ -98,8 +94,7 @@
       "category": "Story",
       "guideStatus": "known",
       "sortOrder": 5,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "top-of-the-world-ma",
@@ -113,8 +108,7 @@
       "category": "Story",
       "guideStatus": "known",
       "sortOrder": 6,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "you-gotta-know-when-to-get-off",
@@ -128,8 +122,7 @@
       "category": "Story",
       "guideStatus": "known",
       "sortOrder": 7,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "trust",
@@ -143,8 +136,7 @@
       "category": "Story",
       "guideStatus": "known",
       "sortOrder": 8,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "break-the-bank",
@@ -158,8 +150,7 @@
       "category": "Story",
       "guideStatus": "known",
       "sortOrder": 9,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "family-matters",
@@ -173,8 +164,7 @@
       "category": "Story",
       "guideStatus": "known",
       "sortOrder": 10,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "dwnfall",
@@ -188,8 +178,7 @@
       "category": "Story",
       "guideStatus": "known",
       "sortOrder": 11,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "hi-jacked",
@@ -203,8 +192,7 @@
       "category": "Story",
       "guideStatus": "known",
       "sortOrder": 12,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "snow-storm",
@@ -218,8 +206,7 @@
       "category": "Story",
       "guideStatus": "known",
       "sortOrder": 13,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "a-long-road",
@@ -233,8 +220,7 @@
       "category": "Completion",
       "guideStatus": "known",
       "sortOrder": 14,
-      "completed": false,
-      "hidden": true
+      "completed": false
     },
     {
       "id": "cunning-stunts",
@@ -248,8 +234,7 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 15,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "master-of-none",
@@ -263,8 +248,7 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 16,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "the-shootist",
@@ -278,8 +262,7 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 17,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "top-fun",
@@ -293,8 +276,7 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 18,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "earn-cash-not-kudos",
@@ -308,8 +290,7 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 19,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "baited-my-tackle",
@@ -323,8 +304,7 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 20,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "stick-fiddler",
@@ -338,8 +318,7 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 21,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "road-to-rehabilitation",
@@ -353,8 +332,7 @@
       "category": "Nebenmissionen",
       "guideStatus": "known",
       "sortOrder": 22,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "this-was-no-boat-accident",
@@ -368,8 +346,7 @@
       "category": "Nebenmissionen",
       "guideStatus": "known",
       "sortOrder": 23,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "the-lone-rider",
@@ -383,8 +360,7 @@
       "category": "Nebenmissionen",
       "guideStatus": "known",
       "sortOrder": 24,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "strangers-and-freaks",
@@ -398,8 +374,7 @@
       "category": "Nebenmissionen",
       "guideStatus": "known",
       "sortOrder": 25,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "supply-and-demand",
@@ -413,8 +388,7 @@
       "category": "Nebenmissionen",
       "guideStatus": "known",
       "sortOrder": 26,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "spin-on-this",
@@ -428,8 +402,7 @@
       "category": "Nebenmissionen",
       "guideStatus": "known",
       "sortOrder": 27,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "positive-mental-attitude",
@@ -443,8 +416,7 @@
       "category": "Erkundung",
       "guideStatus": "known",
       "sortOrder": 28,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "fair-game",
@@ -458,8 +430,7 @@
       "category": "Erkundung",
       "guideStatus": "known",
       "sortOrder": 29,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "dont-touch-my-deck",
@@ -473,8 +444,7 @@
       "category": "Sammelobjekte",
       "guideStatus": "known",
       "sortOrder": 30,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "you-wainker",
@@ -488,8 +458,7 @@
       "category": "Erkundung",
       "guideStatus": "known",
       "sortOrder": 31,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "one-last-thing",
@@ -503,8 +472,7 @@
       "category": "Herausforderungen",
       "guideStatus": "known",
       "sortOrder": 32,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "hot-together",
@@ -518,8 +486,7 @@
       "category": "Verbrechen",
       "guideStatus": "known",
       "sortOrder": 33,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "retail-therapy",
@@ -533,8 +500,7 @@
       "category": "Verbrechen",
       "guideStatus": "known",
       "sortOrder": 34,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "whip-it-good",
@@ -548,8 +514,7 @@
       "category": "Fahrzeuge",
       "guideStatus": "known",
       "sortOrder": 35,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "gunslinger",
@@ -563,8 +528,7 @@
       "category": "Kampf",
       "guideStatus": "known",
       "sortOrder": 36,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "catch-me-if-you-can",
@@ -578,8 +542,7 @@
       "category": "Verbrechen",
       "guideStatus": "partial",
       "sortOrder": 37,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "challenging-tank",
@@ -593,8 +556,7 @@
       "category": "Kampf",
       "guideStatus": "partial",
       "sortOrder": 38,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "sneakthief",
@@ -608,8 +570,7 @@
       "category": "Verbrechen",
       "guideStatus": "known",
       "sortOrder": 39,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "maximum-withdrawal",
@@ -623,8 +584,7 @@
       "category": "Verbrechen",
       "guideStatus": "known",
       "sortOrder": 40,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "a-classic-blitz-play",
@@ -638,8 +598,7 @@
       "category": "Verbrechen",
       "guideStatus": "known",
       "sortOrder": 41,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "the-goodtime-state",
@@ -653,8 +612,7 @@
       "category": "Erkundung",
       "guideStatus": "known",
       "sortOrder": 42,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "pest-control",
@@ -668,8 +626,7 @@
       "category": "Verbrechen",
       "guideStatus": "known",
       "sortOrder": 43,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "in-the-beginning",
@@ -683,8 +640,7 @@
       "category": "Geheimaktionen",
       "guideStatus": "partial",
       "sortOrder": 44,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "capital-offense",
@@ -698,8 +654,7 @@
       "category": "Geheimaktionen",
       "guideStatus": "partial",
       "sortOrder": 45,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "lets-go-bowling",
@@ -713,8 +668,7 @@
       "category": "Geheimaktionen",
       "guideStatus": "partial",
       "sortOrder": 46,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "personal-best",
@@ -728,8 +682,7 @@
       "category": "Geheimaktionen",
       "guideStatus": "unknown",
       "sortOrder": 47,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "actions-speak-louder",
@@ -743,8 +696,7 @@
       "category": "Geheimaktionen",
       "guideStatus": "partial",
       "sortOrder": 48,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "bad-luck-i-guess",
@@ -758,8 +710,7 @@
       "category": "Geheimaktionen",
       "guideStatus": "unknown",
       "sortOrder": 49,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "the-truth-is-out-there",
@@ -773,8 +724,7 @@
       "category": "Geheimaktionen",
       "guideStatus": "unknown",
       "sortOrder": 50,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "ten-pin",
@@ -788,8 +738,7 @@
       "category": "Geheimaktionen",
       "guideStatus": "partial",
       "sortOrder": 51,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "dime-on-the-dollar",
@@ -803,8 +752,7 @@
       "category": "Geld",
       "guideStatus": "known",
       "sortOrder": 52,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "treat-yo-self",
@@ -818,8 +766,7 @@
       "category": "Geld",
       "guideStatus": "known",
       "sortOrder": 53,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "little-boxes",
@@ -833,8 +780,7 @@
       "category": "Immobilien",
       "guideStatus": "known",
       "sortOrder": 54,
-      "completed": false,
-      "hidden": false
+      "completed": false
     },
     {
       "id": "on-the-spot",
@@ -848,8 +794,8 @@
       "category": "Fahrzeuge",
       "guideStatus": "known",
       "sortOrder": 55,
-      "completed": false,
-      "hidden": false
+      "completed": false
     }
-  ]
+  ],
+  "visibilityNote": "Die Geheim-/Hidden-Markierung kann sich zwischen PS5-Trophäenansicht und Xbox-Achievementliste unterscheiden. Deshalb wird sie hier nicht pauschal pro Eintrag behauptet."
 }
