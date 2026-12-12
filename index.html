@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#111a20"><title>Leonida Map · GTA VI</title>
-<link rel="stylesheet" href="./__vendor/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
-<link rel="stylesheet" href="./__vendor/cluster.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css'">
-<link rel="stylesheet" href="./__vendor/cluster-default.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css'">
+<script>
+const offlineVendorMode='serviceWorker' in navigator&&!!navigator.serviceWorker.controller;
+const leafletRoot=offlineVendorMode?'./__vendor/':'https://unpkg.com/leaflet@1.9.4/dist/';
+const clusterRoot=offlineVendorMode?'./__vendor/':'https://unpkg.com/leaflet.markercluster@1.5.3/dist/';
+document.write('<link rel="stylesheet" href="'+leafletRoot+'leaflet.css">');
+document.write('<link rel="stylesheet" href="'+clusterRoot+(offlineVendorMode?'cluster.css':'MarkerCluster.css')+'">');
+document.write('<link rel="stylesheet" href="'+clusterRoot+(offlineVendorMode?'cluster-default.css':'MarkerCluster.Default.css')+'">');
+</script>
 <style>
 :root{--bg:#10191e;--panel:#17242b;--panel2:#203039;--line:#34464e;--text:#edf3f1;--muted:#9aadb0;--pink:#f26c9b;--cyan:#68d5cf;--gold:#e7c56e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -28,7 +33,10 @@ header{position:relative;z-index:1000;background:#111b21f5;padding:11px 13px;bor
 <div style="display:flex;justify-content:space-between;align-items:center;margin:3px 0 8px"><b style="font-size:12px">Kategorien</b><button class="btn" id="toggleAll" style="padding:5px 8px;font-size:10px">Alle aus</button></div>
 <div class="catgrid" id="cats"></div><div class="results"><b style="font-size:12px">Treffer</b><div id="results"></div></div></div>
 <div class="note">Kartendaten: Open GTA 6 Map von fbritoferreira und Mitwirkenden, CC BY 4.0; ergänzend GTA6Help.com, soweit die jeweilige Datenquelle eine entsprechende Nutzungslizenz ausweist. Standortdaten können Community-Schätzungen enthalten und sind keine offizielle Rockstar-Karte. Unbestätigte Angaben werden nur markiert, wenn die Quelle diesen Status ausdrücklich liefert. GTA VI ist Eigentum der jeweiligen Rechteinhaber. Dieses unabhängige Fanprojekt ist nicht mit Rockstar Games oder Take-Two Interactive verbunden. Internetverbindung erforderlich. <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Datenquelle und Lizenz</a>.</div>
-<script src="./__vendor/leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'"></script><script src="./__vendor/cluster.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js'"></script><link rel="manifest" href="./manifest.webmanifest">
+<script>
+document.write('<script src="'+(offlineVendorMode?'./__vendor/leaflet.js':'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js')+'"><\/script>');
+document.write('<script src="'+(offlineVendorMode?'./__vendor/cluster.js':'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js')+'"><\/script>');
+</script><link rel="manifest" href="./manifest.webmanifest">
 <script>
 'use strict';
 const BASE='https://fbritoferreira.github.io/gta6';
