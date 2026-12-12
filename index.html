@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#111a20"><title>Leonida Map · GTA VI</title>
-<link rel="stylesheet" href="./__vendor/leaflet.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="./__vendor/cluster.css"><link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<link rel="stylesheet" href="./__vendor/cluster-default.css"><link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<link rel="stylesheet" href="./__vendor/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
+<link rel="stylesheet" href="./__vendor/cluster.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css'">
+<link rel="stylesheet" href="./__vendor/cluster-default.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css'">
 <style>
 :root{--bg:#10191e;--panel:#17242b;--panel2:#203039;--line:#34464e;--text:#edf3f1;--muted:#9aadb0;--pink:#f26c9b;--cyan:#68d5cf;--gold:#e7c56e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -101,9 +101,9 @@ async function fetchMain(path){try{return await fetchJson(path,10000)}catch(loca
 async function load(){try{
 $('#load').textContent='Lade Standortdaten …';
 const [a,b,c,extra]=await Promise.all([
-fetchMain('/__data/locations.json'),
-fetchMain('/__data/places.json').catch(()=>[]),
-fetchMain('/__data/categories.json').catch(()=>[]),
+fetchMain('./__data/locations.json'),
+fetchMain('./__data/places.json').catch(()=>[]),
+fetchMain('./__data/categories.json').catch(()=>[]),
 fetchJson('https://gta6help.com/map/data/places.json',8000).catch(()=>[])
 ]);
 const loc=Array.isArray(a)?a:(a.items||a.locations||[]),places=Array.isArray(b)?b:(b.items||b.places||[]),catRows=Array.isArray(c)?c:(c.categories||c.items||[]);
@@ -157,5 +157,5 @@ load();
  });
  if(!navigator.serviceWorker?.controller&&'serviceWorker' in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{worker=navigator.serviceWorker.controller;});}
 })();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
 </script></body></html>
