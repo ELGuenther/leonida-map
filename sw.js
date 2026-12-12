@@ -1,6 +1,6 @@
 'use strict';
-const VERSION='leonida-offline-v13';
-// Release 13: correct initial map viewport centering on iOS/PWA and keep offline canvas centered.
+const VERSION='leonida-offline-v12';
+// Release 12: refresh the cached app shell so the latest map and achievement features are available offline.
 // Keep caches stable across app releases so offline tiles survive service-worker updates.
 const SHELL='leonida-offline-shell',TILES='leonida-offline-tiles',TILE_META='leonida-offline-tile-meta',DATA='leonida-offline-data',VENDOR='leonida-offline-vendor';
 const ROOT=new URL(self.registration.scope);
