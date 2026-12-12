@@ -211,6 +211,52 @@ async function load(){
   $('#results').innerHTML='<small style="color:#e7c56e">Standortdaten konnten nicht vollständig geladen werden ('+esc(e.message)+'). Bitte Internetverbindung prüfen.</small>';
  }
 }
+
+let achievementData=null,achievementFilter='all',achievementProgress=new Set();
+try{achievementProgress=new Set(JSON.parse(localStorage.getItem('leonida-achievements-v1')||'[]'))}catch(e){}
+function renderAchievements(){
+ if(!achievementData)return;
+ const list=achievementData.achievements||[],done=list.filter(a=>achievementProgress.has(a.id)).length,pct=Math.round(done/list.length*100);
+ $('#achDone').textContent=done;$('#achTotal').textContent=list.length;$('#achPercent').textContent=pct+' %';$('#achBar').style.width=pct+'%';
+ const q=$('#achSearch').value.trim().toLocaleLowerCase('de-DE');
+ const visible=list.filter(a=>{
+  const isDone=achievementProgress.has(a.id);
+  return (achievementFilter==='all'||(achievementFilter==='open'&&!isDone)||(achievementFilter==='done'&&isDone)||(achievementFilter==='needs-guide'&&a.guideStatus!=='known'))&&(!q||(a.name+' '+a.officialDescription+' '+a.category+' '+a.guide.de).toLocaleLowerCase('de-DE').includes(q));
+ });
+ $('#achList').innerHTML=visible.map(a=>{
+  const isDone=achievementProgress.has(a.id),status=a.guideStatus==='known'?'Anleitung vorhanden':a.guideStatus==='partial'?'Anleitung teilweise offen':'Anleitung noch offen';
+  return '<article class="ach-card '+(isDone?'done':'')+'"><div class="ach-head"><input class="ach-check" type="checkbox" data-ach-id="'+esc(a.id)+'" '+(isDone?'checked':'')+' aria-label="'+(isDone?'Als offen markieren: ':'Als erledigt markieren: ')+esc(a.name)+'"><div class="ach-main"><div class="ach-title">'+esc(a.name)+'</div><div class="ach-meta">'+esc(a.tier)+' · '+a.gamerscore+' G · '+esc(a.category)+' · '+status+'</div></div></div><div class="ach-guide">'+esc(a.guide.de)+'</div><div class="ach-source">Ingame-Beschreibung: '+esc(a.officialDescription)+'</div></article>';
+ }).join('')||'<div class="ach-empty">Keine passenden Achievements gefunden.</div>';
+}
+async function loadAchievements(){
+ try{
+  const response=await fetch('./data/achievements.json',{cache:'no-cache'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  achievementData=await response.json();
+  if(!Array.isArray(achievementData.achievements)||achievementData.achievements.length!==55)throw Error('Achievement-Datensatz unvollständig');
+  renderAchievements();
+ }catch(e){$('#achList').textContent='Achievement-Daten konnten nicht geladen werden: '+e.message;}
+}
+$('#achList').addEventListener('change',e=>{
+ const input=e.target.closest('[data-ach-id]');if(!input)return;
+ if(input.checked)achievementProgress.add(input.dataset.achId);else achievementProgress.delete(input.dataset.achId);
+ localStorage.setItem('leonida-achievements-v1',JSON.stringify([...achievementProgress]));renderAchievements();
+});
+$('#achSearch').addEventListener('input',renderAchievements);
+$('#achFilters').addEventListener('click',e=>{
+ const b=e.target.closest('[data-ach-filter]');if(!b)return;
+ achievementFilter=b.dataset.achFilter;$('#achFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderAchievements();
+});
+function showAppView(view){
+ const achievements=view==='achievements';
+ $('#map').style.display=achievements?'none':'block';$('#mapPanel').style.display=achievements?'none':'block';$('#achievementsView').style.display=achievements?'block':'none';$('#mapSearch').style.display=achievements?'none':'flex';
+ $('#navMap').classList.toggle('active',!achievements);$('#navAchievements').classList.toggle('active',achievements);
+ if(!achievements)setTimeout(()=>map.invalidateSize(),50);
+}
+$('#navMap').addEventListener('click',()=>showAppView('map'));
+$('#navAchievements').addEventListener('click',()=>showAppView('achievements'));
+loadAchievements();
+
 load();
 </script>
 <script>
