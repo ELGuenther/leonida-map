@@ -14,7 +14,7 @@ body.ach-active #mapwrap,body.ach-active .status,body.ach-active .panel{display:
 </head><body>
 <header><div class="brand">LEONIDA <span>MAP</span> · OFFLINE</div><div class="sub">OFFLINE-POSITIONSÜBERSICHT · GTA VI COMMUNITY-DATEN</div>
 <div class="controls"><input id="q" placeholder="Standort, Gebiet oder Kategorie suchen …"><button id="clear">×</button></div>
-<div class="filters"><button id="all" class="on">Alle</button><button id="collect">Sammelbares</button><button id="unconfirmed">Unbestätigte</button><button id="found">Bereits gefunden</button><button id="achToggle">Achievements</button><button id="missToggle">Verpassbar</button><button id="completionToggle">100% Checkliste</button></div></header>
+<button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="menuPanel">Menü <span aria-hidden="true">⌄</span></button><div class="filters menu-collapsed" id="menuPanel"><button id="all" class="on">Alle</button><button id="collect">Sammelbares</button><button id="unconfirmed">Unbestätigte</button><button id="found">Bereits gefunden</button><button id="achToggle">Achievements</button><button id="missToggle">Verpassbar</button><button id="completionToggle">100% Checkliste</button></div></header>
 <div id="mapwrap"><canvas id="map"></canvas><div class="mapnote">Schematische Positionsansicht · Original-Kartenkacheln nicht enthalten</div></div>
 <div class="status"><span id="offlineStatusDetails"><span id="status">Offline-Daten werden vorbereitet …</span></span><span style="display:flex;align-items:center;gap:10px"><button id="offlineStatusToggle" type="button" style="display:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--muted);padding:5px 8px;font:inherit;font-size:10px">Dateninfo anzeigen</button><span><b id="visible">0</b> sichtbar</span></span></div>
 <div class="panel"><div class="row"><select id="category"><option value="">Alle Kategorien</option></select><button id="reset">Ansicht zurücksetzen</button></div><div class="results"><b>Treffer</b><div id="results"></div></div></div>
@@ -46,6 +46,10 @@ $('#q').addEventListener('input',e=>{query=e.target.value.toLocaleLowerCase('de'
 $('#clear').onclick=()=>{$('#q').value='';query='';draw()};
 $('#category').onchange=e=>{category=e.target.value;draw()};
 function setMode(m){document.body.classList.remove('ach-active','miss-active','completion-active');$('#achToggle').classList.remove('on');$('#missToggle').classList.remove('on');$('#completionToggle').classList.remove('on');mode=m;['all','collect','unconfirmed','found'].forEach(id=>$('#'+id).classList.toggle('on',id===m));draw()}
+
+const menuToggle=$('#menuToggle'),menuPanel=$('#menuPanel');
+menuToggle.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';menuToggle.setAttribute('aria-expanded',String(open));menuPanel.classList.toggle('menu-collapsed',!open)});
+menuPanel.addEventListener('click',e=>{if(!e.target.closest('button'))return;menuToggle.setAttribute('aria-expanded','false');menuPanel.classList.add('menu-collapsed')});
 $('#all').onclick=()=>setMode('all');$('#collect').onclick=()=>setMode('collect');$('#unconfirmed').onclick=()=>setMode('unconfirmed');$('#found').onclick=()=>setMode('found');
 $('#reset').onclick=()=>{zoom=1;panX=0;panY=0;selected=-1;draw()};
 let pointers=new Map(),last=null;
