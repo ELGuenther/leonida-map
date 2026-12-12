@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#111a20"><title>Leonida Map · GTA VI</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<link rel="stylesheet" href="./__vendor/leaflet.css">
+<link rel="stylesheet" href="./__vendor/cluster.css">
+<link rel="stylesheet" href="./__vendor/cluster-default.css">
 <style>
 :root{--bg:#10191e;--panel:#17242b;--panel2:#203039;--line:#34464e;--text:#edf3f1;--muted:#9aadb0;--pink:#f26c9b;--cyan:#68d5cf;--gold:#e7c56e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -21,19 +21,19 @@ header{position:relative;z-index:1000;background:#111b21f5;padding:11px 13px;bor
 @media(min-width:720px){body{max-width:1100px;margin:auto}#map{height:62vh}.catgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head>
 <body>
-<header><div class="brand"><div><div class="logo">LEONIDA <span>MAP</span></div><div class="sub">COMMUNITY EXPLORER · GTA VI</div></div><div style="display:flex;gap:6px"><button class="btn" id="share">Fortschritt teilen</button><button class="btn" id="reset">Karte ↺</button></div></div><div class="search"><input id="q" placeholder="Standort, Gebiet oder Kategorie suchen …"><button class="btn" id="clear">×</button></div></header>
-<div id="map"></div>
+<header><div class="brand"><div><div class="logo">LEONIDA <span>MAP</span></div><div class="sub">COMMUNITY EXPLORER · GTA VI</div></div><div style="display:flex;gap:6px"><button class="btn" id="offlineStart">Offline speichern</button><button class="btn" id="share">Fortschritt teilen</button><button class="btn" id="reset">Karte ↺</button></div></div><div class="search"><input id="q" placeholder="Standort, Gebiet oder Kategorie suchen …"><button class="btn" id="clear">×</button></div></header>
+<section id="offlineBox" style="display:none;padding:12px;background:#17242b;border-bottom:1px solid #34464e"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Komplette Karte offline speichern</b><button class="btn" id="offlineClose">Schließen</button></div><p style="font-size:11px;color:#9aadb0;margin:6px 0">17.986 originale Kartenkacheln · Tag und Nacht · Zoomstufen 0–5 · ca. 141,3 MiB plus Standortdaten und App-Dateien. Download einmal vollständig durchlaufen lassen.</p><div style="height:8px;background:#0d1519;border-radius:8px;overflow:hidden"><div id="offlineBar" style="height:100%;width:0;background:#68d5cf"></div></div><div id="offlineStatus" style="font-size:11px;color:#9aadb0;margin:7px 0">Bereit zum Download.</div><div style="display:flex;gap:7px"><button class="btn" id="offlineDownload">Download starten / fortsetzen</button><button class="btn" id="offlineStop">Pausieren</button></div></section><div id="map"></div>
 <div class="panel"><div class="status"><span id="load">Lade Standortdaten …</span><span><b id="visible">0</b> sichtbar</span></div>
 <div class="filters"><button class="pill active" data-status="all">Alle</button><button class="pill" data-status="trackable">Sammelbares</button><button class="pill" data-status="unconfirmed">Unbestätigte</button><button class="pill" data-status="found">Bereits gefunden</button><button class="pill" id="dayNight">Tagkarte</button></div>
 <div style="display:flex;justify-content:space-between;align-items:center;margin:3px 0 8px"><b style="font-size:12px">Kategorien</b><button class="btn" id="toggleAll" style="padding:5px 8px;font-size:10px">Alle aus</button></div>
 <div class="catgrid" id="cats"></div><div class="results"><b style="font-size:12px">Treffer</b><div id="results"></div></div></div>
 <div class="note">Kartendaten: Open GTA 6 Map von fbritoferreira und Mitwirkenden, CC BY 4.0; ergänzend GTA6Help.com, soweit die jeweilige Datenquelle eine entsprechende Nutzungslizenz ausweist. Standortdaten können Community-Schätzungen enthalten und sind keine offizielle Rockstar-Karte. Unbestätigte Angaben werden nur markiert, wenn die Quelle diesen Status ausdrücklich liefert. GTA VI ist Eigentum der jeweiligen Rechteinhaber. Dieses unabhängige Fanprojekt ist nicht mit Rockstar Games oder Take-Two Interactive verbunden. Internetverbindung erforderlich. <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Datenquelle und Lizenz</a>.</div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="./__vendor/leaflet.js"></script><script src="./__vendor/cluster.js"></script><link rel="manifest" href="./manifest.webmanifest">
 <script>
 'use strict';
 const BASE='https://fbritoferreira.github.io/gta6';
 const map=L.map('map',{crs:L.CRS.Simple,minZoom:0,maxZoom:7,zoomControl:true,attributionControl:true});
-const tileUrl=mode=>BASE+'/tiles/'+mode+'/{z}/{z},{y},{x}.webp';
+const tileUrl=mode=>'./__tiles/'+mode+'/{z}/{z},{y},{x}.webp';
 const night=L.tileLayer(tileUrl('night'),{tileSize:256,maxNativeZoom:5,noWrap:true,attribution:'© Open GTA 6 Map contributors'}).addTo(map);
 const world=[[-1024,0],[0,1024]];map.fitBounds(world);
 const cluster=L.markerClusterGroup({maxClusterRadius:42,disableClusteringAtZoom:5,spiderfyOnMaxZoom:true}).addTo(map);
@@ -108,9 +108,9 @@ async function fetchMain(path){
 async function load(){try{
 $('#load').textContent='Lade Standortdaten …';
 const [a,b,c,extra]=await Promise.all([
-fetchMain('/data/locations.json'),
-fetchMain('/data/places.json').catch(()=>[]),
-fetchMain('/data/categories.json').catch(()=>[]),
+fetchMain('/__data/locations.json'),
+fetchMain('/__data/places.json').catch(()=>[]),
+fetchMain('/__data/categories.json').catch(()=>[]),
 fetchJson('https://gta6help.com/map/data/places.json',8000).catch(()=>[])
 ]);
 const loc=Array.isArray(a)?a:(a.items||a.locations||[]),places=Array.isArray(b)?b:(b.items||b.places||[]),catRows=Array.isArray(c)?c:(c.categories||c.items||[]);
@@ -138,4 +138,31 @@ renderCats();markers=rows.map((r,i)=>{const p=coords(r);if(!p||p[0]<0||p[0]>1024
 $('#load').textContent=rows.length.toLocaleString('de-DE')+' Datensätze · '+markers.length.toLocaleString('de-DE')+' mit Kartenposition · '+helpRows.length.toLocaleString('de-DE')+' GTA6Help-Einträge';draw()
 }catch(e){$('#load').textContent='Datenquelle nicht erreichbar';$('#results').innerHTML='<small style="color:#e7c56e">Standortdaten konnten nicht vollständig geladen werden ('+esc(e.message)+'). Bitte Internetverbindung prüfen.</small>'}}
 load();
+</script>
+<script>
+(async()=>{
+ const $=s=>document.querySelector(s),box=$('#offlineBox'),start=$('#offlineStart'),status=$('#offlineStatus'),bar=$('#offlineBar');
+ let worker=null,manifest=null;
+ if('serviceWorker' in navigator){try{const reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;worker=navigator.serviceWorker.controller||reg.active;}catch(e){status.textContent='Offline-Speicherung nicht verfügbar: '+e.message;}}
+ start.onclick=()=>{box.style.display=box.style.display==='none'?'block':'none';};
+ $('#offlineClose').onclick=()=>box.style.display='none';
+ $('#offlineStop').onclick=()=>{worker?.postMessage({type:'STOP_DOWNLOAD'});status.textContent='Pausiere …';};
+ $('#offlineDownload').onclick=async()=>{
+  if(!worker){status.textContent='Service Worker noch nicht bereit. Seite einmal neu laden.';return;}
+  try{
+   if(!manifest){const r=await fetch('./tile-manifest.json');if(!r.ok)throw Error('Kachelverzeichnis nicht erreichbar');manifest=await r.json();}
+   if(navigator.storage?.persist){const p=await navigator.storage.persist();status.textContent=p?'Dauerhafte Speicherung vom iPhone-Browser bestätigt.':'iOS kann den Speicher bei Platzmangel später bereinigen.';}
+   status.textContent='Starte Download von '+manifest.tileCount.toLocaleString('de-DE')+' Kacheln …';
+   worker.postMessage({type:'DOWNLOAD_ALL',tiles:manifest.tiles});
+  }catch(e){status.textContent='Fehler: '+e.message;}
+ };
+ navigator.serviceWorker?.addEventListener('message',e=>{
+  const d=e.data||{};if(d.type==='DOWNLOAD_PROGRESS'||d.type==='DOWNLOAD_COMPLETE'){
+   const pct=d.total?Math.round((d.done+d.failed)/d.total*100):0;bar.style.width=pct+'%';
+   status.textContent=(d.type==='DOWNLOAD_COMPLETE'?(d.stopped?'Pausiert':'Abgeschlossen'):'Lädt …')+' '+d.done.toLocaleString('de-DE')+'/'+d.total.toLocaleString('de-DE')+' Kacheln · '+d.failed+' Fehler · '+(d.bytes/1048576).toFixed(1)+' MiB';
+  }
+ });
+ if(!navigator.serviceWorker?.controller&&'serviceWorker' in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{worker=navigator.serviceWorker.controller;});}
+})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
