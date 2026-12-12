@@ -7,6 +7,7 @@ Die Anwendung ist eine statische Website. Öffne [index.html](./index.html) übe
 
 ## Funktionen
 - Eigener Achievement-Bereich mit 55 strukturierten Trophäen-/Achievement-Datensätzen
+- 19 Achievements sind über „Auf Karte anzeigen“ direkt mit passenden Standortkategorien und Kartenfiltern verknüpft; vorhandene Datenlücken werden am jeweiligen Achievement ausgewiesen
 - Such- und Statusfilter, Schritt-für-Schritt-Hinweise und lokal gespeicherter Erledigt-Fortschritt
 - Achievement-Daten werden vom Service Worker für die Offline-Nutzung zwischengespeichert
 - Mobile-first Kartenoberfläche mit Suche und Kategorienfiltern
