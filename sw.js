@@ -1,7 +1,7 @@
 'use strict';
 const VERSION='leonida-offline-v10';
 // Keep caches stable across app releases so offline tiles survive service-worker updates.
-const SHELL='leonida-offline-shell',TILES='leonida-offline-tiles',DATA='leonida-offline-data',VENDOR='leonida-offline-vendor';
+const SHELL='leonida-offline-shell',TILES='leonida-offline-tiles',TILE_META='leonida-offline-tile-meta',DATA='leonida-offline-data',VENDOR='leonida-offline-vendor';
 const ROOT=new URL(self.registration.scope);
 const SOURCE='https://fbritoferreira.github.io/gta6';
 const vendor={
@@ -47,15 +47,35 @@ async function migrateLegacyTiles(){const target=await caches.open(TILES);const 
 async function tileRequest(req,u){const c=await caches.open(TILES);const hit=await c.match(req);if(hit)return hit;const rel=u.pathname.split('/__tiles/')[1];const r=await fetch(SOURCE+'/tiles/'+rel,{mode:'cors'});if(r.ok)await c.put(req,r.clone());return r;}
 async function notify(payload){const clients=await self.clients.matchAll({includeUncontrolled:true});clients.forEach(c=>c.postMessage(payload));}
 async function downloadAll(tiles){
- stopRequested=false;const c=await caches.open(TILES);let done=0,failed=0,bytes=0;const total=tiles.length;
+ stopRequested=false;
+ const c=await caches.open(TILES),meta=await caches.open(TILE_META);
+ let done=0,failed=0,bytes=0,updated=0,unchanged=0;const total=tiles.length;
  let next=0;const workers=Array.from({length:4},async()=>{
   while(!stopRequested){
-   const i=next++;if(i>=total)return;const t=tiles[i];const key=new URL('./__tiles/'+t.p,self.registration.scope).href;
-   try{if(await c.match(key)){done++;bytes+=t.s||0;}else{let r;for(let attempt=0;attempt<3;attempt++){try{r=await fetch(SOURCE+'/tiles/'+t.p,{mode:'cors'});if(!r.ok)throw Error('HTTP '+r.status);break;}catch(err){if(attempt===2)throw err;await new Promise(res=>setTimeout(res,350*(attempt+1)));}}
-    await c.put(key,r);done++;bytes+=t.s||0;
-   }}catch(err){failed++;}
-   if(done%10===0||done+failed===total)await notify({type:'DOWNLOAD_PROGRESS',done,failed,total,bytes,stopped:stopRequested});
+   const i=next++;if(i>=total)return;const t=tiles[i];
+   const key=new URL('./__tiles/'+t.p,self.registration.scope).href;
+   const metaKey=new Request(new URL('./__tilemeta/'+encodeURIComponent(t.p),self.registration.scope));
+   try{
+    const cached=await c.match(key),known=await meta.match(metaKey);
+    const knownSha=known?await known.text():null;
+    if(cached&&knownSha===t.sha){done++;unchanged++;bytes+=t.s||0;}
+    else if(cached&&!knownSha){
+     // Adopt tiles downloaded by older versions without forcing a full re-download.
+     await meta.put(metaKey,new Response(t.sha));done++;unchanged++;bytes+=t.s||0;
+    }else{
+     let response;
+     for(let attempt=0;attempt<3;attempt++){
+      try{response=await fetch(SOURCE+'/tiles/'+t.p,{mode:'cors',cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);break;}
+      catch(err){if(attempt===2)throw err;await new Promise(res=>setTimeout(res,350*(attempt+1)));}
+     }
+     await c.put(key,response.clone());
+     await meta.put(metaKey,new Response(t.sha));
+     done++;updated++;bytes+=t.s||0;
+    }
+   }catch(err){failed++;}
+   if(done%10===0||done+failed===total)await notify({type:'DOWNLOAD_PROGRESS',done,failed,total,bytes,updated,unchanged,stopped:stopRequested});
   }
  });
- await Promise.all(workers);await notify({type:'DOWNLOAD_COMPLETE',done,failed,total,bytes,stopped:stopRequested});
+ await Promise.all(workers);
+ await notify({type:'DOWNLOAD_COMPLETE',done,failed,total,bytes,updated,unchanged,stopped:stopRequested});
 }
