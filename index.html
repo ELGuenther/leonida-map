@@ -92,12 +92,26 @@ const day=L.tileLayer(tileUrl('day'),{tileSize:256,maxNativeZoom:5,noWrap:true})
 $('#dayNight').onclick=()=>{dayMode=!dayMode;if(dayMode){map.removeLayer(night);day.addTo(map);$('#dayNight').textContent='Nachtkarte'}else{map.removeLayer(day);night.addTo(map);$('#dayNight').textContent='Tagkarte'}};
 $('#share').onclick=()=>{const url=new URL(location.href);url.searchParams.set('found',JSON.stringify([...found]));if(navigator.share)navigator.share({title:'Leonida Map – Fundfortschritt',url:url.toString()}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url.toString()).then(()=>alert('Fortschrittslink kopiert.'));else prompt('Fortschrittslink kopieren:',url.toString())};
 try{const p=new URL(location.href).searchParams.get('found');if(p){const a=JSON.parse(p);if(Array.isArray(a)){found=new Set([...found,...a.map(String)]);localStorage.setItem('leonida-found-v1',JSON.stringify([...found]))}}}catch(e){}
+async function fetchJson(url,timeout=10000){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+ try{const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status+' bei '+url);return await response.json()}
+ finally{clearTimeout(timer)}
+}
+async function fetchMain(path){
+ try{return await fetchJson(BASE+path,10000)}
+ catch(primaryError){
+  const fallback='https://raw.githubusercontent.com/fbritoferreira/gta6/main/public'+path;
+  try{return await fetchJson(fallback,10000)}
+  catch(fallbackError){throw Error('Standortdaten nicht erreichbar: '+primaryError.message+'; GitHub-Fallback: '+fallbackError.message)}
+ }
+}
 async function load(){try{
+$('#load').textContent='Lade Standortdaten …';
 const [a,b,c,extra]=await Promise.all([
-fetch(BASE+'/data/locations.json').then(r=>{if(!r.ok)throw Error('Standortdaten '+r.status);return r.json()}),
-fetch(BASE+'/data/places.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
-fetch(BASE+'/data/categories.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
-fetch('https://gta6help.com/map/data/places.json').then(r=>r.ok?r.json():[]).catch(()=>[])
+fetchMain('/data/locations.json'),
+fetchMain('/data/places.json').catch(()=>[]),
+fetchMain('/data/categories.json').catch(()=>[]),
+fetchJson('https://gta6help.com/map/data/places.json',8000).catch(()=>[])
 ]);
 const loc=Array.isArray(a)?a:(a.items||a.locations||[]),places=Array.isArray(b)?b:(b.items||b.places||[]),catRows=Array.isArray(c)?c:(c.categories||c.items||[]);
 const catMap=new Map(catRows.map(x=>[x.kind||x.id||x.key,x]));
