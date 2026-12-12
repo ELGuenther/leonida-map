@@ -28,11 +28,12 @@ self.addEventListener('message',e=>{
  if(m.type==='CLEAR_TILES')e.waitUntil(caches.delete(TILES));
 });
 self.addEventListener('fetch',e=>{
- const u=new URL(e.request.url);
+ const u=new URL(e.request.url),scopePath=new URL(self.registration.scope).pathname;
  if(u.origin!==location.origin||e.request.method!=='GET')return;
- if(u.pathname.includes('/__tiles/')){e.respondWith(tileRequest(e.request,u));return;}
- if(vendor[u.pathname]){e.respondWith(assetRequest(e.request,vendor[u.pathname],VENDOR));return;}
- if(data[u.pathname]){e.respondWith(assetRequest(e.request,data[u.pathname],DATA));return;}
+ const relPath='/'+u.pathname.slice(scopePath.length);
+ if(relPath.startsWith('/__tiles/')){e.respondWith(tileRequest(e.request,u));return;}
+ if(vendor[relPath]){e.respondWith(assetRequest(e.request,vendor[relPath],VENDOR));return;}
+ if(data[relPath]){e.respondWith(assetRequest(e.request,data[relPath],DATA));return;}
  if(e.request.mode==='navigate'){e.respondWith((async()=>{try{const r=await fetch(e.request);if(r.ok)(await caches.open(SHELL)).put('./index.html',r.clone());return r;}catch(_){return (await caches.match('./index.html'))||(await caches.match('./'));}})());return;}
 });
 async function assetRequest(req,url,cacheName){const c=await caches.open(cacheName);const hit=await c.match(req);if(hit)return hit;const r=await fetch(url,{mode:'cors'});if(r.ok)await c.put(req,r.clone());return r;}
@@ -40,7 +41,7 @@ async function tileRequest(req,u){const c=await caches.open(TILES);const hit=awa
 async function notify(payload){const clients=await self.clients.matchAll({includeUncontrolled:true});clients.forEach(c=>c.postMessage(payload));}
 async function downloadAll(tiles){
  stopRequested=false;const c=await caches.open(TILES);let done=0,failed=0,bytes=0;const total=tiles.length;
- const workers=Array.from({length:4},async()=>{
+ let next=0;const workers=Array.from({length:4},async()=>{
   while(!stopRequested){
    const i=next++;if(i>=total)return;const t=tiles[i];const key=new URL('./__tiles/'+t.p,self.registration.scope).href;
    try{if(await c.match(key)){done++;bytes+=t.s||0;}else{let r;for(let attempt=0;attempt<3;attempt++){try{r=await fetch(SOURCE+'/tiles/'+t.p,{mode:'cors'});if(!r.ok)throw Error('HTTP '+r.status);break;}catch(err){if(attempt===2)throw err;await new Promise(res=>setTimeout(res,350*(attempt+1)));}}
@@ -49,5 +50,5 @@ async function downloadAll(tiles){
    if(done%10===0||done+failed===total)await notify({type:'DOWNLOAD_PROGRESS',done,failed,total,bytes,stopped:stopRequested});
   }
  });
- let next=0;await Promise.all(workers);await notify({type:'DOWNLOAD_COMPLETE',done,failed,total,bytes,stopped:stopRequested});
+ await Promise.all(workers);await notify({type:'DOWNLOAD_COMPLETE',done,failed,total,bytes,stopped:stopRequested});
 }
