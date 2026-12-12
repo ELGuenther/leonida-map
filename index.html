@@ -38,12 +38,12 @@ header{position:relative;z-index:1000;background:#111b21f5;padding:11px 13px;bor
 <div id="launchSplash" role="status" aria-live="polite"><img src="./icon-512-opt.png" alt="Leonida Map"><div class="launch-title">LEONIDA <span>MAP</span></div><div class="launch-sub">COMMUNITY EXPLORER · GTA VI</div><div class="launch-loader"><i></i></div><div class="launch-status">Karte wird vorbereitet …</div></div>
 <header><div class="brand"><div class="brand-head"><div class="brand-copy"><div class="logo">LEONIDA <span>MAP</span></div><div class="sub">COMMUNITY EXPLORER · GTA VI</div><div class="owner">PROJEKT VON ELGuenther</div></div><nav class="app-nav" aria-label="App-Navigation"><button class="nav-item active" id="navMap" type="button" aria-current="page">Map</button><button class="nav-item" id="navAchievements" type="button">Achievements</button></nav></div><div class="actions"><button class="btn" id="offlineStart">Offline speichern</button><button class="btn" id="share">Fortschritt teilen</button><button class="btn" id="reset">Karte ↺</button></div></div><div class="search" id="mapSearch"><input id="q" placeholder="Standort, Gebiet oder Kategorie suchen …"><button class="btn" id="clear">×</button></div></header>
 <section id="offlineBox" style="display:none;padding:12px;background:#17242b;border-bottom:1px solid #34464e"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Komplette Karte offline speichern</b><button class="btn" id="offlineClose">Schließen</button></div><p style="font-size:11px;color:#9aadb0;margin:6px 0">17.986 originale Kartenkacheln · Tag und Nacht · Zoomstufen 0–5 · ca. 141,3 MiB plus Standortdaten und App-Dateien. Auf dem iPhone zuerst in Safari über Teilen → Zum Home-Bildschirm installieren. Download vollständig durchlaufen lassen und anschließend den Flugmodus-Test durchführen.</p><div style="height:8px;background:#0d1519;border-radius:8px;overflow:hidden"><div id="offlineBar" style="height:100%;width:0;background:#68d5cf"></div></div><div id="offlineStatus" style="font-size:11px;color:#9aadb0;margin:7px 0">Bereit zum Download.</div><div style="display:flex;gap:7px"><button class="btn" id="offlineDownload">Download starten / fortsetzen</button><button class="btn" id="offlineStop">Pausieren</button></div></section><div id="map"></div>
-<div class="panel" id="mapPanel"><div class="status"><span id="load">Lade Standortdaten …</span><span><b id="visible">0</b> sichtbar</span></div>
-<div id="loadProgress" style="margin:-2px 0 10px">
+<div class="panel" id="mapPanel"><div class="status"><div id="loadDetails"><div><span id="load">Lade Standortdaten …</span></div>
+<div id="loadProgress" style="margin:7px 0 10px">
  <div style="display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted);margin-bottom:5px"><span id="loadProgressLabel">Datenquellen werden vorbereitet</span><strong id="loadPercent" style="color:var(--cyan);font-variant-numeric:tabular-nums">0 %</strong></div>
  <div style="height:7px;background:#0d1519;border:1px solid var(--line);border-radius:99px;overflow:hidden"><div id="loadProgressBar" role="progressbar" aria-label="Ladefortschritt der Standortdaten" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="height:100%;width:0%;background:linear-gradient(90deg,#68d5cf,#f26c9b);border-radius:99px;transition:width .25s ease"></div></div>
  <div style="font-size:9px;color:var(--muted);margin-top:4px">Fortschritt der drei Haupt-Datenquellen und anschließenden Kartenverarbeitung.</div>
-</div>
+</div></div><div style="display:flex;align-items:center;gap:10px;flex:none"><button class="pill" id="loadDetailsToggle" type="button" hidden>Dateninfo anzeigen</button><span><b id="visible">0</b> sichtbar</span></div></div>
 <div class="filters"><button class="pill active" data-status="all">Alle</button><button class="pill" data-status="trackable">Sammelbares</button><button class="pill" data-status="unconfirmed">Unbestätigte</button><button class="pill" data-status="found">Bereits gefunden</button><button class="pill" id="dayNight">Tagkarte</button></div>
 <div style="display:flex;justify-content:space-between;align-items:center;margin:3px 0 8px"><b style="font-size:12px">Kategorien</b><button class="btn" id="toggleAll" style="padding:5px 8px;font-size:10px">Alle aus</button></div>
 <div class="catgrid" id="cats"></div><div class="results"><b style="font-size:12px">Treffer</b><div id="results"></div></div></div>
@@ -130,6 +130,8 @@ function buildMarkers(){
   return{row:r,key,marker:L.marker([-p[0],p[1]],{icon}).bindPopup(popup(r,i))};
  }).filter(Boolean);
 }
+function finishLoadDetails(){const details=$('#loadDetails'),button=$('#loadDetailsToggle');if(!details||!button)return;details.style.display='none';button.hidden=false;button.textContent='Dateninfo anzeigen';}
+$('#loadDetailsToggle').addEventListener('click',()=>{const details=$('#loadDetails'),button=$('#loadDetailsToggle'),open=details.style.display!=='none';details.style.display=open?'none':'block';button.textContent=open?'Dateninfo anzeigen':'Dateninfo ausblenden';});
 async function load(){
  const progress=(pct,label)=>{
   const p=Math.max(0,Math.min(100,Math.round(pct)));
@@ -205,6 +207,7 @@ async function load(){
   }catch(extraError){
    $('#load').textContent=rows.length.toLocaleString('de-DE')+' Hauptdatensätze · GTA6Help derzeit nicht erreichbar';
   }
+  finishLoadDetails();
  }catch(e){
   document.getElementById('launchSplash')?.classList.add('done');
   $('#loadProgressLabel').textContent='Laden fehlgeschlagen';
