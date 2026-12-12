@@ -14,6 +14,15 @@ document.write('<link rel="stylesheet" href="'+clusterRoot+(offlineVendorMode?'c
 <style>
 :root{--bg:#10191e;--panel:#17242b;--panel2:#203039;--line:#34464e;--text:#edf3f1;--muted:#9aadb0;--pink:#f26c9b;--cyan:#68d5cf;--gold:#e7c56e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+#launchSplash{position:fixed;inset:0;z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:radial-gradient(ellipse at 50% 42%,#20343b 0%,#111b21 58%,#0b1216 100%);opacity:1;visibility:visible;transition:opacity .28s ease,visibility .28s ease}
+#launchSplash.done{opacity:0;visibility:hidden;pointer-events:none}
+#launchSplash img{width:clamp(112px,34vw,172px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:26px;box-shadow:0 12px 42px #0008}
+.launch-title{font-size:clamp(20px,6vw,27px);font-weight:850;letter-spacing:.14em;color:#edf3f1}.launch-title span{color:var(--pink)}
+.launch-sub{font-size:10px;letter-spacing:.18em;color:var(--muted);text-align:center}
+.launch-loader{width:150px;height:3px;border-radius:9px;background:#293a40;overflow:hidden;margin-top:12px}.launch-loader i{display:block;width:38%;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--cyan),var(--pink));animation:launchProgress 1.15s ease-in-out infinite alternate}
+.launch-status{font-size:11px;color:var(--muted)}
+@keyframes launchProgress{from{transform:translateX(-10%)}to{transform:translateX(175%)}}
+@media(prefers-reduced-motion:reduce){#launchSplash{transition:none}.launch-loader i{animation:none;width:65%}}
 header{position:relative;z-index:1000;background:#111b21f5;padding:11px 13px;border-bottom:1px solid var(--line)}
 .brand{display:flex;flex-direction:column;align-items:stretch;gap:12px}.brand-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.brand-copy{min-width:0;flex:1}.logo{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:800;letter-spacing:.12em;font-size:clamp(18px,5vw,22px);line-height:1.2;-webkit-font-smoothing:subpixel-antialiased;text-rendering:auto;transform:none;text-shadow:none;white-space:nowrap}.logo span{color:var(--pink);text-shadow:none}.sub{font-size:11px;color:var(--muted);letter-spacing:.15em;margin-top:5px}.owner{font-size:9px;color:var(--muted);letter-spacing:.12em;margin-top:4px}.app-nav{display:flex;flex-direction:column;gap:6px;min-width:104px;max-width:38%;padding:2px 0}.nav-item{width:100%;min-height:34px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--muted);font:600 11px/1.2 system-ui,-apple-system,sans-serif;text-align:center;white-space:nowrap}.nav-item.active{color:var(--text);border-color:var(--cyan);background:#20383b;box-shadow:inset 0 0 0 1px #68d5cf22}.nav-item:disabled{opacity:.55;cursor:default}.actions{display:grid;grid-template-columns:1fr 1fr .72fr;gap:7px}.actions .btn{min-width:0;min-height:44px;padding:8px 7px;font-size:12px;line-height:1.25;white-space:normal}
 .search{display:flex;gap:7px;margin-top:10px}.search input{min-width:0;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text);font:inherit}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 11px;font-weight:650}
@@ -25,6 +34,7 @@ header{position:relative;z-index:1000;background:#111b21f5;padding:11px 13px;bor
 @media(min-width:720px){body{max-width:1100px;margin:auto}#map{height:62vh}.catgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head>
 <body>
+<div id="launchSplash" role="status" aria-live="polite"><img src="./icon-512-opt.png" alt="Leonida Map"><div class="launch-title">LEONIDA <span>MAP</span></div><div class="launch-sub">COMMUNITY EXPLORER · GTA VI</div><div class="launch-loader"><i></i></div><div class="launch-status">Karte wird vorbereitet …</div></div>
 <header><div class="brand"><div class="brand-head"><div class="brand-copy"><div class="logo">LEONIDA <span>MAP</span></div><div class="sub">COMMUNITY EXPLORER · GTA VI</div><div class="owner">PROJEKT VON ELGuenther</div></div><nav class="app-nav" aria-label="App-Navigation"><button class="nav-item active" type="button" aria-current="page">Map</button><button class="nav-item" type="button" disabled aria-disabled="true" title="In Vorbereitung">Achievements</button></nav></div><div class="actions"><button class="btn" id="offlineStart">Offline speichern</button><button class="btn" id="share">Fortschritt teilen</button><button class="btn" id="reset">Karte ↺</button></div></div><div class="search"><input id="q" placeholder="Standort, Gebiet oder Kategorie suchen …"><button class="btn" id="clear">×</button></div></header>
 <section id="offlineBox" style="display:none;padding:12px;background:#17242b;border-bottom:1px solid #34464e"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Komplette Karte offline speichern</b><button class="btn" id="offlineClose">Schließen</button></div><p style="font-size:11px;color:#9aadb0;margin:6px 0">17.986 originale Kartenkacheln · Tag und Nacht · Zoomstufen 0–5 · ca. 141,3 MiB plus Standortdaten und App-Dateien. Auf dem iPhone zuerst in Safari über Teilen → Zum Home-Bildschirm installieren. Download vollständig durchlaufen lassen und anschließend den Flugmodus-Test durchführen.</p><div style="height:8px;background:#0d1519;border-radius:8px;overflow:hidden"><div id="offlineBar" style="height:100%;width:0;background:#68d5cf"></div></div><div id="offlineStatus" style="font-size:11px;color:#9aadb0;margin:7px 0">Bereit zum Download.</div><div style="display:flex;gap:7px"><button class="btn" id="offlineDownload">Download starten / fortsetzen</button><button class="btn" id="offlineStop">Pausieren</button></div></section><div id="map"></div>
 <div class="panel"><div class="status"><span id="load">Lade Standortdaten …</span><span><b id="visible">0</b> sichtbar</span></div>
@@ -145,6 +155,7 @@ async function load(){
   });
   renderCats();buildMarkers();draw();
   progress(100,'Hauptkarte geladen');
+  document.getElementById('launchSplash')?.classList.add('done');
   $('#load').textContent=rows.length.toLocaleString('de-DE')+' Hauptdatensätze · GTA6Help lädt im Hintergrund';
 
   // Die optionale Zusatzquelle darf den ersten Kartenaufbau nicht mehr blockieren.
@@ -191,6 +202,7 @@ async function load(){
    $('#load').textContent=rows.length.toLocaleString('de-DE')+' Hauptdatensätze · GTA6Help derzeit nicht erreichbar';
   }
  }catch(e){
+  document.getElementById('launchSplash')?.classList.add('done');
   $('#loadProgressLabel').textContent='Laden fehlgeschlagen';
   $('#loadProgressBar').style.background='#e7c56e';
   $('#load').textContent='Datenquelle nicht erreichbar';
