@@ -75,3 +75,10 @@
 - Online- und Offline-Version verwenden denselben Fortschrittsschlüssel; Checkliste in der Offline-Datei vollständig eingebettet.
 - Service Worker auf Version 13 aktualisiert und neue JSON-Datenquelle in den Offline-Daten-Cache aufgenommen.
 - Anforderungen und Zielwerte anhand des PowerPyx-100%-Guides abgeglichen; Ingame-Checkliste wird erst nach Storyabschluss angezeigt, früherer Fortschritt zählt.
+
+## 2026-12-12 – Aufklappbares Menüband
+
+- Navigation der Online- und Offline-Version hinter einer kompakten Menü-Schaltfläche zusammengefasst.
+- Menü startet eingeklappt und lässt sich per Schaltfläche auf- und zuklappen.
+- Nach Auswahl eines Menüeintrags klappt das Menü automatisch wieder ein.
+- ARIA-Status und Tastatur-/Screenreader-Beschriftung ergänzt.
