@@ -141,7 +141,7 @@ load();
  $('#offlineClose').onclick=()=>box.style.display='none';
  $('#offlineStop').onclick=()=>{worker?.postMessage({type:'STOP_DOWNLOAD'});status.textContent='Pausiere …';};
  $('#offlineDownload').onclick=async()=>{
-  if(!worker){status.textContent='Service Worker noch nicht bereit. Seite einmal neu laden.';return;}
+  if(!navigator.serviceWorker?.controller){status.textContent='Service Worker ist installiert, kontrolliert diese Seite aber noch nicht. Bitte die App einmal neu laden und den Download danach starten.';return;}if(!worker){status.textContent='Service Worker noch nicht bereit. Seite einmal neu laden.';return;}
   try{
    if(!manifest){const r=await fetch('./tile-manifest.json');if(!r.ok)throw Error('Kachelverzeichnis nicht erreichbar');manifest=await r.json();}
    if(navigator.storage?.persist){const p=await navigator.storage.persist();status.textContent=p?'Dauerhafte Speicherung vom iPhone-Browser bestätigt.':'iOS kann den Speicher bei Platzmangel später bereinigen.';}
