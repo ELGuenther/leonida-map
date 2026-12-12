@@ -234,7 +234,12 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 15,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "stunt"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt 130 erfasste Stunt-Orte. Der Trophäenzähler verlangt 250 absolvierte Stunts."
     },
     {
       "id": "master-of-none",
@@ -248,7 +253,22 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 16,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "event",
+        "smash",
+        "race",
+        "arcade",
+        "stunt",
+        "drone",
+        "fishing",
+        "range",
+        "waink",
+        "meditation",
+        "hunting"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt die passenden Einträge aus der Community-Datenquelle. Ob jeder Eintrag für die Trophäe zählt, muss anhand der Ingame-Bedingung geprüft werden."
     },
     {
       "id": "the-shootist",
@@ -262,7 +282,12 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 17,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "range"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt 15 Schießstand-Standorte/Einträge. Die Trophäenbedingung nennt 42 Herausforderungen; mehrere Prüfungen können zu einem Standort gehören."
     },
     {
       "id": "top-fun",
@@ -276,7 +301,12 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 18,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "drone"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Quelldaten enthalten 42 Drohnenrennen. Die Trophäenbedingung nennt 14 unterschiedliche Standorte; die tatsächliche Zuordnung der 14 Sieger-Standorte ist im Spiel zu prüfen."
     },
     {
       "id": "earn-cash-not-kudos",
@@ -290,7 +320,12 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 19,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "race"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt Renn-Einträge. Für die Trophäe müssen 20 unterschiedliche Rennen gewonnen werden."
     },
     {
       "id": "baited-my-tackle",
@@ -304,7 +339,12 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 20,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "fishing"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt die passenden Einträge aus der Community-Datenquelle. Ob jeder Eintrag für die Trophäe zählt, muss anhand der Ingame-Bedingung geprüft werden."
     },
     {
       "id": "stick-fiddler",
@@ -318,7 +358,12 @@
       "category": "Aktivitäten",
       "guideStatus": "known",
       "sortOrder": 21,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "arcade"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt die passenden Einträge aus der Community-Datenquelle. Ob jeder Eintrag für die Trophäe zählt, muss anhand der Ingame-Bedingung geprüft werden."
     },
     {
       "id": "road-to-rehabilitation",
@@ -416,7 +461,12 @@
       "category": "Erkundung",
       "guideStatus": "known",
       "sortOrder": 28,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "meditation"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Quelldaten enthalten derzeit 11 Meditationseinträge; die Trophäenbeschreibung nennt 18 Orte. Die Karte zeigt die vorhandenen 11 und kennzeichnet die Datenlücke."
     },
     {
       "id": "fair-game",
@@ -430,7 +480,12 @@
       "category": "Erkundung",
       "guideStatus": "known",
       "sortOrder": 29,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "hunting"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt die passenden Einträge aus der Community-Datenquelle. Ob jeder Eintrag für die Trophäe zählt, muss anhand der Ingame-Bedingung geprüft werden."
     },
     {
       "id": "dont-touch-my-deck",
@@ -444,7 +499,12 @@
       "category": "Sammelobjekte",
       "guideStatus": "known",
       "sortOrder": 30,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "card"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt Karten-Sammelorte; drei vollständige Sets müssen gesammelt werden."
     },
     {
       "id": "you-wainker",
@@ -458,7 +518,12 @@
       "category": "Erkundung",
       "guideStatus": "known",
       "sortOrder": 31,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "waink"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt 127 erfasste WAiNK-Einträge. Für die Trophäe müssen 100 unterschiedliche Orte gescannt werden."
     },
     {
       "id": "one-last-thing",
@@ -472,7 +537,22 @@
       "category": "Herausforderungen",
       "guideStatus": "known",
       "sortOrder": 32,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "event",
+        "smash",
+        "race",
+        "arcade",
+        "stunt",
+        "drone",
+        "fishing",
+        "range",
+        "waink",
+        "meditation",
+        "hunting"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt die passenden Einträge aus der Community-Datenquelle. Ob jeder Eintrag für die Trophäe zählt, muss anhand der Ingame-Bedingung geprüft werden."
     },
     {
       "id": "hot-together",
@@ -500,7 +580,12 @@
       "category": "Verbrechen",
       "guideStatus": "known",
       "sortOrder": 34,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "shop"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt die passenden Einträge aus der Community-Datenquelle. Ob jeder Eintrag für die Trophäe zählt, muss anhand der Ingame-Bedingung geprüft werden."
     },
     {
       "id": "whip-it-good",
@@ -514,7 +599,12 @@
       "category": "Fahrzeuge",
       "guideStatus": "known",
       "sortOrder": 35,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "vehicle"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt erfasste Fahrzeugstandorte. Die Trophäe zählt 100 unterschiedliche entdeckte Fahrzeuge, nicht nur Fundorte."
     },
     {
       "id": "gunslinger",
@@ -584,7 +674,12 @@
       "category": "Verbrechen",
       "guideStatus": "known",
       "sortOrder": 40,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "bank"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt die passenden Einträge aus der Community-Datenquelle. Ob jeder Eintrag für die Trophäe zählt, muss anhand der Ingame-Bedingung geprüft werden."
     },
     {
       "id": "a-classic-blitz-play",
@@ -598,7 +693,12 @@
       "category": "Verbrechen",
       "guideStatus": "known",
       "sortOrder": 41,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "transport"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt die passenden Einträge aus der Community-Datenquelle. Ob jeder Eintrag für die Trophäe zählt, muss anhand der Ingame-Bedingung geprüft werden."
     },
     {
       "id": "the-goodtime-state",
@@ -612,7 +712,21 @@
       "category": "Erkundung",
       "guideStatus": "known",
       "sortOrder": 42,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "building",
+        "civic",
+        "leisure",
+        "transport",
+        "shop",
+        "food",
+        "gang",
+        "bank",
+        "safehouse",
+        "store"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt die passenden Einträge aus der Community-Datenquelle. Ob jeder Eintrag für die Trophäe zählt, muss anhand der Ingame-Bedingung geprüft werden."
     },
     {
       "id": "pest-control",
@@ -626,7 +740,12 @@
       "category": "Verbrechen",
       "guideStatus": "known",
       "sortOrder": 43,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "gang"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt 44 Gang-Einträge; für die Trophäe ist je eine illegale Operation von neun Gangs erforderlich."
     },
     {
       "id": "in-the-beginning",
@@ -780,7 +899,12 @@
       "category": "Immobilien",
       "guideStatus": "known",
       "sortOrder": 54,
-      "completed": false
+      "completed": false,
+      "mapKinds": [
+        "safehouse"
+      ],
+      "mapLinkStatus": "category",
+      "mapLinkNote": "Die Karte zeigt die passenden Einträge aus der Community-Datenquelle. Ob jeder Eintrag für die Trophäe zählt, muss anhand der Ingame-Bedingung geprüft werden."
     },
     {
       "id": "on-the-spot",
@@ -797,5 +921,6 @@
       "completed": false
     }
   ],
-  "visibilityNote": "Die Geheim-/Hidden-Markierung kann sich zwischen PS5-Trophäenansicht und Xbox-Achievementliste unterscheiden. Deshalb wird sie hier nicht pauschal pro Eintrag behauptet."
+  "visibilityNote": "Die Geheim-/Hidden-Markierung kann sich zwischen PS5-Trophäenansicht und Xbox-Achievementliste unterscheiden. Deshalb wird sie hier nicht pauschal pro Eintrag behauptet.",
+  "mapLinkInfo": "mapKinds filtert die Original-Standortdatensätze nach deren kind-Feld. Ein Kartenlink ist eine thematische Verknüpfung, keine Garantie, dass jeder Community-Pin für die Trophäe zählt."
 }
