@@ -105,7 +105,7 @@ async function fetchJson(url,timeout=10000){
  try{const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status+' bei '+url);return await response.json()}
  finally{clearTimeout(timer)}
 }
-async function fetchMain(path){try{return await fetchJson(path,10000)}catch(localError){const sourcePath=path.replace('/__data/','/data/');try{return await fetchJson(BASE+sourcePath,10000)}catch(primaryError){return await fetchJson('https://raw.githubusercontent.com/fbritoferreira/gta6/main/public'+sourcePath,10000)}}}
+async function fetchMain(path){try{return await fetchJson(path,10000)}catch(localError){const sourcePath=path.replace(/^\.\/__data\//,'/data/');try{return await fetchJson(BASE+sourcePath,10000)}catch(primaryError){return await fetchJson('https://raw.githubusercontent.com/fbritoferreira/gta6/main/public'+sourcePath,10000)}}}
 async function load(){try{
 $('#load').textContent='Lade Standortdaten …';
 const [a,b,c,extra]=await Promise.all([
@@ -114,9 +114,9 @@ fetchMain('./__data/places.json').catch(()=>[]),
 fetchMain('./__data/categories.json').catch(()=>[]),
 fetchJson('https://gta6help.com/map/data/places.json',8000).catch(()=>[])
 ]);
-const loc=Array.isArray(a)?a:(a.items||a.locations||[]),places=Array.isArray(b)?b:(b.items||b.places||[]),catRows=Array.isArray(c)?c:(c.categories||c.items||[]);
+const loc=Array.isArray(a)?a:(a.items||a.locations||[]),places=Array.isArray(b)?b:(b.items||b.places||[]),catRows=Array.isArray(c)?c:(c.kinds||c.categories||c.items||[]);
 const catMap=new Map(catRows.map(x=>[x.kind||x.id||x.key,x]));
-const baseRows=[...loc,...places].map((r,i)=>{const k=r.kind||r.category||r.type,meta=catMap.get(k)||{};return {...r,_key:String(r.id??r.key??(k||'place')+'-'+i),_cat:meta.name||meta.label||r.type||r.kind||r.category||'Sonstiges',_trackable:meta.trackable??r.trackable??r.collectible??false,_color:meta.colour||meta.color||'#f26c9b',_source:'Open GTA 6 Map'}});
+const baseRows=[...loc,...places].map((r,i)=>{const k=r.kind||r.category||r.type,meta=catMap.get(k)||{};return {...r,_key:String(r.id??r.key??(k||'place')+'-'+i),_cat:meta.name||meta.label||r.type||r.kind||r.category||'Sonstiges',_trackable:meta.pinnable??meta.trackable??r.trackable??r.collectible??false,_color:meta.colour||meta.color||'#f26c9b',_source:'Open GTA 6 Map'}});
 const ext=Array.isArray(extra)?extra:(extra.places||extra.items||extra.results||[]);
 const helpRows=ext.map((r,i)=>{const gx=Number(r.x),gy=Number(r.y),valid=Number.isFinite(gx)&&Number.isFinite(gy),v=String(r.verification||r.verificationLevel||r.status||r.sourceBadge||'').toLowerCase();return {...r,_key:'gta6help:'+String(r.key||r.id||i),_cat:r.categoryName||r.category_name||r.category||'Community-Fund',_trackable:!!(r.trackable||r.collectible),_source:'GTA6Help',x:valid?(gx+16384)/32:NaN,y:valid?(16384-gy)/32:NaN,_unconfirmed:/(unconfirm|unverified|speculat|reported|rumou?r)/.test(v)}});
 function normName(v){return String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
