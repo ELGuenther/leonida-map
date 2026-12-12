@@ -22,7 +22,6 @@ header{position:relative;z-index:1000;background:#111b21f5;padding:11px 13px;bor
 .filters{display:flex;gap:6px;overflow:auto;padding-bottom:9px}.pill{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:7px 10px}.pill.active{background:#30464b;border-color:var(--cyan);color:#fff}
 .catgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:185px;overflow:auto}.cat{display:flex;align-items:center;gap:7px;min-width:0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px;color:var(--text)}.cat.off{opacity:.38}.cat i{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none}.cat span{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.cat small{font-size:10px;color:var(--muted)}
 .results{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}.result{padding:9px 1px;border-bottom:1px solid #2a3940}.result strong{font-size:12px}.result small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.result button{float:right;background:none;border:0;color:var(--cyan);font-size:11px}
-.note{padding:10px 13px 20px;color:var(--muted);font-size:10px;line-height:1.5}
 @media(min-width:720px){body{max-width:1100px;margin:auto}#map{height:62vh}.catgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head>
 <body>
@@ -37,7 +36,6 @@ header{position:relative;z-index:1000;background:#111b21f5;padding:11px 13px;bor
 <div class="filters"><button class="pill active" data-status="all">Alle</button><button class="pill" data-status="trackable">Sammelbares</button><button class="pill" data-status="unconfirmed">Unbestätigte</button><button class="pill" data-status="found">Bereits gefunden</button><button class="pill" id="dayNight">Tagkarte</button></div>
 <div style="display:flex;justify-content:space-between;align-items:center;margin:3px 0 8px"><b style="font-size:12px">Kategorien</b><button class="btn" id="toggleAll" style="padding:5px 8px;font-size:10px">Alle aus</button></div>
 <div class="catgrid" id="cats"></div><div class="results"><b style="font-size:12px">Treffer</b><div id="results"></div></div></div>
-<div class="note">Kartendaten: Open GTA 6 Map von fbritoferreira und Mitwirkenden, CC BY 4.0; ergänzend GTA6Help.com, soweit die jeweilige Datenquelle eine entsprechende Nutzungslizenz ausweist. Standortdaten können Community-Schätzungen enthalten und sind keine offizielle Rockstar-Karte. Unbestätigte Angaben werden nur markiert, wenn die Quelle diesen Status ausdrücklich liefert. GTA VI ist Eigentum der jeweiligen Rechteinhaber. Dieses unabhängige Fanprojekt ist nicht mit Rockstar Games oder Take-Two Interactive verbunden. Internetverbindung erforderlich. <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Datenquelle und Lizenz</a>.</div>
 <script>
 document.write('<script src="'+(offlineVendorMode?'./__vendor/leaflet.js':'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js')+'"><\/script>');
 document.write('<script src="'+(offlineVendorMode?'./__vendor/cluster.js':'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js')+'"><\/script>');
@@ -47,7 +45,7 @@ document.write('<script src="'+(offlineVendorMode?'./__vendor/cluster.js':'https
 const BASE='https://fbritoferreira.github.io/gta6';
 const map=L.map('map',{crs:L.CRS.Simple,minZoom:0,maxZoom:7,zoomControl:true,attributionControl:true});
 const tileUrl=mode=>(navigator.serviceWorker&&navigator.serviceWorker.controller?'./__tiles/':'https://fbritoferreira.github.io/gta6/tiles/')+mode+'/{z}/{z},{y},{x}.webp';
-const night=L.tileLayer(tileUrl('night'),{tileSize:256,maxNativeZoom:5,noWrap:true,attribution:'© Open GTA 6 Map contributors'}).addTo(map);
+const night=L.tileLayer(tileUrl('night'),{tileSize:256,maxNativeZoom:5,noWrap:true,attribution:'<a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">© Open GTA 6 Map contributors · CC BY 4.0</a>'}).addTo(map);
 const world=[[-1024,0],[0,1024]];map.fitBounds(world);
 const cluster=L.markerClusterGroup({maxClusterRadius:42,disableClusteringAtZoom:5,spiderfyOnMaxZoom:true}).addTo(map);
 let rows=[],markers=[],catOn=new Set(),allOn=true,statusMode='all',found=new Set();
