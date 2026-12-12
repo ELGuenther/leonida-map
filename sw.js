@@ -1,6 +1,6 @@
 'use strict';
-const VERSION='leonida-offline-v12';
-// Release 12: refresh the cached app shell so the latest map and achievement features are available offline.
+const VERSION='leonida-offline-v13';
+// Release 13: add the chronological 100% completion checklist to online and offline app shells.
 // Keep caches stable across app releases so offline tiles survive service-worker updates.
 const SHELL='leonida-offline-shell',TILES='leonida-offline-tiles',TILE_META='leonida-offline-tile-meta',DATA='leonida-offline-data',VENDOR='leonida-offline-vendor';
 const ROOT=new URL(self.registration.scope);
@@ -17,7 +17,8 @@ const data={
  '/__data/places.json':SOURCE+'/data/places.json',
  '/__data/categories.json':SOURCE+'/data/categories.json',
  '/data/achievements.json':new URL('data/achievements.json',ROOT).href,
- '/data/missables.json':new URL('data/missables.json',ROOT).href
+ '/data/missables.json':new URL('data/missables.json',ROOT).href,
+ '/data/100-checklist.json':new URL('data/100-checklist.json',ROOT).href
 };
 let stopRequested=false;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
