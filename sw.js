@@ -1,0 +1,53 @@
+'use strict';
+const VERSION='leonida-offline-v1';
+const SHELL=VERSION+'-shell',TILES=VERSION+'-tiles',DATA=VERSION+'-data',VENDOR=VERSION+'-vendor';
+const ROOT=new URL(self.registration.scope);
+const SOURCE='https://fbritoferreira.github.io/gta6';
+const vendor={
+ '/__vendor/leaflet.css':'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+ '/__vendor/leaflet.js':'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+ '/__vendor/cluster.css':'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css',
+ '/__vendor/cluster-default.css':'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css',
+ '/__vendor/cluster.js':'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js'
+};
+const data={
+ '/__data/locations.json':SOURCE+'/data/locations.json',
+ '/__data/places.json':SOURCE+'/data/places.json',
+ '/__data/categories.json':SOURCE+'/data/categories.json'
+};
+let stopRequested=false;
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const c=await caches.open(SHELL);await c.addAll(['./','./index.html','./manifest.webmanifest']);
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();})()));
+self.addEventListener('message',e=>{
+ const m=e.data||{};
+ if(m.type==='DOWNLOAD_ALL'&&Array.isArray(m.tiles))e.waitUntil(downloadAll(m.tiles));
+ if(m.type==='STOP_DOWNLOAD')stopRequested=true;
+ if(m.type==='CLEAR_TILES')e.waitUntil(caches.delete(TILES));
+});
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url);
+ if(u.origin!==location.origin||e.request.method!=='GET')return;
+ if(u.pathname.includes('/__tiles/')){e.respondWith(tileRequest(e.request,u));return;}
+ if(vendor[u.pathname]){e.respondWith(assetRequest(e.request,vendor[u.pathname],VENDOR));return;}
+ if(data[u.pathname]){e.respondWith(assetRequest(e.request,data[u.pathname],DATA));return;}
+ if(e.request.mode==='navigate'){e.respondWith((async()=>{try{const r=await fetch(e.request);if(r.ok)(await caches.open(SHELL)).put('./index.html',r.clone());return r;}catch(_){return (await caches.match('./index.html'))||(await caches.match('./'));}})());return;}
+});
+async function assetRequest(req,url,cacheName){const c=await caches.open(cacheName);const hit=await c.match(req);if(hit)return hit;const r=await fetch(url,{mode:'cors'});if(r.ok)await c.put(req,r.clone());return r;}
+async function tileRequest(req,u){const c=await caches.open(TILES);const hit=await c.match(req);if(hit)return hit;const rel=u.pathname.split('/__tiles/')[1];const r=await fetch(SOURCE+'/tiles/'+rel,{mode:'cors'});if(r.ok)await c.put(req,r.clone());return r;}
+async function notify(payload){const clients=await self.clients.matchAll({includeUncontrolled:true});clients.forEach(c=>c.postMessage(payload));}
+async function downloadAll(tiles){
+ stopRequested=false;const c=await caches.open(TILES);let done=0,failed=0,bytes=0;const total=tiles.length;
+ const workers=Array.from({length:4},async()=>{
+  while(!stopRequested){
+   const i=next++;if(i>=total)return;const t=tiles[i];const key=new URL('./__tiles/'+t.p,self.registration.scope).href;
+   try{if(await c.match(key)){done++;bytes+=t.s||0;}else{let r;for(let attempt=0;attempt<3;attempt++){try{r=await fetch(SOURCE+'/tiles/'+t.p,{mode:'cors'});if(!r.ok)throw Error('HTTP '+r.status);break;}catch(err){if(attempt===2)throw err;await new Promise(res=>setTimeout(res,350*(attempt+1)));}}
+    await c.put(key,r);done++;bytes+=t.s||0;
+   }}catch(err){failed++;}
+   if(done%10===0||done+failed===total)await notify({type:'DOWNLOAD_PROGRESS',done,failed,total,bytes,stopped:stopRequested});
+  }
+ });
+ let next=0;await Promise.all(workers);await notify({type:'DOWNLOAD_COMPLETE',done,failed,total,bytes,stopped:stopRequested});
+}
