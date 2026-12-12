@@ -156,6 +156,7 @@ async function load(){
    return {...r,_key:String(r.id??r.key??(k||'place')+'-'+i),_cat:meta.name||meta.label||r.type||r.kind||r.category||'Sonstiges',_trackable:meta.pinnable??meta.trackable??r.trackable??r.collectible??false,_color:meta.colour||meta.color||'#f26c9b',_source:'Open GTA 6 Map'};
   });
   renderCats();buildMarkers();draw();
+  if(typeof renderAchievements==='function')renderAchievements();
   progress(100,'Hauptkarte geladen');
   document.getElementById('launchSplash')?.classList.add('done');
   $('#load').textContent=rows.length.toLocaleString('de-DE')+' Hauptdatensätze · GTA6Help lädt im Hintergrund';
@@ -199,6 +200,7 @@ async function load(){
     if(!match){merged.push(r);addToIndex(r);}
    }
    rows=merged;renderCats();buildMarkers();draw();
+   if(typeof renderAchievements==='function')renderAchievements();
    $('#load').textContent=rows.length.toLocaleString('de-DE')+' Datensätze · '+markers.length.toLocaleString('de-DE')+' mit Kartenposition · '+helpRows.length.toLocaleString('de-DE')+' GTA6Help-Einträge';
   }catch(extraError){
    $('#load').textContent=rows.length.toLocaleString('de-DE')+' Hauptdatensätze · GTA6Help derzeit nicht erreichbar';
