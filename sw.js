@@ -16,7 +16,8 @@ const data={
  '/__data/locations.json':SOURCE+'/data/locations.json',
  '/__data/places.json':SOURCE+'/data/places.json',
  '/__data/categories.json':SOURCE+'/data/categories.json',
- '/data/achievements.json':new URL('data/achievements.json',ROOT).href
+ '/data/achievements.json':new URL('data/achievements.json',ROOT).href,
+ '/data/missables.json':new URL('data/missables.json',ROOT).href
 };
 let stopRequested=false;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
