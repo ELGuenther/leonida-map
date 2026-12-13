@@ -1,6 +1,6 @@
 'use strict';
-const VERSION='leonida-offline-v13';
-// Release 13: add the chronological 100% completion checklist to online and offline app shells.
+const VERSION='leonida-offline-v14';
+// Release 14: refresh cached map datasets after the 2026-12-13 Open GTA 6 Map sync.
 // Keep caches stable across app releases so offline tiles survive service-worker updates.
 const SHELL='leonida-offline-shell',TILES='leonida-offline-tiles',TILE_META='leonida-offline-tile-meta',DATA='leonida-offline-data',VENDOR='leonida-offline-vendor';
 const ROOT=new URL(self.registration.scope);
