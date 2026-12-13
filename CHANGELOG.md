@@ -82,3 +82,18 @@
 - Menü startet eingeklappt und lässt sich per Schaltfläche auf- und zuklappen.
 - Nach Auswahl eines Menüeintrags klappt das Menü automatisch wieder ein.
 - ARIA-Status und Tastatur-/Screenreader-Beschriftung ergänzt.
+
+
+## 2026-12-13 – Standortdaten-Abgleich
+
+- Open GTA 6 Map gegenüber dem gesicherten Stand vom 2026-12-12 abgeglichen.
+- 1 neuer Datensatz ergänzt: Yellow Loot Box (yellow-loot-box-912).
+- 6 vom Datenanbieter entfernte Datensätze aus der Offline-Karte entfernt; die Quell-IDs stehen im Commit-Diff.
+- 4 bestehende Datensätze aktualisiert: Koordinate von Ahol Street Art 027 sowie Beschreibungen von Magazine 050 und zwei Scoop-Containern.
+- Aktuelle Mengen: 8.792 Standorte in locations.json und 98 IDs in removed.json (zuvor 8.797 bzw. 92).
+- GTA6Help: gegenüber dem gesicherten Stand vom 2026-12-12 keine neuere Repository-Version gefunden; der Stand vom 2026-12-09 bleibt Referenz.
+- Online: Live-Datenquelle bleibt maßgeblich; Service-Worker-Version auf v14 erhöht, damit zwischengespeicherte Daten beim Update erneuert werden.
+- Offline: eingebettete Standortliste aktualisiert; 20.067 Einträge nach Entfernung und Ergänzung.
+- 100%-Checkliste: 35 Anforderungen und die Zielwerte gegen PowerPyx geprüft; keine belegte Änderung an den Anforderungen.
+- Verpassbare Inhalte: keine ausreichend belastbare neue, übereinstimmende Information, die eine Änderung der bestehenden Liste rechtfertigt. Widersprüche zu einzelnen optionalen Inhalten und Point-of-no-Return-Angaben bleiben als unsicher zu behandeln.
+- Lizenz: Open GTA 6 Map-Daten unter CC BY 4.0; bestehender Quellenhinweis bleibt erhalten. Keine Rockstar-Bilder übernommen.
