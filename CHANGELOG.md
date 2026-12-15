@@ -97,3 +97,14 @@
 - 100%-Checkliste: 35 Anforderungen und die Zielwerte gegen PowerPyx geprüft; keine belegte Änderung an den Anforderungen.
 - Verpassbare Inhalte: keine ausreichend belastbare neue, übereinstimmende Information, die eine Änderung der bestehenden Liste rechtfertigt. Widersprüche zu einzelnen optionalen Inhalten und Point-of-no-Return-Angaben bleiben als unsicher zu behandeln.
 - Lizenz: Open GTA 6 Map-Daten unter CC BY 4.0; bestehender Quellenhinweis bleibt erhalten. Keine Rockstar-Bilder übernommen.
+
+
+## 2026-12-15 – Open GTA 6 Map Datenabgleich
+- Offline-Positionsdaten auf den Open-GTA-6-Map-Stand vom 15.12.2026 aktualisiert.
+- 520 neue Standortdatensätze übernommen; 11 aus der Quelle entfernte Datensätze entfernt, soweit sie zuvor in der Offline-Datei enthalten waren.
+- 9 geänderte Datensätze mit aktuellen Namen, Beschreibungen, Gebieten und/oder Koordinaten synchronisiert.
+- Einen bereits am 13.12. vorab übernommenen Loot-Box-Datensatz nicht doppelt gezählt.
+- Offline-Bestand: 20.581 Datensätze (10.327 Open GTA 6 Map einschließlich Places; 10.254 GTA6Help).
+- Service-Worker-Cache auf Release 15 angehoben, damit Daten und Shell nach Veröffentlichung neu geladen werden.
+- Verpassbar-Hinweise und 100%-Checkliste unverändert: die heute geprüften Guides bestätigen weiterhin, dass keine 100%-Anforderung dauerhaft verpassbar ist. Abweichende/zusätzliche Story-Sperren bleiben als unsicher gekennzeichnet und wurden nicht ungeprüft ergänzt.
+- Quelle: Open GTA 6 Map, Commit 177805e3008079c37f0c9ae4ebfcce67e621d447 (15.12.2026), sowie GTA6Help-Datensicherung vom 09.12.2026.
