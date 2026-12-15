@@ -1,6 +1,6 @@
 'use strict';
-const VERSION='leonida-offline-v14';
-// Release 14: refresh cached map datasets after the 2026-12-13 Open GTA 6 Map sync.
+const VERSION='leonida-offline-v15';
+// Release 15: refresh cached map datasets after the 2026-12-15 Open GTA 6 Map sync.
 // Keep caches stable across app releases so offline tiles survive service-worker updates.
 const SHELL='leonida-offline-shell',TILES='leonida-offline-tiles',TILE_META='leonida-offline-tile-meta',DATA='leonida-offline-data',VENDOR='leonida-offline-vendor';
 const ROOT=new URL(self.registration.scope);
